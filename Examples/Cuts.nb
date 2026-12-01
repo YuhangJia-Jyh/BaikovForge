@@ -1,0 +1,114 @@
+Notebook[{Cell["BaikovForge \[LongDash] Cuts (List API)", "Title"], 
+  Cell[BoxData[RowBox[{RowBox[{"Get", "[", RowBox[{"FileNameJoin", "[", 
+          RowBox[{"{", RowBox[{RowBox[{"ParentDirectory", "[", 
+                RowBox[{"NotebookDirectory", "[", "]"}], "]"}], ",", 
+              "\"BaikovForge.wl\""}], "}"}], "]"}], "]"}], ";", 
+      RowBox[{"ClearAll", "[", RowBox[{"k", ",", "k1", ",", "k2", ",", "p", 
+          ",", "m", ",", "s", ",", "mm1", ",", "mm2"}], "]"}], ";"}]], 
+   "Input"], 
+  Cell[BoxData[RowBox[{RowBox[{"internal", "=", RowBox[{"{", "k", "}"}]}], 
+      ";", RowBox[{"external", "=", RowBox[
+         {"{", RowBox[{"p", ",", RowBox[{"-", "p"}]}], "}"}]}], ";", 
+      RowBox[{"propagators", "=", RowBox[
+         {"{", RowBox[{RowBox[{SuperscriptBox["k", "2"], "-", 
+              SuperscriptBox["m", "2"]}], ",", RowBox[
+             {SuperscriptBox[RowBox[{"(", RowBox[{"k", "+", "p"}], ")"}], 
+               "2"], "-", SuperscriptBox["m", "2"]}]}], "}"}]}], ";", 
+      RowBox[{"replacements", "=", RowBox[
+         {"{", RowBox[{SuperscriptBox["p", "2"], "\[Rule]", "s"}], "}"}]}], 
+      ";", RowBox[{"isps", "=", RowBox[{"{", "}"}]}], ";", 
+      RowBox[{"exampleArguments", "=", 
+        RowBox[{"{", RowBox[{"internal", ",", "external", ",", "propagators", 
+            ",", "replacements", ",", "isps"}], "}"}]}], ";"}]], "Input"], 
+  Cell[BoxData[RowBox[{RowBox[{"integral", "=", 
+        RowBox[{"LbLBaikov", "@@", "exampleArguments"}]}], ";", 
+      RowBox[{"details", "=", RowBox[{"LbLBaikovDetails", "@@", 
+          "exampleArguments"}]}], ";", 
+      RowBox[{"details", "\[LeftDoubleBracket]", "7", 
+        "\[RightDoubleBracket]"}]}]], "Input"], 
+  Cell[BoxData[RowBox[{"cut", "=", RowBox[{"BaikovCut", "[", 
+        RowBox[{"integral", ",", RowBox[{"{", RowBox[{"x", "[", "1", "]"}], 
+            "}"}]}], "]"}]}]], "Input"], 
+  Cell[BoxData[RowBox[{"doublePoleCut", "=", 
+      RowBox[{"BaikovCut", "[", RowBox[{"integral", ",", 
+          RowBox[{"{", RowBox[{"x", "[", "1", "]"}], "}"}], ",", 
+          RowBox[{"\"PropagatorPowers\"", "\[Rule]", 
+            RowBox[{"{", RowBox[{RowBox[{"x", "[", "1", "]"}], "\[Rule]", 
+                "2"}], "}"}]}]}], "]"}]}]], "Input"], 
+  Cell[BoxData[RowBox[{"maximalCut", "=", RowBox[{"BaikovMaximalCut", "[", 
+        "integral", "]"}]}]], "Input"], Cell["Original propagator labels are \
+retained separately when a main function constructs an expression. \
+Handwritten or modified expressions can supply the physical variables \
+explicitly:", "Text"], 
+  Cell[BoxData[RowBox[{RowBox[{"raw", "=", FractionBox[
+         SqrtBox[RowBox[{"1", "+", RowBox[{"x", "[", "3", "]"}], "+", 
+            RowBox[{RowBox[{"x", "[", "1", "]"}], " ", RowBox[{"x", "[", "6", 
+                "]"}]}]}]], RowBox[{RowBox[{"x", "[", "1", "]"}], " ", 
+           RowBox[{"x", "[", "2", "]"}], " ", RowBox[{"x", "[", "3", "]"}], 
+           " ", RowBox[{"x", "[", "6", "]"}]}]]}], ";", 
+      RowBox[{"rawCut", "=", RowBox[{"BaikovCut", "[", 
+          RowBox[{"raw", ",", RowBox[{"{", RowBox[{RowBox[{"x", "[", "1", 
+                  "]"}], ",", RowBox[{"x", "[", "3", "]"}], ",", 
+                RowBox[{"x", "[", "6", "]"}]}], "}"}], ",", 
+            RowBox[{"\"PropagatorPowers\"", "\[Rule]", RowBox[{"{", 
+                RowBox[{RowBox[{"x", "[", "3", "]"}], "\[Rule]", "2"}], 
+                "}"}]}]}], "]"}]}]}]], "Input"], 
+  Cell["Expected: 1/(2 x[2]).", "Text"], 
+  Cell[BoxData[RowBox[{"rawMaximalCut", "=", 
+      RowBox[{"BaikovMaximalCut", "[", RowBox[{"raw", ",", 
+          RowBox[{"{", RowBox[{RowBox[{"x", "[", "1", "]"}], ",", 
+              RowBox[{"x", "[", "2", "]"}], ",", RowBox[{"x", "[", "3", 
+                "]"}], ",", RowBox[{"x", "[", "6", "]"}]}], "}"}], ",", 
+          RowBox[{"\"PropagatorPowers\"", "\[Rule]", 
+            RowBox[{"{", RowBox[{RowBox[{"x", "[", "3", "]"}], "\[Rule]", 
+                "2"}], "}"}]}]}], "]"}]}]], "Input"], 
+  Cell["Expected: 1/2. No factor of 2 Pi I is included.", "Text"], 
+  Cell[CellGroupData[{Cell["Cuts of dependent propagator labels", 
+      "Subsection"], Cell["Keep every physical edge in the input. Cut labels \
+are converted through the saved affine relations to the independent Baikov \
+coordinates. All physical denominators at the same pole contribute to its \
+order, including aliases not individually selected. Two identical unit-power \
+propagators therefore give one double pole. PropagatorPowers still overrides \
+original labels explicitly present in the Cut list; construction powers \
+retain the existing unit physical baseline.", "Text"], 
+     Cell[BoxData[RowBox[{RowBox[{"duplicateIntegral", "=", 
+           RowBox[{"StandardBaikov", "[", RowBox[{RowBox[{"{", "k", "}"}], 
+               ",", RowBox[{"{", "}"}], ",", RowBox[{"{", RowBox[
+                  {RowBox[{SuperscriptBox["k", "2"], "-", SuperscriptBox["m", 
+                      "2"]}], ",", RowBox[{SuperscriptBox["k", "2"], "-", 
+                     SuperscriptBox["m", "2"]}]}], "}"}], ",", RowBox[
+                {"{", "}"}], ",", RowBox[{"{", "}"}]}], "]"}]}], ";", 
+         RowBox[{"{", RowBox[{RowBox[{"BaikovCut", "[", RowBox[
+                {"duplicateIntegral", ",", RowBox[{"{", RowBox[{"x", "[", 
+                     "1", "]"}], "}"}]}], "]"}], ",", 
+             RowBox[{"BaikovCut", "[", RowBox[{"duplicateIntegral", ",", 
+                 RowBox[{"{", RowBox[{"x", "[", "2", "]"}], "}"}]}], "]"}], 
+             ",", RowBox[{"BaikovMaximalCut", "[", "duplicateIntegral", 
+               "]"}]}], "}"}]}]], "Input"], Cell["All three results are \
+equal: the derivative residue of a double pole. Using PropagatorPowers -> \
+{x[2] -> 2} with Cut labels {x[1],x[2]} gives a third-order pole.", "Text"], 
+     Cell[BoxData[RowBox[{RowBox[{"massIntegral", "=", 
+           RowBox[{"StandardBaikov", "[", RowBox[{RowBox[{"{", "k", "}"}], 
+               ",", RowBox[{"{", "}"}], ",", RowBox[{"{", RowBox[
+                  {RowBox[{SuperscriptBox["k", "2"], "-", SuperscriptBox[
+                      "m1", "2"]}], ",", RowBox[{SuperscriptBox["k", "2"], 
+                     "-", SuperscriptBox["m2", "2"]}]}], "}"}], ",", RowBox[
+                {"{", "}"}], ",", RowBox[{"{", "}"}]}], "]"}]}], ";", 
+         RowBox[{"massCut", "=", RowBox[{"BaikovCut", "[", 
+             RowBox[{"massIntegral", ",", RowBox[{"{", RowBox[{"x", "[", "2", 
+                   "]"}], "}"}]}], "]"}]}]}]], "Input"], 
+     Cell["Here x[2]=x[1]+m1^2-m2^2, so this Cut sets x[1]=m2^2-m1^2. The \
+result is (m2^2)^((D-2)/2)/((m2^2-m1^2) Gamma[D/2]). Specifying both labels \
+with unequal masses is incompatible: BaikovMaximalCut[massIntegral] reports \
+BaikovCut::incompatible. Apply equal-mass relations in replacements before \
+constructing the representation.", "Text"], Cell["Compatible independent \
+affine pole directions are transformed with their signed residue Jacobian. \
+Distinct dependent pole directions or additional nonparallel poles on the \
+same intersection report BaikovCut::constraints; no blow-up or residue-order \
+analysis is attempted. Fresh package-generated expressions retain the \
+required relations. Arbitrary handwritten or modified expressions do not \
+provide this affine metadata. N-004, where a Gram degenerates only on the \
+Cut, keeps the original naive behavior.", "Text"]}, Open], 
+   CellTags -> "BaikovForgeAffineCuts"]}, 
+ WindowTitle -> "BaikovForge: cuts \[LongDash] List API", 
+ StyleDefinitions -> "Default.nb"]

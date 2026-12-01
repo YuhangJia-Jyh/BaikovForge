@@ -1,0 +1,72 @@
+Notebook[{Cell["BaikovForge \[LongDash] Factorized graphs (List API)", 
+   "Title"], 
+  Cell[BoxData[RowBox[{RowBox[{"Get", "[", RowBox[{"FileNameJoin", "[", 
+          RowBox[{"{", RowBox[{RowBox[{"ParentDirectory", "[", 
+                RowBox[{"NotebookDirectory", "[", "]"}], "]"}], ",", 
+              "\"BaikovForge.wl\""}], "}"}], "]"}], "]"}], ";", 
+      RowBox[{"ClearAll", "[", RowBox[{"k", ",", "k1", ",", "k2", ",", "p", 
+          ",", "m", ",", "s", ",", "mm1", ",", "mm2"}], "]"}], ";"}]], 
+   "Input"], Cell["Use the same functions and inputs as for an ordinary \
+graph. Subgraph detection, boundary completion, ISP construction and \
+combination are handled internally.", "Text"], 
+  Cell[BoxData[RowBox[{RowBox[{"internal", "=", 
+        RowBox[{"{", RowBox[{"k1", ",", "k2"}], "}"}]}], ";", 
+      RowBox[{"external", "=", RowBox[{"{", "}"}]}], ";", 
+      RowBox[{"propagators", "=", RowBox[
+         {"{", RowBox[{RowBox[{SuperscriptBox["k1", "2"], "-", 
+              SuperscriptBox["m1", "2"]}], ",", RowBox[
+             {SuperscriptBox["k2", "2"], "-", SuperscriptBox["m2", "2"]}]}], 
+          "}"}]}], ";", RowBox[{"replacements", "=", RowBox[{"{", "}"}]}], 
+      ";"}]], "Input"], Cell["Automatic ISP search and LbL representation:", 
+   "Text"], 
+  Cell[BoxData[RowBox[{RowBox[{"ispData", "=", 
+        RowBox[{"BaikovLBLISPs", "[", RowBox[{"internal", ",", "external", 
+            ",", "propagators", ",", "replacements"}], "]"}]}], ";", 
+      RowBox[{"integral", "=", RowBox[{"LbLBaikov", "@@", 
+          RowBox[{"Last", "[", "ispData", "]"}]}]}]}]], "Input"], 
+  Cell["Automatic ISP search and Standard representation:", "Text"], 
+  Cell[BoxData[RowBox[{RowBox[{"ispData", "=", 
+        RowBox[{"BaikovStdISPs", "[", RowBox[{"internal", ",", "external", 
+            ",", "propagators", ",", "replacements"}], "]"}]}], ";", 
+      RowBox[{"integral", "=", RowBox[{"StandardBaikov", "@@", 
+          RowBox[{"Last", "[", "ispData", "]"}]}]}]}]], "Input"], 
+  Cell["If ISP coordinates are already supplied, call the representation \
+functions directly. This example needs no ISP:", "Text"], 
+  Cell[BoxData[RowBox[{RowBox[{"isps", "=", RowBox[{"{", "}"}]}], ";", 
+      RowBox[{"integral", "=", RowBox[{"LbLBaikov", "[", 
+          RowBox[{"internal", ",", "external", ",", "propagators", ",", 
+            "replacements", ",", "isps"}], "]"}]}], ";", 
+      RowBox[{"integral", "=", RowBox[{"StandardBaikov", "[", 
+          RowBox[{"internal", ",", "external", ",", "propagators", ",", 
+            "replacements", ",", "isps"}], "]"}]}]}]], "Input"], 
+  Cell["Each function handles the subgraphs internally and retains the usual \
+output format. The representation is the product of the subgraph \
+representations. A brief notice reports the detected factorization. No \
+separate subgraph calls or manual multiplication are required.", "Text"], 
+  Cell[CellGroupData[{Cell["User-supplied ISPs", "Subsection"], 
+     Cell["The same direct calls also work when the subgraphs need nonempty \
+ISP lists. The two-loop self-energy factor below needs two ISPs; the tadpole \
+needs none.", "Text"], 
+     Cell[BoxData[RowBox[{RowBox[{"internal", "=", 
+           RowBox[{"{", RowBox[{"k1", ",", "k2", ",", "k3"}], "}"}]}], ";", 
+         RowBox[{"external", "=", RowBox[{"{", RowBox[{"p", ",", RowBox[
+                {"-", "p"}]}], "}"}]}], ";", RowBox[{"propagators", "=", 
+           RowBox[{"{", RowBox[{SuperscriptBox["k1", "2"], ",", 
+               SuperscriptBox["k2", "2"], ",", SuperscriptBox[RowBox[
+                 {"(", RowBox[{"k1", "+", "k2", "+", "p"}], ")"}], "2"], ",", 
+               SuperscriptBox["k3", "2"]}], "}"}]}], ";", 
+         RowBox[{"replacements", "=", RowBox[{"{", RowBox[{SuperscriptBox[
+                "p", "2"], "\[Rule]", "s"}], "}"}]}], ";", 
+         RowBox[{"isps", "=", RowBox[{"{", RowBox[{RowBox[{"k1", " ", "p"}], 
+               ",", RowBox[{"k2", " ", "p"}]}], "}"}]}], ";"}]], "Input"], 
+     Cell[BoxData[RowBox[{"integral", "=", RowBox[{"LbLBaikov", "[", 
+           RowBox[{"internal", ",", "external", ",", "propagators", ",", 
+             "replacements", ",", "isps"}], "]"}]}]], "Input"], 
+     Cell[BoxData[RowBox[{"integral", "=", RowBox[{"StandardBaikov", "[", 
+           RowBox[{"internal", ",", "external", ",", "propagators", ",", 
+             "replacements", ",", "isps"}], "]"}]}]], "Input"], 
+     Cell["The functions perform the decomposition and use the supplied \
+coordinates internally. Original x[i] positions and all physical denominator \
+powers are retained.", "Text"]}, Open]]}, 
+ WindowTitle -> "BaikovForge: factorized graphs \[LongDash] List API", 
+ StyleDefinitions -> "Default.nb"]

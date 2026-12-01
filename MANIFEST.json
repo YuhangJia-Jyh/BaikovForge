@@ -1,0 +1,454 @@
+{
+  "Package": "BaikovForge",
+  "Version": "0.2.0-test.14",
+  "ReleaseDate": "2026-11-29",
+  "Status": "Testing snapshot",
+  "EntryPoint": "BaikovForge.wl",
+  "StartNotebook": "QuickStart.nb",
+  "RuntimeSourceFiles": [
+    "Kernel/CutAffineConstraints.wl",
+    "Kernel/CutGramPowers.wl",
+    "Kernel/Cuts.wl",
+    "Kernel/GramChecks.wl",
+    "Kernel/GraphFactorization.wl",
+    "Kernel/GraphView.wl",
+    "Kernel/ISP/CandidateBridge.wl",
+    "Kernel/ISP/Engine/Algebraic_Method_Canonical/AlgebraicMethod_AllDependencies_Canonical.wl",
+    "Kernel/ISP/Engine/Algebraic_Method_Canonical/BaikovMomentumPolygonComplete.wl",
+    "Kernel/ISP/Engine/Algebraic_Method_Canonical/CanonicalMaster.wl",
+    "Kernel/ISP/Engine/Algebraic_Method_Canonical/CanonicalSelfCheck.wl",
+    "Kernel/ISP/Engine/Algebraic_Method_Canonical/CanonicalValidator.wl",
+    "Kernel/ISP/Engine/BaikovISPConstruction.wl",
+    "Kernel/ISP/Engine/ComponentIntrinsicConditionCounter.wl",
+    "Kernel/ISP/Engine/ExternalInfinityVertices.wl",
+    "Kernel/ISP/Engine/FinalISPCountingReport.wl",
+    "Kernel/ISP/Engine/FindPlusMinusCycleBoundaryCases.wl",
+    "Kernel/ISP/Engine/FixedBasisOrderedGraphISPCount.wl",
+    "Kernel/ISP/Engine/FixedBasisOrderedGraphISPCount_WithOrderedOpening.wl",
+    "Kernel/ISP/Engine/GraphQuadraticClosureCounting.wl",
+    "Kernel/ISP/Engine/LaplacianBoundaryClosureCounting.wl",
+    "Kernel/ISP/Engine/MomentumPolygonCompletion.wl",
+    "Kernel/ISP/Engine/OrderedLoopBoundaryCountingV2.wl",
+    "Kernel/ISP/Engine/OrderedLoopGramRankCounting.wl",
+    "Kernel/ISP/Engine/OrderedVertexOpening.wl",
+    "Kernel/ISP/Engine/RedundancyConditionScanner.wl",
+    "Kernel/ISP/Engine/StandardBaikovCount.wl",
+    "Kernel/ISP/Engine/TopologicalLoopBasesOnly.wl",
+    "Kernel/ISP/Engine/TopologicalLoopOrderFastScan.wl",
+    "Kernel/ISP/Engine/TopologicalLoopOrderScan.wl",
+    "Kernel/ISP/Engine/TopologicalLoopOrderScanV2.wl",
+    "Kernel/ISP/Engine/ValidateDPxLogic.wl",
+    "Kernel/ISP/Factorization.wl",
+    "Kernel/ISP/FixedRouting.wl",
+    "Kernel/ISP/ImportManifest.json",
+    "Kernel/ISP/Interface.wl",
+    "Kernel/ISP/LinearPropagators.wl",
+    "Kernel/ISP/LinearPropagatorsAPI.wl",
+    "Kernel/ISP/PROVENANCE.md",
+    "Kernel/ISP/PolygonRecovery.wl",
+    "Kernel/LBL/ChordRouting.wl",
+    "Kernel/LBL/Diagnostics.wl",
+    "Kernel/LBL/FeynmanGraph.wl",
+    "Kernel/LBL/GlobalGram.wl",
+    "Kernel/LBL/GramReader.wl",
+    "Kernel/LBL/IntegralAssembly.wl",
+    "Kernel/LBL/IntegralCore.wl",
+    "Kernel/LBL/IntegralDiagnostics.wl",
+    "Kernel/LBL/IntegralFactors.wl",
+    "Kernel/LBL/IntegralJacobian.wl",
+    "Kernel/LBL/Interface.wl",
+    "Kernel/LBL/MomentumShift.wl",
+    "Kernel/LBL/PivotRecursion.wl",
+    "Kernel/LBL/RecursiveState.wl",
+    "Kernel/LBL/Setup.wl",
+    "Kernel/LinearPropagatorsRepresentation.wl",
+    "Kernel/ListData.wl",
+    "Kernel/PublicListAPI.wl",
+    "Kernel/RepresentationErrors.wl",
+    "Kernel/Standard/Factorization.wl",
+    "Kernel/Standard/Representation.wl",
+    "Kernel/init.m"
+  ],
+  "Files": [
+    {
+      "Path": "BaikovForge.wl",
+      "SHA256": "94a2d1568167677d82a6922d53719075800c5039b821c041956ce74cfd7233a2",
+      "Bytes": 24063
+    },
+    {
+      "Path": "Examples/Cuts.nb",
+      "SHA256": "231d9d2566b893b16a28bd83a27f6f47ef40178e429e560bbdba02968fdede1f",
+      "Bytes": 7489
+    },
+    {
+      "Path": "Examples/FactorizedISPs.nb",
+      "SHA256": "9935f78d433f5a9ba3ac8c57dc7b93353baa903c05f96ad845c6623c21a33090",
+      "Bytes": 4694
+    },
+    {
+      "Path": "Examples/LinearPropagators.nb",
+      "SHA256": "03b7e09943b9df8cfc39037902701e8815b56e41afcc481dd31f85aaa6ed15f4",
+      "Bytes": 16827
+    },
+    {
+      "Path": "Examples/UserExamples.nb",
+      "SHA256": "6b78f68c748c594f9e3d01ff83baac1d3a1b3025d5788687581be568a61a5ccb",
+      "Bytes": 50728
+    },
+    {
+      "Path": "Examples/UserNotebookCases.wl",
+      "SHA256": "85043e3eb951131bd96a0eb60618086721658a6b784de2d8a62073a24a763798",
+      "Bytes": 4618
+    },
+    {
+      "Path": "Examples/UserNotebookGallery.wl",
+      "SHA256": "a427750ce8640f8a2f6733530a98e6659d41a6a029d0e8e1bdaa4a22f73e8f67",
+      "Bytes": 4360
+    },
+    {
+      "Path": "Kernel/CutAffineConstraints.wl",
+      "SHA256": "d895ab8d793dbba3cd706201f9a31ca539c1d0a13a3c36faf8b0b2e0c5ef3332",
+      "Bytes": 8628
+    },
+    {
+      "Path": "Kernel/CutGramPowers.wl",
+      "SHA256": "87fad5b1e194740bccd4aafe2d9e92e2de44a00ae9b4888d5cb02e8d3c945851",
+      "Bytes": 4068
+    },
+    {
+      "Path": "Kernel/Cuts.wl",
+      "SHA256": "ad03991e666b33b244279570b120cd81fe151740e8a76551a0103e05627cb43b",
+      "Bytes": 17262
+    },
+    {
+      "Path": "Kernel/GramChecks.wl",
+      "SHA256": "7717eb1730821254b2c4f821f57796b1024306008e001678dd63ff11c3c62c70",
+      "Bytes": 12945
+    },
+    {
+      "Path": "Kernel/GraphFactorization.wl",
+      "SHA256": "3d70da909d22cdd624dc5889422923042b6a9e900c178e9429d296a7bbcb6f34",
+      "Bytes": 4022
+    },
+    {
+      "Path": "Kernel/GraphView.wl",
+      "SHA256": "da88f91aab4733c0c82856850f0250a565a1aaa6ec79ed9665e08a66cabf4321",
+      "Bytes": 7656
+    },
+    {
+      "Path": "Kernel/ISP/CandidateBridge.wl",
+      "SHA256": "452083bdf93c26cd4f7742995d59435151e391c67e4fa8522750601626446395",
+      "Bytes": 6181
+    },
+    {
+      "Path": "Kernel/ISP/Engine/Algebraic_Method_Canonical/AlgebraicMethod_AllDependencies_Canonical.wl",
+      "SHA256": "bdedf0ce68928d92e3036cf595c11f0ccc825f7abc40f1038963568100b7ae54",
+      "Bytes": 246837
+    },
+    {
+      "Path": "Kernel/ISP/Engine/Algebraic_Method_Canonical/BaikovMomentumPolygonComplete.wl",
+      "SHA256": "646399587e76c2f6c5096f646823a0d76f75f5c7da57a639474b2a4481d9292a",
+      "Bytes": 1198990
+    },
+    {
+      "Path": "Kernel/ISP/Engine/Algebraic_Method_Canonical/CanonicalMaster.wl",
+      "SHA256": "6d80107238529a263a1a71b3db19f16409d9e42ec5ba9b1230fd92cf729b0a1f",
+      "Bytes": 57690
+    },
+    {
+      "Path": "Kernel/ISP/Engine/Algebraic_Method_Canonical/CanonicalSelfCheck.wl",
+      "SHA256": "def3456669ef00beb0a9991a695f3b93d1cbbb8808ca26a166ce169992fbb5ed",
+      "Bytes": 2876
+    },
+    {
+      "Path": "Kernel/ISP/Engine/Algebraic_Method_Canonical/CanonicalValidator.wl",
+      "SHA256": "9bfcca51ea7b6f477c7307fdcd2ead9385c2ef755d251fc369607305bcedccb8",
+      "Bytes": 54998
+    },
+    {
+      "Path": "Kernel/ISP/Engine/BaikovISPConstruction.wl",
+      "SHA256": "1a1b171a7f3aea8ab08a6da10f43dfac41bbd9d15cf2560824b3a897c6d0aac4",
+      "Bytes": 1752440
+    },
+    {
+      "Path": "Kernel/ISP/Engine/ComponentIntrinsicConditionCounter.wl",
+      "SHA256": "9663d7910bf606e41f89a8df7716e840aba0c6088aaad78fba48f88b90e99d64",
+      "Bytes": 63308
+    },
+    {
+      "Path": "Kernel/ISP/Engine/ExternalInfinityVertices.wl",
+      "SHA256": "1723d74b54b0a5ac8acec2e71e048fffadb3bba7075c44f545854d1389e65c83",
+      "Bytes": 14378
+    },
+    {
+      "Path": "Kernel/ISP/Engine/FinalISPCountingReport.wl",
+      "SHA256": "d5df739e6673be44faae7339b0bd7941167bccb09395696260a915e081c40193",
+      "Bytes": 37033
+    },
+    {
+      "Path": "Kernel/ISP/Engine/FindPlusMinusCycleBoundaryCases.wl",
+      "SHA256": "43f0cf6b81f414e6568f380218df1388c03fa5cd00b4c430b0cfee8ac3e1c245",
+      "Bytes": 66385
+    },
+    {
+      "Path": "Kernel/ISP/Engine/FixedBasisOrderedGraphISPCount.wl",
+      "SHA256": "0cc99c74df0024b12ec9ef7b4490505f70e30aed9a5976b4ecda00a4319dc5f4",
+      "Bytes": 370879
+    },
+    {
+      "Path": "Kernel/ISP/Engine/FixedBasisOrderedGraphISPCount_WithOrderedOpening.wl",
+      "SHA256": "b24124b0b4dc5998f1831bf6733faad7444f6f522ed5e704aeefcb24521b1095",
+      "Bytes": 616596
+    },
+    {
+      "Path": "Kernel/ISP/Engine/GraphQuadraticClosureCounting.wl",
+      "SHA256": "190a966aeab17410519fe28f312d3efe6222adb18d527a3b98fd49a0551bf3d0",
+      "Bytes": 134644
+    },
+    {
+      "Path": "Kernel/ISP/Engine/LaplacianBoundaryClosureCounting.wl",
+      "SHA256": "1da6c8ae48d8cbdd73e6b15fd660cef9cf18d27f73208775f56bb585bada9948",
+      "Bytes": 142391
+    },
+    {
+      "Path": "Kernel/ISP/Engine/MomentumPolygonCompletion.wl",
+      "SHA256": "36a7c44db30e356160b45ef2ec50176d64c446eae5f8dbb12a89b558de13b45f",
+      "Bytes": 79941
+    },
+    {
+      "Path": "Kernel/ISP/Engine/OrderedLoopBoundaryCountingV2.wl",
+      "SHA256": "2e42ba4712e5debc4325177bfaf3bb8ce89ce7efb0a0c50380f8b7f3db8252e5",
+      "Bytes": 56493
+    },
+    {
+      "Path": "Kernel/ISP/Engine/OrderedLoopGramRankCounting.wl",
+      "SHA256": "bdd196e799111f2d1142f3327992c9399a18b6a774dac3bd749c9a4309bbc1b5",
+      "Bytes": 94685
+    },
+    {
+      "Path": "Kernel/ISP/Engine/OrderedVertexOpening.wl",
+      "SHA256": "9d2c2abcfed849dd214ad30a30f99407aedf4b03936ba2c4fd94281017907361",
+      "Bytes": 31881
+    },
+    {
+      "Path": "Kernel/ISP/Engine/RedundancyConditionScanner.wl",
+      "SHA256": "c241b6ee1e11780736df4a8a8670f81705ea72ff869c748677fd32aac651fdc7",
+      "Bytes": 107736
+    },
+    {
+      "Path": "Kernel/ISP/Engine/StandardBaikovCount.wl",
+      "SHA256": "874b7a1b3a9d3924e96e0974dadb2b17c9ba14954efdecbe0f061ca8ef82f738",
+      "Bytes": 7240
+    },
+    {
+      "Path": "Kernel/ISP/Engine/TopologicalLoopBasesOnly.wl",
+      "SHA256": "dec8bac2c9b5859fd82882eba44c32d2427e60b0a74d0ec6c76e5f33ac340054",
+      "Bytes": 100623
+    },
+    {
+      "Path": "Kernel/ISP/Engine/TopologicalLoopOrderFastScan.wl",
+      "SHA256": "3d19a85c69bfcf70cc120b9d3c98ee590f14e690b339befa874ba15ca6acf817",
+      "Bytes": 47121
+    },
+    {
+      "Path": "Kernel/ISP/Engine/TopologicalLoopOrderScan.wl",
+      "SHA256": "d87f5c64d8a5cb772d99a3da962474b78fcc50d66f0c8dde8f1cac405d49f3ef",
+      "Bytes": 44980
+    },
+    {
+      "Path": "Kernel/ISP/Engine/TopologicalLoopOrderScanV2.wl",
+      "SHA256": "5dbe11fbf2ed478ab6d195744e078115004beba4ffe9bff3245e20a71c60c1a7",
+      "Bytes": 38246
+    },
+    {
+      "Path": "Kernel/ISP/Engine/ValidateDPxLogic.wl",
+      "SHA256": "e895920e1bbc9f5691e4096008272f35aee10ca4a5b11332201cb6c59976c138",
+      "Bytes": 301
+    },
+    {
+      "Path": "Kernel/ISP/Factorization.wl",
+      "SHA256": "45aa747624d316301a3b54773ee30e3f91fbea8e1a9c887cc71e21d7c772867c",
+      "Bytes": 38503
+    },
+    {
+      "Path": "Kernel/ISP/FixedRouting.wl",
+      "SHA256": "299d5193183a3f479a9441e8ca35ed681c2519b0f45619c802b8b08148d7ed06",
+      "Bytes": 7602
+    },
+    {
+      "Path": "Kernel/ISP/ImportManifest.json",
+      "SHA256": "4f54a1bbabd956fd22be927a72a765e4ca5dcdab3d45a10d853c75c86269e2be",
+      "Bytes": 10190
+    },
+    {
+      "Path": "Kernel/ISP/Interface.wl",
+      "SHA256": "78769d8820bcc935091d21d2d65dd6b451d9c612415f6870c6e15c9eb282190c",
+      "Bytes": 37711
+    },
+    {
+      "Path": "Kernel/ISP/LinearPropagators.wl",
+      "SHA256": "cacdca5720c59e2fb6192a27550194ec2ed0c712ba6afcd0b377187fe6e00ae8",
+      "Bytes": 31291
+    },
+    {
+      "Path": "Kernel/ISP/LinearPropagatorsAPI.wl",
+      "SHA256": "5dc8c584e075dbd9f32db7230ae1f0ead45c08a48d2d91b13431780aa0657441",
+      "Bytes": 4817
+    },
+    {
+      "Path": "Kernel/ISP/PROVENANCE.md",
+      "SHA256": "6189d5b66483d19d187ff603722a0d30ba20570dc90491ce89be2e3a0fa45419",
+      "Bytes": 3810
+    },
+    {
+      "Path": "Kernel/ISP/PolygonRecovery.wl",
+      "SHA256": "47be2766a5d82bf00ea2d4c7f54dcf6437527435b8e321f87f1a82ea8d89e6c1",
+      "Bytes": 33248
+    },
+    {
+      "Path": "Kernel/LBL/ChordRouting.wl",
+      "SHA256": "f6d535159a7efe8316a4ef1b9b45ec5639a0bbab97e8521de47600f0b03db628",
+      "Bytes": 9701
+    },
+    {
+      "Path": "Kernel/LBL/Diagnostics.wl",
+      "SHA256": "c43c358ed8f757908eddc5ceb131b1c97c5f6fcc2715ece0c26aedb35707f560",
+      "Bytes": 20439
+    },
+    {
+      "Path": "Kernel/LBL/FeynmanGraph.wl",
+      "SHA256": "f63cad0f59f2c877e90208a6a197a7f33ae77815cf74c1f8aeedad6451f1baba",
+      "Bytes": 31052
+    },
+    {
+      "Path": "Kernel/LBL/GlobalGram.wl",
+      "SHA256": "03146884a005edc7b98326b2ccfbec0d0701525c77ad67b9164c7a8bf39d69d1",
+      "Bytes": 64442
+    },
+    {
+      "Path": "Kernel/LBL/GramReader.wl",
+      "SHA256": "21a2f842b87a87880f233a13489087e7b1ed40af6df265d9234ee996d8c1cafc",
+      "Bytes": 29722
+    },
+    {
+      "Path": "Kernel/LBL/IntegralAssembly.wl",
+      "SHA256": "9e8c91fc7cbc7fa2f66b69e07a92b718f618c6123fc0e9f1f48e0ca6717e1731",
+      "Bytes": 48397
+    },
+    {
+      "Path": "Kernel/LBL/IntegralCore.wl",
+      "SHA256": "6736cc2e091d8040ce4c88df7e0b7bcb399ec508c7d42fba653ea90da608c81d",
+      "Bytes": 30702
+    },
+    {
+      "Path": "Kernel/LBL/IntegralDiagnostics.wl",
+      "SHA256": "735a7963528779e602fd801a069fd75a1a158db495b900197b3a9280d320aa05",
+      "Bytes": 8075
+    },
+    {
+      "Path": "Kernel/LBL/IntegralFactors.wl",
+      "SHA256": "a19fb448c775d43ce1e3dbf586fd73213770e5994d397077a7e673a9f1d50e67",
+      "Bytes": 26430
+    },
+    {
+      "Path": "Kernel/LBL/IntegralJacobian.wl",
+      "SHA256": "e7dd01e0a0d0a981cc6fdb0095ef939b26bb22489faf7d51ee7d708922ba8c51",
+      "Bytes": 13085
+    },
+    {
+      "Path": "Kernel/LBL/Interface.wl",
+      "SHA256": "77431ba57ce75f2074227144b9704cf3ea22fbd53d33a1783751880b2120bfd7",
+      "Bytes": 36940
+    },
+    {
+      "Path": "Kernel/LBL/MomentumShift.wl",
+      "SHA256": "0851ae599aed13329d086b4e6eb6e85c38d2dbc28454925025ebdf09c5c923fc",
+      "Bytes": 13467
+    },
+    {
+      "Path": "Kernel/LBL/PivotRecursion.wl",
+      "SHA256": "d353bba262ac880898959a56ba4d442390a5d4f55ad4cd11916ba5a5dd6f6eaa",
+      "Bytes": 26036
+    },
+    {
+      "Path": "Kernel/LBL/RecursiveState.wl",
+      "SHA256": "5d1a4c60eb8ee1c33e0fa4414050ec5e6b5bddfab664c2e4c6ef59eb5fbc4fac",
+      "Bytes": 37334
+    },
+    {
+      "Path": "Kernel/LBL/Setup.wl",
+      "SHA256": "f15f1d91dd79e16ec12af0bd0de20a339ee9e5aeeb77b9cbda60e9621836fc64",
+      "Bytes": 35690
+    },
+    {
+      "Path": "Kernel/LinearPropagatorsRepresentation.wl",
+      "SHA256": "6ae7dd8acca2f6067ae274050b5ed9b818bfe4c52866bf4e18b718909b131ecc",
+      "Bytes": 12002
+    },
+    {
+      "Path": "Kernel/ListData.wl",
+      "SHA256": "3f31b5f045bdc5c2d123a77b32fe07d172c2e4a2d7830d692681ccb41371830a",
+      "Bytes": 5649
+    },
+    {
+      "Path": "Kernel/PublicListAPI.wl",
+      "SHA256": "e26d6625022b4f5cfca2af3c6d75a5922dc63e9617946268d0911928af8d38f2",
+      "Bytes": 10742
+    },
+    {
+      "Path": "Kernel/RepresentationErrors.wl",
+      "SHA256": "5b5433691ae316c7f869e6e53d64aebf4b00a2a791cec5284c667e64dce6761f",
+      "Bytes": 3392
+    },
+    {
+      "Path": "Kernel/Standard/Factorization.wl",
+      "SHA256": "1e9378c20830ba11169dfb7ec828d4c6b3f36ec4fe458bdb1719fa483292ddae",
+      "Bytes": 11748
+    },
+    {
+      "Path": "Kernel/Standard/Representation.wl",
+      "SHA256": "a21137244f2016287aafe9b3f8e0ef19148bdf30a3a4e47f495908074c9d908c",
+      "Bytes": 26711
+    },
+    {
+      "Path": "Kernel/init.m",
+      "SHA256": "cc135bdaf0777ea9644333634fdc30ce9b5d975da71b0cd5d0946934cbb8f312",
+      "Bytes": 143
+    },
+    {
+      "Path": "LIST_API.md",
+      "SHA256": "239f8ade92a6dff2c864af0bfcddd4c75f469d135176fe7ef5bfc889df7db4e4",
+      "Bytes": 12720
+    },
+    {
+      "Path": "QuickStart.nb",
+      "SHA256": "291994576301d36b91bd6c9d6381e28c2ee14707215e9038a86d6bd5969dd0ea",
+      "Bytes": 12946
+    },
+    {
+      "Path": "README.md",
+      "SHA256": "fac22dcce1b84f4f59765fe3cf68e53d502f4d06710096b4e675e5d4060f012e",
+      "Bytes": 11001
+    },
+    {
+      "Path": "RELEASE_NOTES.md",
+      "SHA256": "5386bb6b178d35bb1f8f90e4530e139eccd962e2b096fa034780f72efd9983b0",
+      "Bytes": 14368
+    },
+    {
+      "Path": "SelfTest.wls",
+      "SHA256": "6e2d375139900fa2b2e1e580b7d72d233e298fd705fc468beba404439d49bd03",
+      "Bytes": 2230
+    },
+    {
+      "Path": "Usage.nb",
+      "SHA256": "6256e0ded3a468464e3bc21b462e720c29daeaf673acc73ac375e5b4accbdb9e",
+      "Bytes": 34432
+    },
+    {
+      "Path": "VERSION",
+      "SHA256": "634e006dbc6fcb389a817826e0eaffd5aae53719cee13154d7151c0789201807",
+      "Bytes": 14
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "Source": "BaikovPackageIntegrated/ISPConstruction",
+  "Changes": [
+    "Isolate all package contexts below BaikovForge`ISP`Engine`.",
+    "Omit non-English source comments and translate runtime strings.",
+    "Remove legacy ISP validator bodies and route candidate checks through shared BaikovForge Gram substitution checks.",
+    "For fixed Stage A rows, construct polygons directly without topological-basis boundary scans.",
+    "Preserve the established search algorithms and relative dependencies.",
+    "Retain complete closed graph boundaries and use constrained polygon recovery after a rejected exact-rank completion.",
+    "Replace runtime data records and caches with actual Lists and local key-access functions; retain the mathematical search and shared Gram-validation algorithms."
+  ],
+  "Files": [
+    {
+      "File": "Algebraic_Method_Canonical/AlgebraicMethod_AllDependencies_Canonical.wl",
+      "OriginalSHA256": "df269698786a9f9ca1e95517e8abdf0420477d252afaa3a1e36c1da0448471ee",
+      "ImportedSHA256": "5b08142bbdec89f75e6e70c24e52c1c892b1eab7c813477a8c6e6b7a039af779",
+      "ListRuntimeSHA256": "bdedf0ce68928d92e3036cf595c11f0ccc825f7abc40f1038963568100b7ae54"
+    },
+    {
+      "File": "Algebraic_Method_Canonical/BaikovMomentumPolygonComplete.wl",
+      "OriginalSHA256": "034670f0fad4a25ac070aec9c716875e96d38eedbaf7a5180d79f581f4f1609a",
+      "ImportedSHA256": "fcb646269ea4a7fe00b77d7b819cd709858e55ebaba73331c61cb7d684ec27ac",
+      "ListRuntimeSHA256": "646399587e76c2f6c5096f646823a0d76f75f5c7da57a639474b2a4481d9292a"
+    },
+    {
+      "File": "Algebraic_Method_Canonical/CanonicalMaster.wl",
+      "OriginalSHA256": "9a13afe8a1436d9bc82b684d260cbfe1d30de7beb7a4d8b92e47b615426f802f",
+      "ImportedSHA256": "c1772dd6f79ebfbb3de212efceea6b383f9ca6706fb59f1d9ba11050f9fb3407",
+      "ListRuntimeSHA256": "6d80107238529a263a1a71b3db19f16409d9e42ec5ba9b1230fd92cf729b0a1f"
+    },
+    {
+      "File": "Algebraic_Method_Canonical/CanonicalSelfCheck.wl",
+      "OriginalSHA256": "0c31f84ef2c18254bdbfb6a8e7019a32256e81a24296012203eea3f7877fe2f5",
+      "ImportedSHA256": "7d9c92c81338b8c89ca66f79e5963ca71d7562c0442e7d4a936d752078c93400",
+      "ListRuntimeSHA256": "def3456669ef00beb0a9991a695f3b93d1cbbb8808ca26a166ce169992fbb5ed"
+    },
+    {
+      "File": "Algebraic_Method_Canonical/CanonicalValidator.wl",
+      "OriginalSHA256": "376f409c95a937559d19ffb1efc8ba02d1af3bcaa4f6292751947ee7ef38c34c",
+      "ImportedSHA256": "76995b881a11b02e85199b0c930424025e1692b157affd2aca86c0c86565c46e",
+      "ListRuntimeSHA256": "9bfcca51ea7b6f477c7307fdcd2ead9385c2ef755d251fc369607305bcedccb8"
+    },
+    {
+      "File": "BaikovISPConstruction.wl",
+      "OriginalSHA256": "a3153dd5a35aa04a5037f60bc91898ae6b601d5383bb5d34534021082f076e01",
+      "ImportedSHA256": "aa17f87d1ce158f00babec0e66f3629780dbbfc4ef24e997299bfeb757dea193",
+      "ListRuntimeSHA256": "1a1b171a7f3aea8ab08a6da10f43dfac41bbd9d15cf2560824b3a897c6d0aac4"
+    },
+    {
+      "File": "ComponentIntrinsicConditionCounter.wl",
+      "OriginalSHA256": "a95d145347b63c23053bc91012810ae03fdfbb1fa8d52f063cfec0159b17e2b3",
+      "ImportedSHA256": "3b2c584d349fcfce98797a915371381b4cf818162d301e64e707761d467df852",
+      "ListRuntimeSHA256": "9663d7910bf606e41f89a8df7716e840aba0c6088aaad78fba48f88b90e99d64"
+    },
+    {
+      "File": "ExternalInfinityVertices.wl",
+      "OriginalSHA256": "45061c6563bf4d4463ebaabf854af39e5e08b15421d821a16d9a24fccb469446",
+      "ImportedSHA256": "e42c24caa65236abc788ef140a132dd00dff0c798d24fba21c2a5d591c6e3835",
+      "ListRuntimeSHA256": "1723d74b54b0a5ac8acec2e71e048fffadb3bba7075c44f545854d1389e65c83"
+    },
+    {
+      "File": "FinalISPCountingReport.wl",
+      "OriginalSHA256": "9fc42158d445adf6da7fde3314f74145509b1b13ff85542f778851b4ce2fc0db",
+      "ImportedSHA256": "19c6fada43fc8afa2253b36f72f39ac60447b9a06e1b0ac3dfd4f79f9741a0c3",
+      "ListRuntimeSHA256": "d5df739e6673be44faae7339b0bd7941167bccb09395696260a915e081c40193"
+    },
+    {
+      "File": "FindPlusMinusCycleBoundaryCases.wl",
+      "OriginalSHA256": "3a399b307727bc34ad72fcd08574145e22e7fb86cc7e8c78f31feaa9fb569a12",
+      "ImportedSHA256": "3a399b307727bc34ad72fcd08574145e22e7fb86cc7e8c78f31feaa9fb569a12",
+      "ListRuntimeSHA256": "43f0cf6b81f414e6568f380218df1388c03fa5cd00b4c430b0cfee8ac3e1c245"
+    },
+    {
+      "File": "FixedBasisOrderedGraphISPCount.wl",
+      "OriginalSHA256": "04f940db81fc7a897236b0ebbbdc0b6adced475d90403590d9460f6e9074e6cb",
+      "ImportedSHA256": "9c5c94705321a3e4c6660cbe0364fc6d24e6ef7ae8910c27f3ba29476e049003",
+      "ListRuntimeSHA256": "0cc99c74df0024b12ec9ef7b4490505f70e30aed9a5976b4ecda00a4319dc5f4"
+    },
+    {
+      "File": "FixedBasisOrderedGraphISPCount_WithOrderedOpening.wl",
+      "OriginalSHA256": "5edabc7e1b3dd0c7c7f50d438530e8121b8c8e972487bcddf4e10832b74a53c4",
+      "ImportedSHA256": "0c3f00d54bb00b6cf6eb85acc02a49653361b48f725d46112ffae420702d190e",
+      "ListRuntimeSHA256": "b24124b0b4dc5998f1831bf6733faad7444f6f522ed5e704aeefcb24521b1095"
+    },
+    {
+      "File": "GraphQuadraticClosureCounting.wl",
+      "OriginalSHA256": "3a204978501c77a0f982b93d11c62b2ad2d05a712b462e7760665fa5052ac649",
+      "ImportedSHA256": "d1aeb6de25ce14e945b63c8f7efa61ae25b4e4a6381df70b5597492c14e8ffb6",
+      "ListRuntimeSHA256": "190a966aeab17410519fe28f312d3efe6222adb18d527a3b98fd49a0551bf3d0"
+    },
+    {
+      "File": "LaplacianBoundaryClosureCounting.wl",
+      "OriginalSHA256": "e5d40ff1cd82af7ee5b3d0ac6cf8e5922585881889f06efa3050d599d7bc6b60",
+      "ImportedSHA256": "22d2b635acd6cd47edcf60f4503b68537edaf3976f584b9457b21625ace83fe3",
+      "ListRuntimeSHA256": "1da6c8ae48d8cbdd73e6b15fd660cef9cf18d27f73208775f56bb585bada9948"
+    },
+    {
+      "File": "MomentumPolygonCompletion.wl",
+      "OriginalSHA256": "7078e37e6a60a64f17b398deabf9d07bfe8b6868c81fd7777acd8509750bda4d",
+      "ImportedSHA256": "7078e37e6a60a64f17b398deabf9d07bfe8b6868c81fd7777acd8509750bda4d",
+      "ListRuntimeSHA256": "36a7c44db30e356160b45ef2ec50176d64c446eae5f8dbb12a89b558de13b45f"
+    },
+    {
+      "File": "OrderedLoopBoundaryCountingV2.wl",
+      "OriginalSHA256": "2c8fd4e87a7ea001931063e9a9ac342109d3dfca892183a4aeea33ff30a02fec",
+      "ImportedSHA256": "1c1a5b8fdc82ad0f94ba705036944f056afe96f29f7c9fbc23d9b0834ca3786e",
+      "ListRuntimeSHA256": "2e42ba4712e5debc4325177bfaf3bb8ce89ce7efb0a0c50380f8b7f3db8252e5"
+    },
+    {
+      "File": "OrderedLoopGramRankCounting.wl",
+      "OriginalSHA256": "9fddd21a18d1c12e29a281ed6903b36f1c186584d8779f7dc35a10133ade94a0",
+      "ImportedSHA256": "d3e28825dd6c4161dbe18df20d5663c6696363733f9be773e6c91733c35444df",
+      "ListRuntimeSHA256": "bdd196e799111f2d1142f3327992c9399a18b6a774dac3bd749c9a4309bbc1b5"
+    },
+    {
+      "File": "OrderedVertexOpening.wl",
+      "OriginalSHA256": "95e4753c1d24bcedb9a05a94bad6ca438ea6886f6fe2761f72e49c4efbdfaed2",
+      "ImportedSHA256": "a15e6b182a079ebdb4bec154a8cd162b2445c9d50f39728405f9984b1756a04a",
+      "ListRuntimeSHA256": "9d2c2abcfed849dd214ad30a30f99407aedf4b03936ba2c4fd94281017907361"
+    },
+    {
+      "File": "RedundancyConditionScanner.wl",
+      "OriginalSHA256": "1a94d0622f8842614cdcb7e99075b41f55ff50fb2023121b6648c08d7734ac2c",
+      "ImportedSHA256": "90b660cd39cb85d47e2b1bcecf8fb18af1661f674dd06b8540d7491b4bbe6596",
+      "ListRuntimeSHA256": "c241b6ee1e11780736df4a8a8670f81705ea72ff869c748677fd32aac651fdc7"
+    },
+    {
+      "File": "StandardBaikovCount.wl",
+      "OriginalSHA256": "15bbc0c553d529099db162b899e1b96d4e36cc9e7cfe57da05ef6a064ae84380",
+      "ImportedSHA256": "6e73aa426ef4bcc9be8730b7a4ced4043e0daf73b209453f9d1377eb7f3fa425",
+      "ListRuntimeSHA256": "874b7a1b3a9d3924e96e0974dadb2b17c9ba14954efdecbe0f061ca8ef82f738"
+    },
+    {
+      "File": "TopologicalLoopBasesOnly.wl",
+      "OriginalSHA256": "c04cc0672e6410549727ca1d1392853209687a5c841ae6734d43c7aa4406f513",
+      "ImportedSHA256": "31b900189642fba768c609ecd5afd4cdf6b250760fc5f4a96a8dc06bb7070c68",
+      "ListRuntimeSHA256": "dec8bac2c9b5859fd82882eba44c32d2427e60b0a74d0ec6c76e5f33ac340054"
+    },
+    {
+      "File": "TopologicalLoopOrderFastScan.wl",
+      "OriginalSHA256": "fdc1fc5988eafb14bfa076a0a5f43adb715a576ea99bd81ad541efa922db4790",
+      "ImportedSHA256": "bb811f06a92131806972a3f2435941ee7d890e08b85e305434b7cf8f61e85ba9",
+      "ListRuntimeSHA256": "3d19a85c69bfcf70cc120b9d3c98ee590f14e690b339befa874ba15ca6acf817"
+    },
+    {
+      "File": "TopologicalLoopOrderScan.wl",
+      "OriginalSHA256": "b22085d24abf19f6a3266081e2c8776bb40d2118733a2f3750f5149d24896997",
+      "ImportedSHA256": "335be1a1d8756b4029af50010e93c696db064846056370626b655dc917a984d2",
+      "ListRuntimeSHA256": "d87f5c64d8a5cb772d99a3da962474b78fcc50d66f0c8dde8f1cac405d49f3ef"
+    },
+    {
+      "File": "TopologicalLoopOrderScanV2.wl",
+      "OriginalSHA256": "661c40dadc7cbb614cfcfe4f3d4539da65f6f1e11dc557c45ed346de33069c60",
+      "ImportedSHA256": "738b0a9f0cd617a947370ba3a18623d532f669c0e6aceaafd8fe11c9cd27c19d",
+      "ListRuntimeSHA256": "5dbe11fbf2ed478ab6d195744e078115004beba4ffe9bff3245e20a71c60c1a7"
+    },
+    {
+      "File": "ValidateDPxLogic.wl",
+      "OriginalSHA256": "77ccdc8349dce8a4b8e045fc18ddcdce31638b53a4be305e7f182bdca0697135",
+      "ImportedSHA256": "5d5542912df133c8b01296c61b9543e898c4d7daa75a1e08676eb103eab54a06",
+      "ListRuntimeSHA256": "e895920e1bbc9f5691e4096008272f35aee10ca4a5b11332201cb6c59976c138"
+    }
+  ],
+  "LocalReleaseFiles": [
+    {
+      "File": "BaikovISPConstruction.wl",
+      "ReleaseSHA256": "9e96783790aa7d00d4cdd53bdb964af6adb5e46dfb8934346952d1318e9df3e5",
+      "Origin": "Imported source with local release modifications"
+    },
+    {
+      "File": "OrderedLoopGramRankCounting.wl",
+      "ReleaseSHA256": "970287f5d23aff4c770a914c9eee8f43d960e638fb711eca80c2f0627d487f9e",
+      "Origin": "Imported source with local release modifications"
+    }
+  ],
+  "LocalAdapters": [
+    {
+      "File": "PolygonRecovery.wl",
+      "SHA256": "8654f44a668ac26d4cfabd02f85fc42ef50e497eb60b89f47053250ab6ddbd63",
+      "Role": "Closed graph boundary diagonal and cyclic-order backtracking through the shared representation gate"
+    }
+  ],
+  "ListRuntimeVersion": "0.2.0-test.1"
+}

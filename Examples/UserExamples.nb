@@ -1,0 +1,708 @@
+Notebook[{Cell["BaikovForge \[LongDash] Additional examples", "Title"], 
+  Cell[BoxData[RowBox[{RowBox[{"Get", "[", RowBox[{"FileNameJoin", "[", 
+          RowBox[{"{", RowBox[{RowBox[{"ParentDirectory", "[", 
+                RowBox[{"NotebookDirectory", "[", "]"}], "]"}], ",", 
+              "\"BaikovForge.wl\""}], "}"}], "]"}], "]"}], ";"}]], "Input"], 
+  Cell[CellGroupData[{Cell["Examples from the test notebook", "Section"], 
+     Cell["These fifteen distinct examples retain the original physical \
+propagators and loop configurations. Duplicate inputs and saved outputs have \
+been omitted. Evaluate one subsection at a time, starting with its input \
+cell.", "Text"], Cell["For four- and five-loop examples, CompleteLBLISPs is \
+used to complete the given configuration. Replace it with BaikovLBLISPs if a \
+global basis and order search is desired. Gram names and matrices are \
+available before the optional explicit expression is evaluated.", "Text"], 
+     Cell["For four-leg scattering, all external squares vanish. With the \
+first three displayed independent momenta a,b,c, s=(a+b)^2, t=(a+c)^2 and \
+u=(b+c)^2=-s-t. The dependent box has only two independent external momenta \
+and uses s alone. For five or six legs, sij=(pi+pj)^2, every external square \
+is zero, and the final pair invariant is eliminated so the negative-sum leg \
+is also massless. No additional four-dimensional Gram constraint is imposed."\
+, "Text"], Cell[CellGroupData[{Cell["1. Linearly dependent box", 
+         "Subsection"], Cell["Automatic search for a parametrization with the \
+minimum number of ISPs.", "Text"], 
+        Cell[BoxData[RowBox[{RowBox[{"internal", "=", RowBox[{"{", "k", 
+                "}"}]}], ";", RowBox[{"external", "=", RowBox[{"{", 
+                RowBox[{"p1", ",", "p2", ",", RowBox[{"-", "p1"}], ",", 
+                  RowBox[{"-", "p2"}]}], "}"}]}], ";", 
+            RowBox[{"propagators", "=", RowBox[{"{", RowBox[{SuperscriptBox[
+                   "k", "2"], ",", SuperscriptBox[RowBox[{"(", RowBox[
+                      {"k", "+", "p1"}], ")"}], "2"], ",", SuperscriptBox[
+                   RowBox[{"(", RowBox[{"k", "+", "p1", "+", "p2"}], ")"}], 
+                   "2"], ",", SuperscriptBox[RowBox[{"(", RowBox[{"k", "+", 
+                       "p2"}], ")"}], "2"]}], "}"}]}], ";", 
+            RowBox[{"replacements", "=", RowBox[{"{", RowBox[
+                 {RowBox[{SuperscriptBox["p1", "2"], "\[Rule]", "0"}], ",", 
+                  RowBox[{SuperscriptBox["p2", "2"], "\[Rule]", "0"}], ",", 
+                  RowBox[{RowBox[{"p1", " ", "p2"}], "\[Rule]", FractionBox[
+                     "s", "2"]}]}], "}"}]}], ";"}]], "Input"], 
+        Cell[BoxData[RowBox[{RowBox[{"lblISPData", "=", RowBox[{
+                "BaikovLBLISPs", "[", RowBox[{"internal", ",", "external", 
+                  ",", "propagators", ",", "replacements"}], "]"}]}], ";", 
+            RowBox[{"details", "=", RowBox[{"LbLBaikovDetails", "@@", 
+                RowBox[{"Last", "[", "lblISPData", "]"}]}]}], ";", 
+            RowBox[{"{", RowBox[{RowBox[{"lblISPData", 
+                  "\[LeftDoubleBracket]", "1", "\[RightDoubleBracket]"}], 
+                ",", RowBox[{"details", "\[LeftDoubleBracket]", "3", 
+                  "\[RightDoubleBracket]"}]}], "}"}]}]], "Input", 
+         CellTags -> {"UserNotebookCase", "1"}], Cell["Optional: evaluate the \
+next cell to substitute the Gram determinants into the complete expression. \
+This can be expensive for large graphs.", "Text"], 
+        Cell[BoxData[RowBox[{RowBox[{"integral", "=", RowBox[{"LbLBaikov", 
+                "@@", RowBox[{"Last", "[", "lblISPData", "]"}]}]}], ";", 
+            "integral"}]], "Input", CellTags -> "ExplicitIntegralOptional"], 
+        Cell["All external legs, including the negative-sum leg, are massless \
+and on shell. Internal propagator masses are unchanged.", "Text"]}, Closed]], 
+     Cell[CellGroupData[{Cell["2. Product of two tadpoles", "Subsection"], 
+        Cell["Automatic search for a parametrization with the minimum number \
+of ISPs.", "Text"], Cell[BoxData[RowBox[{RowBox[{"internal", "=", 
+              RowBox[{"{", RowBox[{"k1", ",", "k2"}], "}"}]}], ";", 
+            RowBox[{"external", "=", RowBox[{"{", "}"}]}], ";", 
+            RowBox[{"propagators", "=", RowBox[{"{", RowBox[
+                 {RowBox[{SuperscriptBox["k1", "2"], "-", "mm1"}], ",", 
+                  RowBox[{SuperscriptBox["k2", "2"], "-", "mm2"}]}], "}"}]}], 
+            ";", RowBox[{"replacements", "=", RowBox[{"{", RowBox[
+                 {RowBox[{"mm1", "\[Rule]", SuperscriptBox["m1", "2"]}], ",", 
+                  RowBox[{"mm2", "\[Rule]", SuperscriptBox["m2", "2"]}]}], 
+                "}"}]}], ";"}]], "Input"], 
+        Cell[BoxData[RowBox[{RowBox[{"lblISPData", "=", RowBox[{
+                "BaikovLBLISPs", "[", RowBox[{"internal", ",", "external", 
+                  ",", "propagators", ",", "replacements"}], "]"}]}], ";", 
+            RowBox[{"details", "=", RowBox[{"LbLBaikovDetails", "@@", 
+                RowBox[{"Last", "[", "lblISPData", "]"}]}]}], ";", 
+            RowBox[{"{", RowBox[{RowBox[{"lblISPData", 
+                  "\[LeftDoubleBracket]", "1", "\[RightDoubleBracket]"}], 
+                ",", RowBox[{"details", "\[LeftDoubleBracket]", "3", 
+                  "\[RightDoubleBracket]"}]}], "}"}]}]], "Input", 
+         CellTags -> {"UserNotebookCase", "2"}], Cell["Optional: evaluate the \
+next cell to substitute the Gram determinants into the complete expression. \
+This can be expensive for large graphs.", "Text"], 
+        Cell[BoxData[RowBox[{RowBox[{"integral", "=", RowBox[{"LbLBaikov", 
+                "@@", RowBox[{"Last", "[", "lblISPData", "]"}]}]}], ";", 
+            "integral"}]], "Input", CellTags -> "ExplicitIntegralOptional"], 
+        Cell["Vacuum graphs have no external-leg kinematics; any listed rules \
+identify squared internal masses.", "Text"]}, Closed]], 
+     Cell[CellGroupData[{Cell["3. Factorized triangle subgraphs", 
+         "Subsection"], Cell["Automatic search for a parametrization with the \
+minimum number of ISPs.", "Text"], 
+        Cell[BoxData[RowBox[{RowBox[{"internal", "=", RowBox[{"{", 
+                RowBox[{"k1", ",", "k2"}], "}"}]}], ";", 
+            RowBox[{"external", "=", RowBox[{"{", RowBox[{"p1", ",", "p2", 
+                  ",", "p3", ",", RowBox[{RowBox[{"-", "p1"}], "-", "p2", 
+                    "-", "p3"}]}], "}"}]}], ";", RowBox[{"propagators", "=", 
+              RowBox[{"{", RowBox[{SuperscriptBox["k1", "2"], ",", 
+                  SuperscriptBox[RowBox[{"(", RowBox[{"k1", "+", "p1"}], 
+                     ")"}], "2"], ",", SuperscriptBox[RowBox[{"(", RowBox[
+                      {"k1", "+", "p1", "+", "p2"}], ")"}], "2"], ",", 
+                  SuperscriptBox["k2", "2"], ",", SuperscriptBox[RowBox[
+                    {"(", RowBox[{"k2", "+", "p3"}], ")"}], "2"], ",", 
+                  SuperscriptBox[RowBox[{"(", RowBox[{"k2", "-", "p1", "-", 
+                       "p2"}], ")"}], "2"]}], "}"}]}], ";", 
+            RowBox[{"replacements", "=", RowBox[{"{", RowBox[
+                 {RowBox[{SuperscriptBox["p1", "2"], "\[Rule]", "0"}], ",", 
+                  RowBox[{SuperscriptBox["p2", "2"], "\[Rule]", "0"}], ",", 
+                  RowBox[{SuperscriptBox["p3", "2"], "\[Rule]", "0"}], ",", 
+                  RowBox[{RowBox[{"p1", " ", "p2"}], "\[Rule]", FractionBox[
+                     "s", "2"]}], ",", RowBox[{RowBox[{"p1", " ", "p3"}], 
+                    "\[Rule]", FractionBox["t", "2"]}], ",", RowBox[
+                   {RowBox[{"p2", " ", "p3"}], "\[Rule]", RowBox[
+                     {FractionBox["1", "2"], " ", RowBox[{"(", RowBox[
+                         {RowBox[{"-", "s"}], "-", "t"}], ")"}]}]}]}], 
+                "}"}]}], ";"}]], "Input"], 
+        Cell[BoxData[RowBox[{RowBox[{"lblISPData", "=", RowBox[{
+                "BaikovLBLISPs", "[", RowBox[{"internal", ",", "external", 
+                  ",", "propagators", ",", "replacements"}], "]"}]}], ";", 
+            RowBox[{"details", "=", RowBox[{"LbLBaikovDetails", "@@", 
+                RowBox[{"Last", "[", "lblISPData", "]"}]}]}], ";", 
+            RowBox[{"{", RowBox[{RowBox[{"lblISPData", 
+                  "\[LeftDoubleBracket]", "1", "\[RightDoubleBracket]"}], 
+                ",", RowBox[{"details", "\[LeftDoubleBracket]", "3", 
+                  "\[RightDoubleBracket]"}]}], "}"}]}]], "Input", 
+         CellTags -> {"UserNotebookCase", "3"}], Cell["Optional: evaluate the \
+next cell to substitute the Gram determinants into the complete expression. \
+This can be expensive for large graphs.", "Text"], 
+        Cell[BoxData[RowBox[{RowBox[{"integral", "=", RowBox[{"LbLBaikov", 
+                "@@", RowBox[{"Last", "[", "lblISPData", "]"}]}]}], ";", 
+            "integral"}]], "Input", CellTags -> "ExplicitIntegralOptional"], 
+        Cell["All external legs, including the negative-sum leg, are massless \
+and on shell. Internal propagator masses are unchanged.", "Text"]}, Closed]], 
+     Cell[CellGroupData[{Cell["4. Three-loop manual ISP coordinates", 
+         "Subsection"], Cell["The supplied ISP coordinates are retained.", 
+         "Text"], Cell[BoxData[RowBox[{RowBox[{"internal", "=", 
+              RowBox[{"{", RowBox[{"k3", ",", "k2", ",", "k1"}], "}"}]}], 
+            ";", RowBox[{"external", "=", RowBox[{"{", RowBox[{"p1", ",", 
+                  "p2", ",", "p4", ",", RowBox[{RowBox[{"-", "p1"}], "-", 
+                    "p2", "-", "p4"}]}], "}"}]}], ";", 
+            RowBox[{"propagators", "=", RowBox[{"{", RowBox[{SuperscriptBox[
+                   RowBox[{"(", RowBox[{"k1", "-", "p1"}], ")"}], "2"], ",", 
+                  SuperscriptBox[RowBox[{"(", RowBox[{"k1", "-", "p1", "-", 
+                       "p2"}], ")"}], "2"], ",", SuperscriptBox[RowBox[
+                    {"(", RowBox[{"k1", "+", "p4"}], ")"}], "2"], ",", 
+                  SuperscriptBox[RowBox[{"(", RowBox[{"k3", "+", "p4"}], 
+                     ")"}], "2"], ",", SuperscriptBox["k3", "2"], ",", 
+                  SuperscriptBox["k2", "2"], ",", SuperscriptBox[RowBox[
+                    {"(", RowBox[{"k2", "-", "p1"}], ")"}], "2"], ",", 
+                  SuperscriptBox[RowBox[{"(", RowBox[{"k1", "-", "k2"}], 
+                     ")"}], "2"], ",", SuperscriptBox[RowBox[{"(", RowBox[
+                      {"k2", "-", "k3"}], ")"}], "2"], ",", SuperscriptBox[
+                   RowBox[{"(", RowBox[{"k1", "-", "k3"}], ")"}], "2"]}], 
+                "}"}]}], ";", RowBox[{"replacements", "=", RowBox[{"{", 
+                RowBox[{RowBox[{SuperscriptBox["p1", "2"], "\[Rule]", "0"}], 
+                  ",", RowBox[{SuperscriptBox["p2", "2"], "\[Rule]", "0"}], 
+                  ",", RowBox[{SuperscriptBox["p4", "2"], "\[Rule]", "0"}], 
+                  ",", RowBox[{RowBox[{"p1", " ", "p2"}], "\[Rule]", 
+                    FractionBox["s", "2"]}], ",", RowBox[{RowBox[{"p1", " ", 
+                      "p4"}], "\[Rule]", FractionBox["t", "2"]}], ",", 
+                  RowBox[{RowBox[{"p2", " ", "p4"}], "\[Rule]", RowBox[
+                     {FractionBox["1", "2"], " ", RowBox[{"(", RowBox[
+                         {RowBox[{"-", "s"}], "-", "t"}], ")"}]}]}]}], 
+                "}"}]}], ";", RowBox[{"isps", "=", RowBox[{"{", 
+                RowBox[{SuperscriptBox[RowBox[{"(", RowBox[{"k2", "+", 
+                       "p4"}], ")"}], "2"], ",", SuperscriptBox["k1", "2"]}], 
+                "}"}]}], ";"}]], "Input"], 
+        Cell[BoxData[RowBox[{RowBox[{"details", "=", RowBox[{
+                "LbLBaikovDetails", "[", RowBox[{"internal", ",", "external", 
+                  ",", "propagators", ",", "replacements", ",", "isps"}], 
+                "]"}]}], ";", RowBox[{"details", "\[LeftDoubleBracket]", "3", 
+              "\[RightDoubleBracket]"}]}]], "Input", 
+         CellTags -> {"UserNotebookCase", "4"}], Cell["Optional: evaluate the \
+next cell to substitute the Gram determinants into the complete expression. \
+This can be expensive for large graphs.", "Text"], 
+        Cell[BoxData[RowBox[{RowBox[{"integral", "=", RowBox[{"LbLBaikov", 
+                "[", RowBox[{"internal", ",", "external", ",", "propagators", 
+                  ",", "replacements", ",", "isps"}], "]"}]}], ";", 
+            "integral"}]], "Input", CellTags -> "ExplicitIntegralOptional"], 
+        Cell["All external legs, including the negative-sum leg, are massless \
+and on shell. Internal propagator masses are unchanged.", "Text"]}, Closed]], 
+     Cell[CellGroupData[
+       {Cell["5. Nonplanar three-loop four-point graph (K3,3)", 
+         "Subsection"], Cell["Automatic search for a parametrization with the \
+minimum number of ISPs.", "Text"], 
+        Cell[BoxData[RowBox[{RowBox[{"internal", "=", RowBox[{"{", 
+                RowBox[{"k1", ",", "k2", ",", "k3"}], "}"}]}], ";", 
+            RowBox[{"external", "=", RowBox[{"{", RowBox[{"p1", ",", "p2", 
+                  ",", "p3", ",", RowBox[{RowBox[{"-", "p1"}], "-", "p2", 
+                    "-", "p3"}]}], "}"}]}], ";", RowBox[{"propagators", "=", 
+              RowBox[{"{", RowBox[{SuperscriptBox["k1", "2"], ",", 
+                  SuperscriptBox["k2", "2"], ",", SuperscriptBox[RowBox[
+                    {"(", RowBox[{"k2", "+", "k3", "+", "p1"}], ")"}], "2"], 
+                  ",", SuperscriptBox["k3", "2"], ",", SuperscriptBox[
+                   RowBox[{"(", RowBox[{RowBox[{"-", "k3"}], "-", "p1"}], 
+                     ")"}], "2"], ",", SuperscriptBox[RowBox[{"(", RowBox[
+                      {RowBox[{"-", "k1"}], "-", "p2"}], ")"}], "2"], ",", 
+                  SuperscriptBox[RowBox[{"(", RowBox[{"k1", "+", "k3"}], 
+                     ")"}], "2"], ",", SuperscriptBox[RowBox[{"(", RowBox[
+                      {"k1", "-", "k2", "+", "p2"}], ")"}], "2"], ",", 
+                  SuperscriptBox[RowBox[{"(", RowBox[{RowBox[{"-", "k2"}], 
+                       "-", "k3", "+", "p2", "+", "p3"}], ")"}], "2"], ",", 
+                  SuperscriptBox[RowBox[{"(", RowBox[{RowBox[{"-", "k1"}], 
+                       "+", "k2", "-", "p2", "-", "p3"}], ")"}], "2"]}], 
+                "}"}]}], ";", RowBox[{"replacements", "=", RowBox[{"{", 
+                RowBox[{RowBox[{SuperscriptBox["p1", "2"], "\[Rule]", "0"}], 
+                  ",", RowBox[{SuperscriptBox["p2", "2"], "\[Rule]", "0"}], 
+                  ",", RowBox[{SuperscriptBox["p3", "2"], "\[Rule]", "0"}], 
+                  ",", RowBox[{RowBox[{"p1", " ", "p2"}], "\[Rule]", 
+                    FractionBox["s", "2"]}], ",", RowBox[{RowBox[{"p1", " ", 
+                      "p3"}], "\[Rule]", FractionBox["t", "2"]}], ",", 
+                  RowBox[{RowBox[{"p2", " ", "p3"}], "\[Rule]", RowBox[
+                     {FractionBox["1", "2"], " ", RowBox[{"(", RowBox[
+                         {RowBox[{"-", "s"}], "-", "t"}], ")"}]}]}]}], 
+                "}"}]}], ";"}]], "Input"], 
+        Cell[BoxData[RowBox[{RowBox[{"lblISPData", "=", RowBox[{
+                "BaikovLBLISPs", "[", RowBox[{"internal", ",", "external", 
+                  ",", "propagators", ",", "replacements"}], "]"}]}], ";", 
+            RowBox[{"details", "=", RowBox[{"LbLBaikovDetails", "@@", 
+                RowBox[{"Last", "[", "lblISPData", "]"}]}]}], ";", 
+            RowBox[{"{", RowBox[{RowBox[{"lblISPData", 
+                  "\[LeftDoubleBracket]", "1", "\[RightDoubleBracket]"}], 
+                ",", RowBox[{"details", "\[LeftDoubleBracket]", "3", 
+                  "\[RightDoubleBracket]"}]}], "}"}]}]], "Input", 
+         CellTags -> {"UserNotebookCase", "5"}], Cell["Optional: evaluate the \
+next cell to substitute the Gram determinants into the complete expression. \
+This can be expensive for large graphs.", "Text"], 
+        Cell[BoxData[RowBox[{RowBox[{"integral", "=", RowBox[{"LbLBaikov", 
+                "@@", RowBox[{"Last", "[", "lblISPData", "]"}]}]}], ";", 
+            "integral"}]], "Input", CellTags -> "ExplicitIntegralOptional"], 
+        Cell["All external legs, including the negative-sum leg, are massless \
+and on shell. Internal propagator masses are unchanged.", "Text"]}, Closed]], 
+     Cell[CellGroupData[{Cell["6. Three-loop vacuum chain", "Subsection"], 
+        Cell["Automatic search for a parametrization with the minimum number \
+of ISPs.", "Text"], Cell[BoxData[RowBox[{RowBox[{"internal", "=", 
+              RowBox[{"{", RowBox[{"k1", ",", "k2", ",", "k3"}], "}"}]}], 
+            ";", RowBox[{"external", "=", RowBox[{"{", "}"}]}], ";", 
+            RowBox[{"propagators", "=", RowBox[{"{", RowBox[
+                 {RowBox[{SuperscriptBox["k1", "2"], "-", SuperscriptBox[
+                     "m1", "2"]}], ",", RowBox[{SuperscriptBox["k2", "2"], 
+                    "-", SuperscriptBox["m2", "2"]}], ",", RowBox[
+                   {SuperscriptBox[RowBox[{"(", RowBox[{"k2", "-", "k3"}], 
+                       ")"}], "2"], "-", SuperscriptBox["m2", "2"]}], ",", 
+                  RowBox[{SuperscriptBox[RowBox[{"(", RowBox[{"k1", "-", 
+                         "k2"}], ")"}], "2"], "-", SuperscriptBox["m1", 
+                     "2"]}], ",", RowBox[{SuperscriptBox["k3", "2"], "-", 
+                    SuperscriptBox["m3", "2"]}], ",", RowBox[{SuperscriptBox[
+                     RowBox[{"(", RowBox[{RowBox[{"-", "k1"}], "+", "k2", 
+                         "-", "k3"}], ")"}], "2"], "-", SuperscriptBox["m3", 
+                     "2"]}]}], "}"}]}], ";", RowBox[{"replacements", "=", 
+              RowBox[{"{", RowBox[{RowBox[{SuperscriptBox["m1", "2"], 
+                    "\[Rule]", "M1sq"}], ",", RowBox[{SuperscriptBox["m2", 
+                     "2"], "\[Rule]", "M2sq"}], ",", RowBox[{SuperscriptBox[
+                     "m3", "2"], "\[Rule]", "M3sq"}]}], "}"}]}], ";"}]], 
+         "Input"], Cell[BoxData[RowBox[{RowBox[{"lblISPData", "=", 
+              RowBox[{"BaikovLBLISPs", "[", RowBox[{"internal", ",", 
+                  "external", ",", "propagators", ",", "replacements"}], 
+                "]"}]}], ";", RowBox[{"details", "=", RowBox[{
+                "LbLBaikovDetails", "@@", RowBox[{"Last", "[", "lblISPData", 
+                  "]"}]}]}], ";", RowBox[{"{", RowBox[{RowBox[{"lblISPData", 
+                  "\[LeftDoubleBracket]", "1", "\[RightDoubleBracket]"}], 
+                ",", RowBox[{"details", "\[LeftDoubleBracket]", "3", 
+                  "\[RightDoubleBracket]"}]}], "}"}]}]], "Input", 
+         CellTags -> {"UserNotebookCase", "6"}], Cell["Optional: evaluate the \
+next cell to substitute the Gram determinants into the complete expression. \
+This can be expensive for large graphs.", "Text"], 
+        Cell[BoxData[RowBox[{RowBox[{"integral", "=", RowBox[{"LbLBaikov", 
+                "@@", RowBox[{"Last", "[", "lblISPData", "]"}]}]}], ";", 
+            "integral"}]], "Input", CellTags -> "ExplicitIntegralOptional"], 
+        Cell["Vacuum graphs have no external-leg kinematics; any listed rules \
+identify squared internal masses.", "Text"]}, Closed]], 
+     Cell[CellGroupData[{Cell["7. Three-loop triple-cross", "Subsection"], 
+        Cell["Automatic search for a parametrization with the minimum number \
+of ISPs.", "Text"], Cell[BoxData[RowBox[{RowBox[{"internal", "=", 
+              RowBox[{"{", RowBox[{"k1", ",", "k2", ",", "k3"}], "}"}]}], 
+            ";", RowBox[{"external", "=", RowBox[{"{", RowBox[{"p", ",", 
+                  RowBox[{"-", "p"}]}], "}"}]}], ";", 
+            RowBox[{"propagators", "=", RowBox[{"{", RowBox[
+                 {RowBox[{SuperscriptBox[RowBox[{"(", RowBox[{RowBox[{"-", 
+                          "k1"}], "-", "k2", "+", "p"}], ")"}], "2"], "-", 
+                    SuperscriptBox["m1", "2"]}], ",", RowBox[{SuperscriptBox[
+                     "k1", "2"], "-", SuperscriptBox["m1", "2"]}], ",", 
+                  RowBox[{SuperscriptBox[RowBox[{"(", RowBox[{RowBox[{"-", 
+                          "k1"}], "-", "k3", "+", "p"}], ")"}], "2"], "-", 
+                    SuperscriptBox["m2", "2"]}], ",", SuperscriptBox[
+                   RowBox[{"(", RowBox[{"k1", "+", "k2"}], ")"}], "2"], ",", 
+                  SuperscriptBox["k2", "2"], ",", SuperscriptBox[RowBox[
+                    {"(", RowBox[{"k1", "+", "k2", "+", "k3", "-", "p"}], 
+                     ")"}], "2"], ",", SuperscriptBox["k3", "2"], ",", 
+                  SuperscriptBox[RowBox[{"(", RowBox[{"k1", "+", "k3"}], 
+                     ")"}], "2"]}], "}"}]}], ";", RowBox[{"replacements", 
+              "=", RowBox[{"{", RowBox[{SuperscriptBox["p", "2"], "\[Rule]", 
+                  "s"}], "}"}]}], ";"}]], "Input"], 
+        Cell[BoxData[RowBox[{RowBox[{"lblISPData", "=", RowBox[{
+                "BaikovLBLISPs", "[", RowBox[{"internal", ",", "external", 
+                  ",", "propagators", ",", "replacements"}], "]"}]}], ";", 
+            RowBox[{"details", "=", RowBox[{"LbLBaikovDetails", "@@", 
+                RowBox[{"Last", "[", "lblISPData", "]"}]}]}], ";", 
+            RowBox[{"{", RowBox[{RowBox[{"lblISPData", 
+                  "\[LeftDoubleBracket]", "1", "\[RightDoubleBracket]"}], 
+                ",", RowBox[{"details", "\[LeftDoubleBracket]", "3", 
+                  "\[RightDoubleBracket]"}]}], "}"}]}]], "Input", 
+         CellTags -> {"UserNotebookCase", "7"}], Cell["Optional: evaluate the \
+next cell to substitute the Gram determinants into the complete expression. \
+This can be expensive for large graphs.", "Text"], 
+        Cell[BoxData[RowBox[{RowBox[{"integral", "=", RowBox[{"LbLBaikov", 
+                "@@", RowBox[{"Last", "[", "lblISPData", "]"}]}]}], ";", 
+            "integral"}]], "Input", CellTags -> "ExplicitIntegralOptional"], 
+        Cell["This two-point function retains the invariant p^2=s. It is \
+separate from the massless four-leg scattering convention.", "Text"]}, 
+       Closed]], Cell[CellGroupData[{Cell["8. Tennis court", "Subsection"], 
+        Cell["Automatic search for a parametrization with the minimum number \
+of ISPs.", "Text"], Cell[BoxData[RowBox[{RowBox[{"internal", "=", 
+              RowBox[{"{", RowBox[{"k1", ",", "k2", ",", "k3"}], "}"}]}], 
+            ";", RowBox[{"external", "=", RowBox[{"{", RowBox[{"p1", ",", 
+                  "p2", ",", "p3", ",", RowBox[{RowBox[{"-", "p1"}], "-", 
+                    "p2", "-", "p3"}]}], "}"}]}], ";", 
+            RowBox[{"propagators", "=", RowBox[{"{", RowBox[{SuperscriptBox[
+                   RowBox[{"(", RowBox[{RowBox[{"-", "k1"}], "-", "p2"}], 
+                     ")"}], "2"], ",", SuperscriptBox[RowBox[{"(", RowBox[
+                      {RowBox[{"-", "k1"}], "-", "p1", "-", "p2"}], ")"}], 
+                   "2"], ",", SuperscriptBox["k1", "2"], ",", SuperscriptBox[
+                   RowBox[{"(", RowBox[{RowBox[{"-", "k1"}], "-", "k2", "-", 
+                       "p1", "-", "p2"}], ")"}], "2"], ",", SuperscriptBox[
+                   RowBox[{"(", RowBox[{"k1", "+", "k3", "-", "p3"}], ")"}], 
+                   "2"], ",", SuperscriptBox["k2", "2"], ",", SuperscriptBox[
+                   RowBox[{"(", RowBox[{RowBox[{"-", "k2"}], "+", "k3", "-", 
+                       "p1", "-", "p2", "-", "p3"}], ")"}], "2"], ",", 
+                  SuperscriptBox[RowBox[{"(", RowBox[{RowBox[{"-", "k3"}], 
+                       "+", "p3"}], ")"}], "2"], ",", SuperscriptBox["k3", 
+                   "2"], ",", SuperscriptBox[RowBox[{"(", RowBox[
+                      {RowBox[{"-", "k2"}], "-", "p1", "-", "p2", "-", 
+                       "p3"}], ")"}], "2"]}], "}"}]}], ";", 
+            RowBox[{"replacements", "=", RowBox[{"{", RowBox[
+                 {RowBox[{SuperscriptBox["p1", "2"], "\[Rule]", "0"}], ",", 
+                  RowBox[{SuperscriptBox["p2", "2"], "\[Rule]", "0"}], ",", 
+                  RowBox[{SuperscriptBox["p3", "2"], "\[Rule]", "0"}], ",", 
+                  RowBox[{RowBox[{"p1", " ", "p2"}], "\[Rule]", FractionBox[
+                     "s", "2"]}], ",", RowBox[{RowBox[{"p1", " ", "p3"}], 
+                    "\[Rule]", FractionBox["t", "2"]}], ",", RowBox[
+                   {RowBox[{"p2", " ", "p3"}], "\[Rule]", RowBox[
+                     {FractionBox["1", "2"], " ", RowBox[{"(", RowBox[
+                         {RowBox[{"-", "s"}], "-", "t"}], ")"}]}]}]}], 
+                "}"}]}], ";"}]], "Input"], 
+        Cell[BoxData[RowBox[{RowBox[{"lblISPData", "=", RowBox[{
+                "BaikovLBLISPs", "[", RowBox[{"internal", ",", "external", 
+                  ",", "propagators", ",", "replacements"}], "]"}]}], ";", 
+            RowBox[{"details", "=", RowBox[{"LbLBaikovDetails", "@@", 
+                RowBox[{"Last", "[", "lblISPData", "]"}]}]}], ";", 
+            RowBox[{"{", RowBox[{RowBox[{"lblISPData", 
+                  "\[LeftDoubleBracket]", "1", "\[RightDoubleBracket]"}], 
+                ",", RowBox[{"details", "\[LeftDoubleBracket]", "3", 
+                  "\[RightDoubleBracket]"}]}], "}"}]}]], "Input", 
+         CellTags -> {"UserNotebookCase", "8"}], Cell["Optional: evaluate the \
+next cell to substitute the Gram determinants into the complete expression. \
+This can be expensive for large graphs.", "Text"], 
+        Cell[BoxData[RowBox[{RowBox[{"integral", "=", RowBox[{"LbLBaikov", 
+                "@@", RowBox[{"Last", "[", "lblISPData", "]"}]}]}], ";", 
+            "integral"}]], "Input", CellTags -> "ExplicitIntegralOptional"], 
+        Cell["All external legs, including the negative-sum leg, are massless \
+and on shell. Internal propagator masses are unchanged.", "Text"]}, Closed]], 
+     Cell[CellGroupData[{Cell["9. Four-loop triangular prism", "Subsection"], 
+        Cell["Fixed routing and loop order after required initial \
+normalization: this completes one configuration without a global minimization \
+scan.", "Text"], Cell[BoxData[RowBox[{RowBox[{"internal", "=", 
+              RowBox[{"{", RowBox[{"k1", ",", "k2", ",", "k3", ",", "k4"}], 
+                "}"}]}], ";", RowBox[{"external", "=", RowBox[{"{", 
+                RowBox[{"p1", ",", "p2", ",", "p3", ",", RowBox[
+                   {RowBox[{"-", "p1"}], "-", "p2", "-", "p3"}]}], "}"}]}], 
+            ";", RowBox[{"propagators", "=", RowBox[{"{", RowBox[
+                 {SuperscriptBox["k1", "2"], ",", SuperscriptBox["k2", "2"], 
+                  ",", SuperscriptBox["k3", "2"], ",", SuperscriptBox["k4", 
+                   "2"], ",", SuperscriptBox[RowBox[{"(", RowBox[
+                      {RowBox[{"-", "k1"}], "+", "p1"}], ")"}], "2"], ",", 
+                  SuperscriptBox[RowBox[{"(", RowBox[{"k1", "-", "k2"}], 
+                     ")"}], "2"], ",", SuperscriptBox[RowBox[{"(", RowBox[
+                      {"k2", "+", "p2"}], ")"}], "2"], ",", SuperscriptBox[
+                   RowBox[{"(", RowBox[{"k4", "-", "p1", "-", "p2", "-", 
+                       "p3"}], ")"}], "2"], ",", SuperscriptBox[RowBox[
+                    {"(", RowBox[{"k3", "-", "k4"}], ")"}], "2"], ",", 
+                  SuperscriptBox[RowBox[{"(", RowBox[{RowBox[{"-", "k3"}], 
+                       "+", "p3"}], ")"}], "2"], ",", SuperscriptBox[
+                   RowBox[{"(", RowBox[{RowBox[{"-", "k1"}], "+", "k4", "-", 
+                       "p2", "-", "p3"}], ")"}], "2"], ",", SuperscriptBox[
+                   RowBox[{"(", RowBox[{"k2", "-", "k3", "+", "p2", "+", 
+                       "p3"}], ")"}], "2"]}], "}"}]}], ";", 
+            RowBox[{"replacements", "=", RowBox[{"{", RowBox[
+                 {RowBox[{SuperscriptBox["p1", "2"], "\[Rule]", "0"}], ",", 
+                  RowBox[{SuperscriptBox["p2", "2"], "\[Rule]", "0"}], ",", 
+                  RowBox[{SuperscriptBox["p3", "2"], "\[Rule]", "0"}], ",", 
+                  RowBox[{RowBox[{"p1", " ", "p2"}], "\[Rule]", FractionBox[
+                     "s", "2"]}], ",", RowBox[{RowBox[{"p1", " ", "p3"}], 
+                    "\[Rule]", FractionBox["t", "2"]}], ",", RowBox[
+                   {RowBox[{"p2", " ", "p3"}], "\[Rule]", RowBox[
+                     {FractionBox["1", "2"], " ", RowBox[{"(", RowBox[
+                         {RowBox[{"-", "s"}], "-", "t"}], ")"}]}]}]}], 
+                "}"}]}], ";"}]], "Input"], 
+        Cell[BoxData[RowBox[{RowBox[{"lblISPData", "=", RowBox[{
+                "CompleteLBLISPs", "[", RowBox[{"internal", ",", "external", 
+                  ",", "propagators", ",", "replacements"}], "]"}]}], ";", 
+            RowBox[{"details", "=", RowBox[{"LbLBaikovDetails", "@@", 
+                RowBox[{"Last", "[", "lblISPData", "]"}]}]}], ";", 
+            RowBox[{"{", RowBox[{RowBox[{"lblISPData", 
+                  "\[LeftDoubleBracket]", "1", "\[RightDoubleBracket]"}], 
+                ",", RowBox[{"details", "\[LeftDoubleBracket]", "3", 
+                  "\[RightDoubleBracket]"}]}], "}"}]}]], "Input", 
+         CellTags -> {"UserNotebookCase", "9", "LongRunningExample"}], 
+        Cell["Optional: evaluate the next cell to substitute the Gram \
+determinants into the complete expression. This can be expensive for large \
+graphs.", "Text"], Cell[BoxData[RowBox[{RowBox[{"integral", "=", 
+              RowBox[{"LbLBaikov", "@@", RowBox[{"Last", "[", "lblISPData", 
+                  "]"}]}]}], ";", "integral"}]], "Input", 
+         CellTags -> "ExplicitIntegralOptional"], Cell["All external legs, \
+including the negative-sum leg, are massless and on shell. Internal \
+propagator masses are unchanged.", "Text"]}, Closed]], 
+     Cell[CellGroupData[{Cell["10. Four-loop two-point graph I", 
+         "Subsection"], Cell["Fixed routing and loop order after required \
+initial normalization: this completes one configuration without a global \
+minimization scan.", "Text"], Cell[BoxData[RowBox[
+           {RowBox[{"internal", "=", RowBox[{"{", RowBox[{"k1", ",", "k2", 
+                  ",", "k3", ",", "k4"}], "}"}]}], ";", 
+            RowBox[{"external", "=", RowBox[{"{", RowBox[{"p", ",", 
+                  RowBox[{"-", "p"}]}], "}"}]}], ";", 
+            RowBox[{"propagators", "=", RowBox[{"{", RowBox[{SuperscriptBox[
+                   "k1", "2"], ",", SuperscriptBox["k2", "2"], ",", 
+                  SuperscriptBox["k3", "2"], ",", SuperscriptBox["k4", "2"], 
+                  ",", SuperscriptBox[RowBox[{"(", RowBox[{RowBox[{"-", 
+                         "k1"}], "-", "k3", "-", "k4", "+", "p"}], ")"}], 
+                   "2"], ",", SuperscriptBox[RowBox[{"(", RowBox[
+                      {RowBox[{"-", "k2"}], "-", "k3", "-", "k4", "+", "p"}], 
+                     ")"}], "2"]}], "}"}]}], ";", RowBox[{"replacements", 
+              "=", RowBox[{"{", RowBox[{SuperscriptBox["p", "2"], "\[Rule]", 
+                  "s"}], "}"}]}], ";"}]], "Input"], 
+        Cell[BoxData[RowBox[{RowBox[{"lblISPData", "=", RowBox[{
+                "CompleteLBLISPs", "[", RowBox[{"internal", ",", "external", 
+                  ",", "propagators", ",", "replacements"}], "]"}]}], ";", 
+            RowBox[{"details", "=", RowBox[{"LbLBaikovDetails", "@@", 
+                RowBox[{"Last", "[", "lblISPData", "]"}]}]}], ";", 
+            RowBox[{"{", RowBox[{RowBox[{"lblISPData", 
+                  "\[LeftDoubleBracket]", "1", "\[RightDoubleBracket]"}], 
+                ",", RowBox[{"details", "\[LeftDoubleBracket]", "3", 
+                  "\[RightDoubleBracket]"}]}], "}"}]}]], "Input", 
+         CellTags -> {"UserNotebookCase", "10", "LongRunningExample"}], 
+        Cell["Optional: evaluate the next cell to substitute the Gram \
+determinants into the complete expression. This can be expensive for large \
+graphs.", "Text"], Cell[BoxData[RowBox[{RowBox[{"integral", "=", 
+              RowBox[{"LbLBaikov", "@@", RowBox[{"Last", "[", "lblISPData", 
+                  "]"}]}]}], ";", "integral"}]], "Input", 
+         CellTags -> "ExplicitIntegralOptional"], Cell["This two-point \
+function retains the invariant p^2=s. It is separate from the massless \
+four-leg scattering convention.", "Text"]}, Closed]], 
+     Cell[CellGroupData[{Cell["11. Four-loop vacuum graph", "Subsection"], 
+        Cell["Fixed routing and loop order after required initial \
+normalization: this completes one configuration without a global minimization \
+scan.", "Text"], Cell[BoxData[RowBox[{RowBox[{"internal", "=", 
+              RowBox[{"{", RowBox[{"k1", ",", "k2", ",", "k3", ",", "k4"}], 
+                "}"}]}], ";", RowBox[{"external", "=", RowBox[{"{", "}"}]}], 
+            ";", RowBox[{"propagators", "=", RowBox[{"{", RowBox[
+                 {SuperscriptBox["k1", "2"], ",", SuperscriptBox["k2", "2"], 
+                  ",", SuperscriptBox["k3", "2"], ",", SuperscriptBox["k4", 
+                   "2"], ",", SuperscriptBox[RowBox[{"(", RowBox[{"k1", "+", 
+                       "k2", "+", "k3", "+", "k4"}], ")"}], "2"], ",", 
+                  SuperscriptBox[RowBox[{"(", RowBox[{"k3", "+", "k4"}], 
+                     ")"}], "2"]}], "}"}]}], ";", RowBox[{"replacements", 
+              "=", RowBox[{"{", "}"}]}], ";"}]], "Input"], 
+        Cell[BoxData[RowBox[{RowBox[{"lblISPData", "=", RowBox[{
+                "CompleteLBLISPs", "[", RowBox[{"internal", ",", "external", 
+                  ",", "propagators", ",", "replacements"}], "]"}]}], ";", 
+            RowBox[{"details", "=", RowBox[{"LbLBaikovDetails", "@@", 
+                RowBox[{"Last", "[", "lblISPData", "]"}]}]}], ";", 
+            RowBox[{"{", RowBox[{RowBox[{"lblISPData", 
+                  "\[LeftDoubleBracket]", "1", "\[RightDoubleBracket]"}], 
+                ",", RowBox[{"details", "\[LeftDoubleBracket]", "3", 
+                  "\[RightDoubleBracket]"}]}], "}"}]}]], "Input", 
+         CellTags -> {"UserNotebookCase", "11", "LongRunningExample"}], 
+        Cell["Optional: evaluate the next cell to substitute the Gram \
+determinants into the complete expression. This can be expensive for large \
+graphs.", "Text"], Cell[BoxData[RowBox[{RowBox[{"integral", "=", 
+              RowBox[{"LbLBaikov", "@@", RowBox[{"Last", "[", "lblISPData", 
+                  "]"}]}]}], ";", "integral"}]], "Input", 
+         CellTags -> "ExplicitIntegralOptional"], Cell["Vacuum graphs have no \
+external-leg kinematics; any listed rules identify squared internal masses.", 
+         "Text"]}, Closed]], Cell[CellGroupData[
+       {Cell["12. Four-loop two-point graph II", "Subsection"], 
+        Cell["Fixed routing and loop order after required initial \
+normalization: this completes one configuration without a global minimization \
+scan.", "Text"], Cell[BoxData[RowBox[{RowBox[{"internal", "=", 
+              RowBox[{"{", RowBox[{"k4", ",", "k3", ",", "k1", ",", "k2"}], 
+                "}"}]}], ";", RowBox[{"external", "=", RowBox[{"{", 
+                RowBox[{"p", ",", RowBox[{"-", "p"}]}], "}"}]}], ";", 
+            RowBox[{"propagators", "=", RowBox[{"{", RowBox[{SuperscriptBox[
+                   "k1", "2"], ",", SuperscriptBox["k2", "2"], ",", 
+                  SuperscriptBox["k3", "2"], ",", SuperscriptBox["k4", "2"], 
+                  ",", SuperscriptBox[RowBox[{"(", RowBox[{RowBox[{"-", 
+                         "k1"}], "-", "k2", "-", "k4", "+", "p"}], ")"}], 
+                   "2"], ",", SuperscriptBox[RowBox[{"(", RowBox[
+                      {RowBox[{"-", "k3"}], "+", "k4"}], ")"}], "2"]}], 
+                "}"}]}], ";", RowBox[{"replacements", "=", RowBox[{"{", 
+                RowBox[{SuperscriptBox["p", "2"], "\[Rule]", "s"}], "}"}]}], 
+            ";"}]], "Input"], Cell[BoxData[RowBox[
+           {RowBox[{"lblISPData", "=", RowBox[{"CompleteLBLISPs", "[", 
+                RowBox[{"internal", ",", "external", ",", "propagators", ",", 
+                  "replacements"}], "]"}]}], ";", RowBox[{"details", "=", 
+              RowBox[{"LbLBaikovDetails", "@@", RowBox[{"Last", "[", 
+                  "lblISPData", "]"}]}]}], ";", RowBox[
+             {"{", RowBox[{RowBox[{"lblISPData", "\[LeftDoubleBracket]", "1", 
+                  "\[RightDoubleBracket]"}], ",", RowBox[{"details", 
+                  "\[LeftDoubleBracket]", "3", "\[RightDoubleBracket]"}]}], 
+              "}"}]}]], "Input", CellTags -> {"UserNotebookCase", "12", 
+           "LongRunningExample"}], Cell["Optional: evaluate the next cell to \
+substitute the Gram determinants into the complete expression. This can be \
+expensive for large graphs.", "Text"], 
+        Cell[BoxData[RowBox[{RowBox[{"integral", "=", RowBox[{"LbLBaikov", 
+                "@@", RowBox[{"Last", "[", "lblISPData", "]"}]}]}], ";", 
+            "integral"}]], "Input", CellTags -> "ExplicitIntegralOptional"], 
+        Cell["This two-point function retains the invariant p^2=s. It is \
+separate from the massless four-leg scattering convention.", "Text"]}, 
+       Closed]], Cell[CellGroupData[{Cell["13. Four-loop four-point graph", 
+         "Subsection"], Cell["Fixed routing and loop order after required \
+initial normalization: this completes one configuration without a global \
+minimization scan.", "Text"], Cell[BoxData[RowBox[
+           {RowBox[{"internal", "=", RowBox[{"{", RowBox[{"k4", ",", "k3", 
+                  ",", "k1", ",", "k2"}], "}"}]}], ";", 
+            RowBox[{"external", "=", RowBox[{"{", RowBox[{"p1", ",", "p2", 
+                  ",", "p3", ",", RowBox[{RowBox[{"-", "p1"}], "-", "p2", 
+                    "-", "p3"}]}], "}"}]}], ";", RowBox[{"propagators", "=", 
+              RowBox[{"{", RowBox[{SuperscriptBox["k1", "2"], ",", 
+                  SuperscriptBox["k2", "2"], ",", SuperscriptBox["k3", "2"], 
+                  ",", SuperscriptBox[RowBox[{"(", RowBox[{"k1", "+", "p1"}], 
+                     ")"}], "2"], ",", SuperscriptBox[RowBox[{"(", RowBox[
+                      {"k1", "-", "k2"}], ")"}], "2"], ",", SuperscriptBox[
+                   RowBox[{"(", RowBox[{"k2", "-", "k3"}], ")"}], "2"], ",", 
+                  SuperscriptBox[RowBox[{"(", RowBox[{"k3", "-", "p2"}], 
+                     ")"}], "2"], ",", SuperscriptBox["k4", "2"], ",", 
+                  SuperscriptBox[RowBox[{"(", RowBox[{"k1", "-", "k4", "+", 
+                       "p1"}], ")"}], "2"], ",", SuperscriptBox[RowBox[
+                    {"(", RowBox[{RowBox[{"-", "k3"}], "+", "k4", "+", 
+                       "p2"}], ")"}], "2"], ",", SuperscriptBox[RowBox[
+                    {"(", RowBox[{RowBox[{"-", "k1"}], "+", "k4", "+", "p2", 
+                       "+", "p3"}], ")"}], "2"], ",", SuperscriptBox[
+                   RowBox[{"(", RowBox[{RowBox[{"-", "k1"}], "+", "k2", "-", 
+                       "k3", "+", "k4", "+", "p2", "+", "p3"}], ")"}], "2"], 
+                  ",", SuperscriptBox[RowBox[{"(", RowBox[{RowBox[{"-", 
+                         "k3"}], "+", "k4", "+", "p2", "+", "p3"}], ")"}], 
+                   "2"]}], "}"}]}], ";", RowBox[{"replacements", "=", 
+              RowBox[{"{", RowBox[{RowBox[{SuperscriptBox["p1", "2"], 
+                    "\[Rule]", "0"}], ",", RowBox[{SuperscriptBox["p2", "2"], 
+                    "\[Rule]", "0"}], ",", RowBox[{SuperscriptBox["p3", "2"], 
+                    "\[Rule]", "0"}], ",", RowBox[{RowBox[{"p1", " ", "p2"}], 
+                    "\[Rule]", FractionBox["s", "2"]}], ",", RowBox[
+                   {RowBox[{"p1", " ", "p3"}], "\[Rule]", FractionBox["t", 
+                     "2"]}], ",", RowBox[{RowBox[{"p2", " ", "p3"}], 
+                    "\[Rule]", RowBox[{FractionBox["1", "2"], " ", RowBox[
+                       {"(", RowBox[{RowBox[{"-", "s"}], "-", "t"}], 
+                        ")"}]}]}]}], "}"}]}], ";"}]], "Input"], 
+        Cell[BoxData[RowBox[{RowBox[{"lblISPData", "=", RowBox[{
+                "CompleteLBLISPs", "[", RowBox[{"internal", ",", "external", 
+                  ",", "propagators", ",", "replacements"}], "]"}]}], ";", 
+            RowBox[{"details", "=", RowBox[{"LbLBaikovDetails", "@@", 
+                RowBox[{"Last", "[", "lblISPData", "]"}]}]}], ";", 
+            RowBox[{"{", RowBox[{RowBox[{"lblISPData", 
+                  "\[LeftDoubleBracket]", "1", "\[RightDoubleBracket]"}], 
+                ",", RowBox[{"details", "\[LeftDoubleBracket]", "3", 
+                  "\[RightDoubleBracket]"}]}], "}"}]}]], "Input", 
+         CellTags -> {"UserNotebookCase", "13", "LongRunningExample"}], 
+        Cell["Optional: evaluate the next cell to substitute the Gram \
+determinants into the complete expression. This can be expensive for large \
+graphs.", "Text"], Cell[BoxData[RowBox[{RowBox[{"integral", "=", 
+              RowBox[{"LbLBaikov", "@@", RowBox[{"Last", "[", "lblISPData", 
+                  "]"}]}]}], ";", "integral"}]], "Input", 
+         CellTags -> "ExplicitIntegralOptional"], Cell["All external legs, \
+including the negative-sum leg, are massless and on shell. Internal \
+propagator masses are unchanged.", "Text"]}, Closed]], 
+     Cell[CellGroupData[{Cell["14. Five-loop cube with five external legs", 
+         "Subsection"], Cell["Fixed routing and loop order after required \
+initial normalization: this completes one configuration without a global \
+minimization scan.", "Text"], Cell[BoxData[RowBox[
+           {RowBox[{"internal", "=", RowBox[{"{", RowBox[{"k1", ",", "k2", 
+                  ",", "k3", ",", "k4", ",", "k5"}], "}"}]}], ";", 
+            RowBox[{"external", "=", RowBox[{"{", RowBox[{"p1", ",", "p2", 
+                  ",", "p3", ",", "p4", ",", RowBox[{RowBox[{"-", "p1"}], 
+                    "-", "p2", "-", "p3", "-", "p4"}]}], "}"}]}], ";", 
+            RowBox[{"propagators", "=", RowBox[{"{", RowBox[{SuperscriptBox[
+                   "k1", "2"], ",", SuperscriptBox[RowBox[{"(", RowBox[
+                      {"k1", "-", "k4", "+", "p1"}], ")"}], "2"], ",", 
+                  SuperscriptBox["k2", "2"], ",", SuperscriptBox[RowBox[
+                    {"(", RowBox[{RowBox[{"-", "k2"}], "-", "k4", "-", "k5", 
+                       "-", "p2", "-", "p4"}], ")"}], "2"], ",", 
+                  SuperscriptBox["k3", "2"], ",", SuperscriptBox[RowBox[
+                    {"(", RowBox[{"k1", "+", "p1"}], ")"}], "2"], ",", 
+                  SuperscriptBox["k4", "2"], ",", SuperscriptBox[RowBox[
+                    {"(", RowBox[{RowBox[{"-", "k3"}], "+", "k5", "-", 
+                       "p3"}], ")"}], "2"], ",", SuperscriptBox["k5", "2"], 
+                  ",", SuperscriptBox[RowBox[{"(", RowBox[{"k5", "+", "p2"}], 
+                     ")"}], "2"], ",", SuperscriptBox[RowBox[{"(", RowBox[
+                      {"k1", "-", "k4", "-", "p2", "-", "p3", "-", "p4"}], 
+                     ")"}], "2"], ",", SuperscriptBox[RowBox[{"(", RowBox[
+                      {RowBox[{"-", "k4"}], "-", "k5", "-", "p2"}], ")"}], 
+                   "2"], ",", SuperscriptBox[RowBox[{"(", RowBox[{"k3", "+", 
+                       "p3"}], ")"}], "2"], ",", SuperscriptBox[RowBox[
+                    {"(", RowBox[{"k1", "-", "k3", "+", "k5", "-", "p3"}], 
+                     ")"}], "2"], ",", SuperscriptBox[RowBox[{"(", RowBox[
+                      {"k2", "+", "k3"}], ")"}], "2"], ",", SuperscriptBox[
+                   RowBox[{"(", RowBox[{"k2", "+", "p4"}], ")"}], "2"], ",", 
+                  SuperscriptBox[RowBox[{"(", RowBox[{"k1", "+", "k2", "+", 
+                       "k5", "-", "p3"}], ")"}], "2"]}], "}"}]}], ";", 
+            RowBox[{"replacements", "=", RowBox[{"{", RowBox[
+                 {RowBox[{SuperscriptBox["p1", "2"], "\[Rule]", "0"}], ",", 
+                  RowBox[{SuperscriptBox["p2", "2"], "\[Rule]", "0"}], ",", 
+                  RowBox[{SuperscriptBox["p3", "2"], "\[Rule]", "0"}], ",", 
+                  RowBox[{SuperscriptBox["p4", "2"], "\[Rule]", "0"}], ",", 
+                  RowBox[{RowBox[{"p1", " ", "p2"}], "\[Rule]", FractionBox[
+                     "s12", "2"]}], ",", RowBox[{RowBox[{"p1", " ", "p3"}], 
+                    "\[Rule]", FractionBox["s13", "2"]}], ",", RowBox[
+                   {RowBox[{"p1", " ", "p4"}], "\[Rule]", FractionBox["s14", 
+                     "2"]}], ",", RowBox[{RowBox[{"p2", " ", "p3"}], 
+                    "\[Rule]", FractionBox["s23", "2"]}], ",", RowBox[
+                   {RowBox[{"p2", " ", "p4"}], "\[Rule]", FractionBox["s24", 
+                     "2"]}], ",", RowBox[{RowBox[{"p3", " ", "p4"}], 
+                    "\[Rule]", RowBox[{FractionBox["1", "2"], " ", RowBox[
+                       {"(", RowBox[{RowBox[{"-", "s12"}], "-", "s13", "-", 
+                          "s14", "-", "s23", "-", "s24"}], ")"}]}]}]}], 
+                "}"}]}], ";"}]], "Input"], 
+        Cell[BoxData[RowBox[{RowBox[{"lblISPData", "=", RowBox[{
+                "CompleteLBLISPs", "[", RowBox[{"internal", ",", "external", 
+                  ",", "propagators", ",", "replacements"}], "]"}]}], ";", 
+            RowBox[{"details", "=", RowBox[{"LbLBaikovDetails", "@@", 
+                RowBox[{"Last", "[", "lblISPData", "]"}]}]}], ";", 
+            RowBox[{"{", RowBox[{RowBox[{"lblISPData", 
+                  "\[LeftDoubleBracket]", "1", "\[RightDoubleBracket]"}], 
+                ",", RowBox[{"details", "\[LeftDoubleBracket]", "3", 
+                  "\[RightDoubleBracket]"}]}], "}"}]}]], "Input", 
+         CellTags -> {"UserNotebookCase", "14", "LongRunningExample"}], 
+        Cell["Optional: evaluate the next cell to substitute the Gram \
+determinants into the complete expression. This can be expensive for large \
+graphs.", "Text"], Cell[BoxData[RowBox[{RowBox[{"integral", "=", 
+              RowBox[{"LbLBaikov", "@@", RowBox[{"Last", "[", "lblISPData", 
+                  "]"}]}]}], ";", "integral"}]], "Input", 
+         CellTags -> "ExplicitIntegralOptional"], Cell["All external legs, \
+including the negative-sum leg, are massless and on shell. Internal \
+propagator masses are unchanged.", "Text"]}, Closed]], 
+     Cell[CellGroupData[{Cell["15. Five-loop cube with six external legs", 
+         "Subsection"], Cell["Fixed routing and loop order after required \
+initial normalization: this completes one configuration without a global \
+minimization scan.", "Text"], Cell[BoxData[RowBox[
+           {RowBox[{"internal", "=", RowBox[{"{", RowBox[{"k1", ",", "k2", 
+                  ",", "k3", ",", "k4", ",", "k5"}], "}"}]}], ";", 
+            RowBox[{"external", "=", RowBox[{"{", RowBox[{"p1", ",", "p2", 
+                  ",", "p3", ",", "p4", ",", "p5", ",", RowBox[
+                   {RowBox[{"-", "p1"}], "-", "p2", "-", "p3", "-", "p4", 
+                    "-", "p5"}]}], "}"}]}], ";", RowBox[{"propagators", "=", 
+              RowBox[{"{", RowBox[{SuperscriptBox["k1", "2"], ",", 
+                  SuperscriptBox["k2", "2"], ",", SuperscriptBox["k3", "2"], 
+                  ",", SuperscriptBox[RowBox[{"(", RowBox[{"k1", "-", "k3", 
+                       "-", "k5", "-", "p1", "-", "p2", "-", "p3"}], ")"}], 
+                   "2"], ",", SuperscriptBox[RowBox[{"(", RowBox[
+                      {RowBox[{"-", "k3"}], "+", "k4"}], ")"}], "2"], ",", 
+                  SuperscriptBox[RowBox[{"(", RowBox[{RowBox[{"-", "k1"}], 
+                       "+", "k2", "+", "p1", "+", "p2", "+", "p3", "+", "p4", 
+                       "+", "p5"}], ")"}], "2"], ",", SuperscriptBox["k4", 
+                   "2"], ",", SuperscriptBox[RowBox[{"(", RowBox[{"k1", "-", 
+                       "k4", "-", "p1"}], ")"}], "2"], ",", SuperscriptBox[
+                   RowBox[{"(", RowBox[{"k1", "-", "k2", "-", "k3", "-", 
+                       "p1", "-", "p2", "-", "p3", "-", "p4"}], ")"}], "2"], 
+                  ",", SuperscriptBox[RowBox[{"(", RowBox[{RowBox[{"-", 
+                         "k1"}], "+", "k4", "+", "k5", "+", "p1", "+", 
+                       "p2"}], ")"}], "2"], ",", SuperscriptBox[RowBox[
+                    {"(", RowBox[{RowBox[{"-", "k2"}], "+", "k5"}], ")"}], 
+                   "2"], ",", SuperscriptBox["k5", "2"]}], "}"}]}], ";", 
+            RowBox[{"replacements", "=", RowBox[{"{", RowBox[
+                 {RowBox[{SuperscriptBox["p1", "2"], "\[Rule]", "0"}], ",", 
+                  RowBox[{SuperscriptBox["p2", "2"], "\[Rule]", "0"}], ",", 
+                  RowBox[{SuperscriptBox["p3", "2"], "\[Rule]", "0"}], ",", 
+                  RowBox[{SuperscriptBox["p4", "2"], "\[Rule]", "0"}], ",", 
+                  RowBox[{SuperscriptBox["p5", "2"], "\[Rule]", "0"}], ",", 
+                  RowBox[{RowBox[{"p1", " ", "p2"}], "\[Rule]", FractionBox[
+                     "s12", "2"]}], ",", RowBox[{RowBox[{"p1", " ", "p3"}], 
+                    "\[Rule]", FractionBox["s13", "2"]}], ",", RowBox[
+                   {RowBox[{"p1", " ", "p4"}], "\[Rule]", FractionBox["s14", 
+                     "2"]}], ",", RowBox[{RowBox[{"p1", " ", "p5"}], 
+                    "\[Rule]", FractionBox["s15", "2"]}], ",", RowBox[
+                   {RowBox[{"p2", " ", "p3"}], "\[Rule]", FractionBox["s23", 
+                     "2"]}], ",", RowBox[{RowBox[{"p2", " ", "p4"}], 
+                    "\[Rule]", FractionBox["s24", "2"]}], ",", RowBox[
+                   {RowBox[{"p2", " ", "p5"}], "\[Rule]", FractionBox["s25", 
+                     "2"]}], ",", RowBox[{RowBox[{"p3", " ", "p4"}], 
+                    "\[Rule]", FractionBox["s34", "2"]}], ",", RowBox[
+                   {RowBox[{"p3", " ", "p5"}], "\[Rule]", FractionBox["s35", 
+                     "2"]}], ",", RowBox[{RowBox[{"p4", " ", "p5"}], 
+                    "\[Rule]", RowBox[{FractionBox["1", "2"], " ", RowBox[
+                       {"(", RowBox[{RowBox[{"-", "s12"}], "-", "s13", "-", 
+                          "s14", "-", "s15", "-", "s23", "-", "s24", "-", 
+                          "s25", "-", "s34", "-", "s35"}], ")"}]}]}]}], 
+                "}"}]}], ";"}]], "Input"], 
+        Cell[BoxData[RowBox[{RowBox[{"lblISPData", "=", RowBox[{
+                "CompleteLBLISPs", "[", RowBox[{"internal", ",", "external", 
+                  ",", "propagators", ",", "replacements"}], "]"}]}], ";", 
+            RowBox[{"details", "=", RowBox[{"LbLBaikovDetails", "@@", 
+                RowBox[{"Last", "[", "lblISPData", "]"}]}]}], ";", 
+            RowBox[{"{", RowBox[{RowBox[{"lblISPData", 
+                  "\[LeftDoubleBracket]", "1", "\[RightDoubleBracket]"}], 
+                ",", RowBox[{"details", "\[LeftDoubleBracket]", "3", 
+                  "\[RightDoubleBracket]"}]}], "}"}]}]], "Input", 
+         CellTags -> {"UserNotebookCase", "15", "LongRunningExample"}], 
+        Cell["Optional: evaluate the next cell to substitute the Gram \
+determinants into the complete expression. This can be expensive for large \
+graphs.", "Text"], Cell[BoxData[RowBox[{RowBox[{"integral", "=", 
+              RowBox[{"LbLBaikov", "@@", RowBox[{"Last", "[", "lblISPData", 
+                  "]"}]}]}], ";", "integral"}]], "Input", 
+         CellTags -> "ExplicitIntegralOptional"], Cell["All external legs, \
+including the negative-sum leg, are massless and on shell. Internal \
+propagator masses are unchanged.", "Text"]}, Closed]]}, Closed]]}, 
+ WindowTitle -> "BaikovForge: additional examples", 
+ WindowSize -> {1160, 840}, StyleDefinitions -> "Default.nb"]

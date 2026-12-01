@@ -1,0 +1,246 @@
+Notebook[
+ {
+  Cell[
+   "BaikovForge \[LongDash] Baikov representations with linear propagators", 
+   "Title"], 
+  Cell[BoxData[RowBox[{RowBox[{"Get", "[", RowBox[{"FileNameJoin", "[", 
+          RowBox[{"{", RowBox[{RowBox[{"ParentDirectory", "[", 
+                RowBox[{"NotebookDirectory", "[", "]"}], "]"}], ",", 
+              "\"BaikovForge.wl\""}], "}"}], "]"}], "]"}], ";", 
+      RowBox[{"ClearAll", "[", RowBox[{"k1", ",", "k2", ",", "k3", ",", "k4", 
+          ",", "u1", ",", "u2", ",", "q", ",", "y"}], "]"}], ";"}]], 
+   "Input"], Cell[CellGroupData[
+    {Cell["Baikov representation with linear propagators (opt-in)", 
+      "Section"], Cell["The extension for linear propagators supports ISP \
+searches, exact Gram checks and complete Baikov representations. It is \
+disabled by default. Enable it explicitly with the string option \
+\"LinearPropagators\" -> True on both the search and the integral or Details \
+constructor.", "Text"], Cell["Velocities are inferred from the non-internal \
+directions in the linear propagators; the remaining external direction is the \
+transfer momentum. At most two velocities and one transfer direction are \
+supported. Only quadratic propagators and q,-q form the displayed graph. If \
+one transfer leg is supplied, its opposite is added. All physical quadratic \
+and linear denominators remain in their original x[i] positions.", "Text"], 
+     Cell["The quadratic graph supplies closed momentum polygons. Each loop \
+Gram includes its direct velocities and inherits velocities from earlier \
+Grams whose boundary space depends on that loop. Exact rank increments count \
+the missing directions. In LBL mode, nonvelocity ISPs use massless \
+propagator-like representatives from the momentum polygons, and velocity ISPs \
+use dot products. Standard instead reads the missing directions in the full \
+internal/external scalar-product basis and returns only dot products. \
+Physical masses are retained. ISPRepresentation accepts Automatic or \
+Propagator for LBL, and Automatic or DotProduct for Standard; ISPMassMode is \
+Massless.", "Text"], Cell["The automatic LBL search minimizes the total \
+augmented ISP count over labelled quadratic chord bases and loop orders. \
+Linear propagators are transformed with every basis change. Graph symmetries \
+alone cannot identify equivalent bases because velocities can break those \
+symmetries. CompleteLBLISPs instead completes the supplied loop order after \
+required routing normalization. Standard completes one full \
+loop/transfer/velocity Gram.", "Text"], Cell["The search functions still take \
+four positional lists. An existing reference ISP list is not an input or a \
+seed. Both searches keep their ordinary List positions; Last[ispData] \
+contains the five lists, including selected propagators and appended ISPs, \
+for the representation constructor or shared checker. Pass the option \
+explicitly when constructing LbLBaikov, StandardBaikov or their Details \
+Lists. No search is repeated during representation construction.", "Text"], 
+     Cell[BoxData[RowBox[{RowBox[{"linearPropagatorInternal", "=", 
+           RowBox[{"{", RowBox[{"k1", ",", "k2"}], "}"}]}], ";", 
+         RowBox[{"linearPropagatorExternal", "=", 
+           RowBox[{"{", RowBox[{"u1", ",", "u2", ",", "q", ",", RowBox[
+                {"-", "q"}]}], "}"}]}], ";", 
+         RowBox[{"linearPropagatorPropagators", "=", 
+           RowBox[{"{", RowBox[{SuperscriptBox["k1", "2"], ",", 
+               SuperscriptBox["k2", "2"], ",", SuperscriptBox[RowBox[
+                 {"(", RowBox[{"k1", "+", "k2", "+", "q"}], ")"}], "2"], ",", 
+               RowBox[{"2", " ", "u1", " ", "k1"}], ",", RowBox[{"2", " ", 
+                 "u2", " ", "k2"}]}], "}"}]}], ";", 
+         RowBox[{"linearPropagatorReplacements", "=", 
+           RowBox[{"{", RowBox[{RowBox[{SuperscriptBox["u1", "2"], "\[Rule]", 
+                 "1"}], ",", RowBox[{SuperscriptBox["u2", "2"], "\[Rule]", 
+                 "1"}], ",", RowBox[{RowBox[{"u1", " ", "u2"}], "\[Rule]", 
+                 "y"}], ",", RowBox[{RowBox[{"u1", " ", "q"}], "\[Rule]", 
+                 "0"}], ",", RowBox[{RowBox[{"u2", " ", "q"}], "\[Rule]", 
+                 "0"}], ",", RowBox[{SuperscriptBox["q", "2"], "\[Rule]", 
+                 RowBox[{"-", "1"}]}]}], "}"}]}], ";"}]], "Input"], 
+     Cell[BoxData[RowBox[{RowBox[{"linearPropagatorISPData", "=", 
+           RowBox[{"CompleteLBLISPs", "[", RowBox[
+              {"linearPropagatorInternal", ",", "linearPropagatorExternal", 
+               ",", "linearPropagatorPropagators", ",", 
+               "linearPropagatorReplacements", ",", RowBox[
+                {"\"LinearPropagators\"", "\[Rule]", "True"}]}], "]"}]}], 
+         ";", RowBox[{"linearPropagatorISPData", "\[LeftDoubleBracket]", 
+           RowBox[{"{", RowBox[{"1", ",", "5"}], "}"}], 
+           "\[RightDoubleBracket]"}]}]], "Input"], 
+     Cell["This fixed configuration needs two ISPs: a quadratic \
+representative (k2+q)^2 and the inherited velocity dot product k2*u1. An \
+equivalent squared sign choice represents the same coordinate.", "Text"], 
+     Cell[BoxData[RowBox[{RowBox[{"linearPropagatorCheck", "=", 
+           RowBox[{"CheckLBLBaikov", "[", RowBox[{RowBox[{"Sequence", "@@", 
+                 RowBox[{"Last", "[", "linearPropagatorISPData", "]"}]}], 
+               ",", RowBox[{"\"LinearPropagators\"", "\[Rule]", "True"}]}], 
+             "]"}]}], ";", RowBox[{"Cases", "[", 
+           RowBox[{"linearPropagatorCheck", ",", RowBox[{RowBox[
+                {"{", RowBox[{"\"Verified\"", ",", "value_"}], "}"}], 
+               "\[RuleDelayed]", "value"}]}], "]"}]}]], "Input"], 
+     Cell[BoxData[RowBox[{RowBox[{"linearPropagatorAutoData", "=", 
+           RowBox[{"BaikovLBLISPs", "[", RowBox[{"linearPropagatorInternal", 
+               ",", "linearPropagatorExternal", ",", 
+               "linearPropagatorPropagators", ",", 
+               "linearPropagatorReplacements", ",", RowBox[
+                {"\"LinearPropagators\"", "\[Rule]", "True"}]}], "]"}]}], 
+         ";", RowBox[{"linearPropagatorAutoData", "\[LeftDoubleBracket]", 
+           "1", "\[RightDoubleBracket]"}]}]], "Input"], 
+     Cell[BoxData[RowBox[{RowBox[{"linearPropagatorStdData", "=", 
+           RowBox[{"BaikovStdISPs", "[", RowBox[{"linearPropagatorInternal", 
+               ",", "linearPropagatorExternal", ",", 
+               "linearPropagatorPropagators", ",", 
+               "linearPropagatorReplacements", ",", RowBox[
+                {"\"LinearPropagators\"", "\[Rule]", "True"}]}], "]"}]}], 
+         ";", RowBox[{"linearPropagatorStdCheck", "=", 
+           RowBox[{"CheckStandardBaikov", "[", RowBox[{RowBox[{"Sequence", 
+                 "@@", RowBox[{"Last", "[", "linearPropagatorStdData", 
+                   "]"}]}], ",", RowBox[{"\"LinearPropagators\"", "\[Rule]", 
+                 "True"}]}], "]"}]}], ";", 
+         RowBox[{"{", RowBox[{RowBox[{"linearPropagatorStdData", 
+               "\[LeftDoubleBracket]", "1", "\[RightDoubleBracket]"}], ",", 
+             RowBox[{"Cases", "[", RowBox[{"linearPropagatorStdCheck", ",", 
+                 RowBox[{RowBox[{"{", RowBox[{"\"Verified\"", ",", 
+                       "value_"}], "}"}], "\[RuleDelayed]", "value"}]}], 
+               "]"}]}], "}"}]}]], "Input"], 
+     Cell[BoxData[RowBox[{RowBox[{"linearPropagatorIntegral", "=", 
+           RowBox[{"LbLBaikov", "[", RowBox[{RowBox[{"Sequence", "@@", 
+                 RowBox[{"Last", "[", "linearPropagatorISPData", "]"}]}], 
+               ",", RowBox[{"\"LinearPropagators\"", "\[Rule]", "True"}]}], 
+             "]"}]}], ";", RowBox[{"linearPropagatorDetails", "=", 
+           RowBox[{"LbLBaikovDetails", "[", RowBox[{RowBox[{"Sequence", "@@", 
+                 RowBox[{"Last", "[", "linearPropagatorISPData", "]"}]}], 
+               ",", RowBox[{"\"LinearPropagators\"", "\[Rule]", "True"}]}], 
+             "]"}]}], ";", RowBox[{"linearPropagatorDetails", 
+           "\[LeftDoubleBracket]", "4", "\[RightDoubleBracket]"}]}]], 
+      "Input"], Cell[BoxData[RowBox[{RowBox[{"linearPropagatorStdIntegral", 
+           "=", RowBox[{"StandardBaikov", "[", RowBox[{RowBox[{"Sequence", 
+                 "@@", RowBox[{"Last", "[", "linearPropagatorStdData", 
+                   "]"}]}], ",", RowBox[{"\"LinearPropagators\"", "\[Rule]", 
+                 "True"}]}], "]"}]}], ";", 
+         RowBox[{"linearPropagatorStdDetails", "=", 
+           RowBox[{"StandardBaikovDetails", "[", RowBox[{RowBox[{"Sequence", 
+                 "@@", RowBox[{"Last", "[", "linearPropagatorStdData", 
+                   "]"}]}], ",", RowBox[{"\"LinearPropagators\"", "\[Rule]", 
+                 "True"}], ",", RowBox[{"\"GramForm\"", "\[Rule]", 
+                 "\"Matrices\""}]}], "]"}]}], ";", 
+         RowBox[{"linearPropagatorStdDetails", "\[LeftDoubleBracket]", "3", 
+           "\[RightDoubleBracket]"}]}]], "Input"], Cell["Main functions \
+return the complete expression with evaluated Gram determinants and no extra \
+simplification. Details retains the usual seven items: graph, named \
+expression, Grams, prefactor, independent variables, affine substitution \
+matrix and physical/ISP definitions. GramForm accepts Names, Matrices, \
+Polynomials, Rules or Powers. PropagatorPowers, ISPPowers, Numerator, \
+Dimension and normalization options retain their ordinary meaning. All \
+quadratic and linear physical denominator powers are retained; unused ISP \
+powers default to zero.", "Text"], Cell["The full Standard Gram needs four \
+ISPs in this example. These additional coordinates follow from the full Gram, \
+whereas LBL uses the smaller ordered Grams.", "Text"], 
+     Cell[BoxData[RowBox[{RowBox[{"linearPropagatorSearch", "=", 
+           RowBox[{"linearPropagatorISPData", "\[LeftDoubleBracket]", 
+             RowBox[{RowBox[{"-", "2"}], ",", "4"}], 
+             "\[RightDoubleBracket]"}]}], ";", 
+         RowBox[{"Cases", "[", RowBox[{"linearPropagatorSearch", ",", 
+             RowBox[{RowBox[{"{", RowBox[{RowBox[{"key", ":", RowBox[
+                      {"\"CompleteGrams\"", "|", "\"VelocitySets\"", "|", 
+                       "\"InheritanceParents\"", "|", "\"Ranks\"", "|", 
+                       "\"StageISPCounts\""}]}], ",", "value_"}], "}"}], 
+               "\[RuleDelayed]", RowBox[{"{", RowBox[{"key", ",", "value"}], 
+                 "}"}]}]}], "]"}]}]], "Input"], Cell["The existing \
+additional-information item is \
+{basis,components,validation,search,treeFactor}. Search diagnostics include \
+QuadraticGrams, CompleteGrams, DirectVelocities, VelocitySets, \
+InheritanceParents, Ranks, StageISPCounts, QuadraticISPs and VelocityISPs. \
+Grams are momentum lists; no determinants are evaluated. Validation reports \
+exact affine substitution and scalar-product round trips. Fixed searches \
+certify only their selected configuration; restricted LoopOrders do not claim \
+an unrestricted global minimum.", "Text"], Cell["Invalid quadratic graphs use \
+the existing graph-input error. Unsupported matter inputs, incomplete ISP \
+closure and other failures use the existing generic construction error. \
+Ordinary-mode behavior is unchanged.", "Text"]}, Open], 
+   CellTags -> "BaikovForgeLinearPropagatorsISPs"], 
+  Cell[CellGroupData[
+    {Cell["Baikov representation with linear propagators (optional)", 
+      "Section"], Cell["The extension for linear propagators supports ISP \
+searches, exact Gram checks and complete Baikov representations. It is \
+disabled by default. Enable it explicitly with the string option \
+\"LinearPropagators\" -> True on both the search and the integral or Details \
+constructor.", "Text"], Cell["This four-loop example contains seven quadratic \
+propagators and four linear propagators. The graph view draws only the \
+quadratic part with transfer legs q,-q. The automatic search transforms both \
+kinds of denominators and returns the usual eleven-item LBL List.", "Text"], 
+     Cell["Evaluate the following optional cell separately. It searches 21 \
+labelled chord bases and 24 loop orders (504 configurations). The minimum is \
+three ISPs: two quadratic representatives and one velocity dot product. \
+Equivalent optimal representatives can differ from a reference ISP list. No \
+reference ISP list is passed to the search.", "Text"], 
+     Cell[BoxData[RowBox[{RowBox[{"linearPropagatorInternal", "=", 
+           RowBox[{"{", RowBox[{"k2", ",", "k3", ",", "k4", ",", "k1"}], 
+             "}"}]}], ";", RowBox[{"linearPropagatorExternal", "=", 
+           RowBox[{"{", RowBox[{"u1", ",", "u2", ",", "q", ",", RowBox[
+                {"-", "q"}]}], "}"}]}], ";", 
+         RowBox[{"linearPropagatorPropagators", "=", 
+           RowBox[{"{", RowBox[{SuperscriptBox["k1", "2"], ",", 
+               SuperscriptBox["k3", "2"], ",", SuperscriptBox[RowBox[
+                 {"(", RowBox[{"k1", "-", "k2"}], ")"}], "2"], ",", 
+               SuperscriptBox[RowBox[{"(", RowBox[{"k2", "+", "k3"}], ")"}], 
+                "2"], ",", SuperscriptBox[RowBox[{"(", RowBox[{"k4", "-", 
+                    "k3"}], ")"}], "2"], ",", SuperscriptBox[RowBox[
+                 {"(", RowBox[{"k2", "-", "q"}], ")"}], "2"], ",", 
+               SuperscriptBox[RowBox[{"(", RowBox[{"k4", "+", "q"}], ")"}], 
+                "2"], ",", RowBox[{"2", " ", "u1", " ", "k1"}], ",", RowBox[
+                {"2", " ", "u1", " ", "k2"}], ",", RowBox[{"2", " ", "u2", 
+                 " ", "k3"}], ",", RowBox[{"2", " ", "u2", " ", "k4"}]}], 
+             "}"}]}], ";", RowBox[{"linearPropagatorReplacements", "=", 
+           RowBox[{"{", RowBox[{RowBox[{SuperscriptBox["u1", "2"], "\[Rule]", 
+                 "1"}], ",", RowBox[{SuperscriptBox["u2", "2"], "\[Rule]", 
+                 "1"}], ",", RowBox[{RowBox[{"u1", " ", "u2"}], "\[Rule]", 
+                 "y"}], ",", RowBox[{RowBox[{"u1", " ", "q"}], "\[Rule]", 
+                 "0"}], ",", RowBox[{RowBox[{"u2", " ", "q"}], "\[Rule]", 
+                 "0"}], ",", RowBox[{SuperscriptBox["q", "2"], "\[Rule]", 
+                 RowBox[{"-", "1"}]}]}], "}"}]}], ";", 
+         RowBox[{"linearPropagatorISPData", "=", RowBox[{"BaikovLBLISPs", 
+             "[", RowBox[{"linearPropagatorInternal", ",", 
+               "linearPropagatorExternal", ",", 
+               "linearPropagatorPropagators", ",", 
+               "linearPropagatorReplacements", ",", RowBox[
+                {"\"LinearPropagators\"", "\[Rule]", "True"}]}], "]"}]}], 
+         ";", RowBox[{"linearPropagatorCheck", "=", 
+           RowBox[{"CheckLBLBaikov", "[", RowBox[{RowBox[{"Sequence", "@@", 
+                 RowBox[{"Last", "[", "linearPropagatorISPData", "]"}]}], 
+               ",", RowBox[{"\"LinearPropagators\"", "\[Rule]", "True"}]}], 
+             "]"}]}], ";", RowBox[{"linearPropagatorIntegral", "=", 
+           RowBox[{"LbLBaikov", "[", RowBox[{RowBox[{"Sequence", "@@", 
+                 RowBox[{"Last", "[", "linearPropagatorISPData", "]"}]}], 
+               ",", RowBox[{"\"LinearPropagators\"", "\[Rule]", "True"}]}], 
+             "]"}]}], ";", RowBox[{"linearPropagatorDetails", "=", 
+           RowBox[{"LbLBaikovDetails", "[", RowBox[{RowBox[{"Sequence", "@@", 
+                 RowBox[{"Last", "[", "linearPropagatorISPData", "]"}]}], 
+               ",", RowBox[{"\"LinearPropagators\"", "\[Rule]", "True"}]}], 
+             "]"}]}], ";", RowBox[{"{", RowBox[
+            {RowBox[{"linearPropagatorISPData", "\[LeftDoubleBracket]", "1", 
+               "\[RightDoubleBracket]"}], ",", RowBox[
+              {"linearPropagatorISPData", "\[LeftDoubleBracket]", "5", 
+               "\[RightDoubleBracket]"}], ",", RowBox[
+              {"linearPropagatorISPData", "\[LeftDoubleBracket]", "3", 
+               "\[RightDoubleBracket]"}], ",", RowBox[
+              {"linearPropagatorISPData", "\[LeftDoubleBracket]", "9", 
+               "\[RightDoubleBracket]"}], ",", RowBox[{"Cases", "[", RowBox[
+                {"linearPropagatorCheck", ",", RowBox[{RowBox[{"{", 
+                     RowBox[{"\"Verified\"", ",", "value_"}], "}"}], 
+                   "\[RuleDelayed]", "value"}]}], "]"}]}], "}"}]}]], "Input", 
+      CellTags -> "LongRunningExample"], Cell["For the supplied routing and \
+order, use CompleteLBLISPs with the same four arguments and option. \
+BaikovStdISPs and CheckStandardBaikov also accept this option for the full \
+Gram. Usage.nb and Examples/LinearPropagators.nb explain the diagnostics and \
+include a small runnable example. Use the same LinearPropagators option on \
+the main and Details constructors. They complete the representation \
+internally and preserve the usual output format.", "Text"]}, Open], 
+   CellTags -> "BaikovForgeLinearPropagatorsISPs"]}, 
+ WindowTitle -> 
+  "BaikovForge: Baikov representations with linear propagators", 
+ WindowSize -> {1160, 840}, StyleDefinitions -> "Default.nb"]
