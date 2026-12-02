@@ -1,93 +1,111 @@
 # BaikovForge
 
 A Mathematica package for Baikov representations and minimal ISP construction.
-Developed by Yuhang Jia and Hjalte Frellesvig.
+Developed by **Yuhang Jia** and **Hjalte Frellesvig**.
 
-Open `QuickStart.nb` in a fresh kernel. Keep `BaikovForge.wl` and `Kernel/`
-together. No original source package or Internet connection is needed.
+[Quick start](QuickStart.nb) · [Function reference](Usage.nb) ·
+[Examples](Examples) · [Releases](https://github.com/YuhangJia-Jyh/BaikovForge/releases)
+
+## Installation
+
+Download and extract a [release](https://github.com/YuhangJia-Jyh/BaikovForge/releases),
+or clone this repository. Open `QuickStart.nb` and evaluate its first cell.
+Keep `BaikovForge.wl` and `Kernel/` together. There are no additional package
+or Internet dependencies.
+
+To load from another notebook, use the path to the extracted package:
 
 ```wl
-Get[FileNameJoin[{NotebookDirectory[], "BaikovForge.wl"}]];
+Get[FileNameJoin[{packageDirectory, "BaikovForge.wl"}]];
+```
+
+Alternatively, place the `BaikovForge` folder in
+`FileNameJoin[{$UserBaseDirectory, "Applications"}]` and load it with
+`Needs["BaikovForge`"]`.
+
+Tested with Wolfram Language 15.0 on macOS ARM64. Other versions and platforms
+have not yet been verified. The current release is a prerelease.
+
+## Example
+
+The external legs below are massless, with
+`s = (p1+p2)^2`, `t = (p1+p4)^2`, and `u = -s-t`.
+
+```wl
+internal = {k1, k2};
+external = {p1, p2, p4, -p1-p2-p4};
+propagators = {k1^2-m^2, (k1-p1)^2-m^2,
+  (k2-p1-p2)^2-m^2, (k2+p4)^2-m^2,
+  k2^2-m^2, (k1-k2)^2};
+replacements = {p1^2->0, p2^2->0, p4^2->0,
+  p1*p2->s/2, p1*p4->t/2, p2*p4->(-s-t)/2};
+
 ispData = BaikovLBLISPs[internal, external, propagators, replacements];
 integral = LbLBaikov @@ Last[ispData];
-details = LbLBaikovDetails @@ Last[ispData];
+```
+
+`integral` is the expression in Baikov variables with Gram determinants
+substituted, without an extra simplification pass. Use `Factor` or `Simplify`
+separately if desired. For Standard Baikov, replace the last two lines with:
+
+```wl
+ispData = BaikovStdISPs[internal, external, propagators, replacements];
+integral = StandardBaikov @@ Last[ispData];
 ```
 
 Supply every physical edge as `Q^2-m^2` and every incoming external leg.
-Specify scalar kinematics in `replacements`. Searches take four input lists;
-representations take five, with ISPs as the fifth list.
+Kinematic rules belong in `replacements`. Searches take four input lists;
+representations take five, with ISPs as the fifth list. Factorized graphs are
+handled internally using the same calls.
 
-## ISP search results
+## Inspecting results
 
-All searches and aliases return the same eight-item List:
+ISP searches return
+`{isps,count,graph,propagators,loopOrder,transformation,extra,arguments}`.
+Use `ispData[[1]]` for the ISPs, `ispData[[3]]` for the graph, and
+`Last[ispData]` for the five representation input lists.
 
-| Position | Content |
-| --- | --- |
-| 1 | Selected ISPs |
-| 2 | ISP count |
-| 3 | Feynman graph with layout menu |
-| 4 | Selected physical propagators |
-| 5 | Loop momenta / LbL order |
-| 6 | Input-to-selected momentum rules |
-| 7 | Additional information |
-| 8 (Last) | Five input lists for the representation |
-
-`BaikovLBLISPs` searches loop bases and orders. `CompleteLBLISPs` constructs
-ISPs for the specified propagators and left-to-right loop order without that
-optimization scan. Necessary shifting can still change the routing; LbL tries
-to preserve the input basis and announces graph-based basis changes.
-`BaikovStdISPs` completes the Standard scalar-product basis.
+`CompleteLBLISPs[internal,external,propagators,replacements]` completes the
+specified propagators and left-to-right loop order without searching other bases
+or orders. Necessary initial shifting still applies; LbL tries to preserve the
+input basis and announces graph-based basis changes.
 
 ```wl
-stdISPData = BaikovStdISPs[internal, external, propagators, replacements];
-standardIntegral = StandardBaikov @@ Last[stdISPData];
+details = LbLBaikovDetails @@ Last[ispData];
 ```
 
-Use `Last[ispData]` to pass the final five-list input bundle to a representation function. Factorized subgraphs use the same calls and are combined internally.
+Details returns `{graph,namedExpression,grams,prefactor,variables,
+matrixEquation,definitions}`. Standard uses `StandardBaikovDetails`.
+`"GramForm"` selects `"Names"`, `"Matrices"`, `"Polynomials"`, `"Rules"`, or
+`"Powers"` for the third item. Named and matrix views avoid determinants.
+See [List positions](Documentation/ListAPI.md) and [Usage](Usage.nb) for options.
 
-## Representations and Details
+## Other features
 
-`LbLBaikov` and `StandardBaikov` return expressions in Baikov variables with
-evaluated Gram determinants and no extra simplification. Their Details functions
-return `{graph, namedExpression, grams, prefactor, variables, matrixEquation,
-definitions}`. Item 7 retains all physical/ISP definitions in original `x[i]` order.
+- Mass-assigned ISPs: `"ISPMassMode" -> "Massive"`; Standard also needs
+  `"ISPRepresentation" -> "Propagator"`. Physical masses are unchanged.
+- Linear propagators: enable `"LinearPropagators" -> True` on both search and
+  representation. See [the linear-propagator example](Examples/LinearPropagators.nb).
+- Naive residues: `BaikovCut[integral,{x[1]}]` and
+  `BaikovMaximalCut[integral]`. See [Cuts](Examples/Cuts.nb). No `2 Pi I` is added.
 
-`"GramForm"` changes Details item 3: `"Names"` (default), `"Matrices"`,
-`"Polynomials"`, `"Rules"`, or `"Powers"`. Named and matrix views do not
-compute determinants. Use `Factor` or `Simplify` separately if desired.
+## Tests and feedback
 
-## ISP masses and linear propagators
+Run `wolframscript -file SelfTest.wls` for a short environment check.
+See [Tests](Tests/README.md) for the regression commands and the scope of CI.
+Large searches and explicit determinants in the gallery are optional and may
+be expensive.
 
-Use `"ISPMassMode" -> "Massive"` for mass-assigned propagator-like ISPs;
-the default is `"Massless"`. Standard also requires
-`"ISPRepresentation" -> "Propagator"`. Physical masses are unchanged.
-Standard inherits the unique mass of a homogeneous completed cycle. LbL uses
-the next loop after removing processed-loop original edges and includes earlier
-ISPs. Zero is a mass value; ambiguity gives an independent auxiliary mass.
+Report reproducible problems through [Issues](https://github.com/YuhangJia-Jyh/BaikovForge/issues).
+See [CONTRIBUTING](CONTRIBUTING.md) for contribution instructions and
+[CHANGELOG](CHANGELOG.md) for changes.
 
-Enable `"LinearPropagators" -> True` on both the search and representation.
-This mode supports at most two velocity directions and one transfer direction.
-Standard generates dot-product ISPs; LbL uses quadratic polygon and velocity
-ISPs. Only the quadratic graph is drawn. Massive ISP assignment is unavailable
-in this mode. `Examples/LinearPropagators.nb` includes a four-loop example.
+## Citation and license
 
-## Cuts and checks
+Please cite **Yuhang Jia and Hjalte Frellesvig, BaikovForge**, including the
+version used and [repository URL](https://github.com/YuhangJia-Jyh/BaikovForge).
+[CITATION.cff](CITATION.cff) provides software citation metadata.
 
-```wl
-BaikovCut[integral, {x[1]}, "PropagatorPowers" -> {x[1] -> 2}]
-BaikovMaximalCut[integral]
-```
-
-Cut powers default to 1. Maximal Cut excludes ISPs using saved metadata. For
-handwritten expressions, supply its physical-variable list or count explicitly.
-Only naive residues are implemented; no `2 Pi I` is inserted.
-
-`CheckLBLBaikov` and `CheckStandardBaikov` check exact Gram substitution without
-determinants. Invalid graph inputs ask for every edge and external leg; other
-construction failures report `The Baikov representation could not be constructed.`
-
-See `Usage.nb` and `Examples/AdditionalExamples.nb`. Large gallery searches and
-explicit determinants are optional. The package is tested on Wolfram Language
-15.0 on macOS ARM64; other platforms have not been verified. `SelfTest.wls` is a
-short environment check. The bundled ISP algorithms retain their provenance in
-`Kernel/ISP/PROVENANCE.md`.
+Distributed under the [MIT license](LICENSE).
+Bundled ISP algorithm provenance is retained in
+[Kernel/ISP/PROVENANCE.md](Kernel/ISP/PROVENANCE.md).

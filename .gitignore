@@ -1,6 +1,13 @@
 .DS_Store
 **/.DS_Store
+__pycache__/
+*.py[cod]
 *.log
 *.tmp
 *.nb~
-Tests/*.json
+*.mx
+*.zip
+*.zip.sha256
+/MANIFEST.json
+/VERIFICATION.json
+/Tests/*.json

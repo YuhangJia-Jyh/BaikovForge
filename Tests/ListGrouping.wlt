@@ -1,0 +1,42 @@
+(* Grouping must retain exact keys, input order and ordinary List records. *)
+VerificationTest[
+ Module[{data={{"b",1},{"a",2},{"b",3},{"c",4},{"a",5}},g},
+  g=BaikovForge`ListData`rGroupBy[data,First];
+  {BaikovForge`ListData`rKeys[g],BaikovForge`ListData`rValues[g]}],
+ {{"b","a","c"},{{{"b",1},{"b",3}},{{"a",2},{"a",5}},{{"c",4}}}},
+ TestID->"list-grouping-preserves-first-key-and-row-order"];
+VerificationTest[
+ BaikovForge`ListData`rGroupBy[{},Identity],
+ {BaikovForge`ListData`recordTag,{},{}},TestID->"list-grouping-empty-input"];
+VerificationTest[
+ Module[{data={1,1.,2/2,aa,{aa,bb},aa,{aa,bb},ff[aa],ff[aa],True,False},keys,expected},
+  keys=DeleteDuplicates[data];
+  expected={BaikovForge`ListData`recordTag,keys,Table[Select[data,SameQ[#,key]&],{key,keys}]};
+  BaikovForge`ListData`rGroupBy[data,Identity]===expected],True,
+ TestID->"list-grouping-keeps-exact-numeric-and-structured-keys"];
+VerificationTest[
+ Module[{calls=0,data=Range[2000],g},
+  g=BaikovForge`ListData`rGroupBy[data,(calls++;Mod[#,113])&];
+  {calls,BaikovForge`ListData`rLength[g],Total[Length /@ BaikovForge`ListData`rValues[g]]}],
+ {2000,113,2000},TestID->"list-grouping-evaluates-each-key-once"];
+VerificationTest[
+ Module[{data={{"x",1},{"y",2},{"x",3}}},
+  BaikovForge`ListData`rGroupBy[First][data]===BaikovForge`ListData`rGroupBy[data,First]],True,
+ TestID->"list-grouping-curried-form-retains-semantics"];
+VerificationTest[
+ Module[{data={{"x",1},{"y",2},{"x",3}},g},
+  g=BaikovForge`ListData`rGroupBy[data,First];
+  {BaikovForge`ListData`rQ[g],FreeQ[g,_Association],
+   BaikovForge`ListData`rGet[g,"x"],BaikovForge`ListData`rGet[g,"absent",{}]}],
+ {True,True,{{"x",1},{"x",3}},{}},TestID->"list-grouping-record-and-missing-key-contract"];
+VerificationTest[
+ Module[{data=Table[{ToString[i],i},{i,5000}],g},
+  g=BaikovForge`ListData`rGroupBy[data,First];
+  {BaikovForge`ListData`rLength[g],BaikovForge`ListData`rFirst[g],BaikovForge`ListData`rLast[g]}],
+ {5000,{{"1",1}},{{"5000",5000}}},TestID->"list-grouping-retains-thousands-of-distinct-groups"];
+VerificationTest[
+ And@@Table[Module[{data=Table[{Mod[i,7],i},{i,n}],labels,old},
+  labels=DeleteDuplicates[First /@ data];
+  old=BaikovForge`ListData`rThread[labels,Table[Select[data,First[#]===label&],{label,labels}]];
+  BaikovForge`ListData`rGroupBy[data,First]===old],{n,{0,1,7,20,100}}],True,
+ TestID->"list-grouping-matches-prior-pure-key-grouping"];

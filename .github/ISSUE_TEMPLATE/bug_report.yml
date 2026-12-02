@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a reproducible problem with BaikovForge.
+body:
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Package version, Wolfram $Version, and operating system.
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Complete input
+      description: Include internal, external, propagators, replacements, ISPs, options and the function call.
+      render: mathematica
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result
+      description: Include any messages and a smaller example when possible.
+    validations:
+      required: true

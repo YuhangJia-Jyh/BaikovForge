@@ -1,0 +1,38 @@
+# Changelog
+
+## 0.2.0-test.20 — 2026-12-02
+
+- Prepare the public repository with an MIT license, software citation metadata,
+  contribution instructions and issue templates.
+- Add reproducible regression sources and a repository-structure CI check.
+- Replace development-oriented release records with this concise changelog.
+  Generated manifests remain in downloadable distributions; local verification
+  reports and machine-specific paths are excluded from the public source tree.
+- Preserve all runtime algorithms, function calls, List positions and notebook
+  examples from 0.2.0-test.19. This remains a prerelease.
+
+## 0.2.0-test.19 — 2026-12-02
+
+- ISP search results use
+  `{isps,count,graph,propagators,loopOrder,transformation,extra,arguments}`.
+  Pass `Last[ispData]` to a representation function.
+- Synchronize help, QuickStart, Usage, examples and public regressions.
+
+## 0.2.0-test.18 — 2026-12-02
+
+- Improve List grouping and Feynman-graph momentum matching.
+- Add a bounded regression for fixed-routing five-loop cube ISP completion.
+
+## 0.2.0-test.17 — 2026-12-01
+
+- Align auxiliary ISP masses with the completed-cycle Standard rule and ordered
+  next-loop LbL rule, including zero masses and previously introduced ISPs.
+
+## Earlier 0.2 testing versions
+
+- Introduce expression-only representation constructors, seven-item Details
+  results, four-input ISP searches, and List-based records.
+- Add factorized subgraphs, graph-based loop shifts, opt-in linear propagators,
+  mass-assigned ISPs and cuts with dependent-propagator provenance.
+
+For earlier changes, see the repository's commit history.

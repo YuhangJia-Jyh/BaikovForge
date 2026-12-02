@@ -1,0 +1,115 @@
+(* BUG-001 regressions: exact known answers and explicit work-bound checks. *)
+cutZeroArgs={{k1,k2},{p1,p2,-p1,-p2},
+ {k1^2-2,(k1-p1)^2-2,(k1-p1-p2)^2-2,(k1-k2)^2-1,
+  k2^2,(k2-p1)^2,(k2-p1-p2)^2},
+ {p1^2->0,p2^2->0,p1 p2->s/2},{}};
+cutZeroRecord=Block[{BaikovForge`LBL`Private`$legacyListAPI=True},LbLBaikov@@cutZeroArgs];
+cutZeroExpression=LbLBaikov@@cutZeroArgs;
+cutZeroSource=BaikovForge`LBL`Private`cutGramSource[cutZeroRecord];
+cutZeroRaw=(x[1]+x[2])^((4-dim)/2)(x[1]+x[2])^((dim-4)/2)/(x[1]x[2]);
+VerificationTest[BaikovMaximalCut[cutZeroRaw,{x[1],x[2]}],1,
+ TestID->"raw-opposite-affine-powers-cancel-before-zero-substitution"];
+VerificationTest[Module[{f=cutZeroExpression,before=cutZeroExpression,c},
+ c=BaikovMaximalCut[f];{f===before,!FreeQ[f,Power[_,e_]/;Expand[e]===0],
+ FreeQ[c,Power[0,_]|Indeterminate]}],{True,True,True},
+ TestID->"cut-fixes-zero-power-without-simplifying-or-mutating-the-main-expression"];
+VerificationTest[Module[{c=BaikovMaximalCut[cutZeroExpression]},
+ Table[c/.{D->j,s->3},{j,7,9}]],
+ {-1/(216Pi^3),I/(864Pi^3),1/(4320Pi^3)},
+ TestID->"two-loop-cut-has-the-exact-nonzero-known-values-at-three-dimensions"];
+VerificationTest[BaikovMaximalCut[cutZeroRecord]===BaikovMaximalCut[cutZeroExpression],True,
+ TestID->"legacy-result-and-main-expression-use-the-same-gram-cancellation"];
+VerificationTest[Module[{v={x[5],x[6],x[7]},a,b},
+ a=BaikovCut[cutZeroExpression,v];
+ b=BaikovCut[cutZeroExpression/.D->7,v];
+ {FreeQ[a,Power[0,_]|Indeterminate],
+ Together[(a/.{D->7,s->3,x[1]->2,x[2]->3,x[3]->4,x[4]->5})-
+  (b/.{s->3,x[1]->2,x[2]->3,x[3]->4,x[4]->5})]===0}],
+ {True,True},TestID->"partial-cut-also-cancels-the-common-vanishing-gram"];
+VerificationTest[Module[{a,b},
+ a=BaikovMaximalCut[cutZeroExpression,"PropagatorPowers"->{x[1]->2}];
+ b=BaikovMaximalCut[cutZeroExpression/.{D->7,s->3},7,
+  "PropagatorPowers"->{x[1]->2}];
+ {FreeQ[a,Power[0,_]|Indeterminate],Together[(a/.{D->7,s->3})-b]===0}],
+ {True,True},TestID->"higher-pole-derivatives-are-taken-after-common-gram-cancellation"];
+VerificationTest[{BaikovCut[cutZeroRaw,{}]===cutZeroRaw,
+ BaikovCut[cutZeroExpression,{}]===cutZeroExpression},
+ {True,True},TestID->"empty-cuts-return-the-exact-unmodified-expression"];
+VerificationTest[Module[{calls=0,c},Block[{BaikovForge`LBL`Private`intDet},
+ BaikovForge`LBL`Private`intDet[___]:=(calls++;Throw["UnexpectedDet"]);
+ c=BaikovMaximalCut[cutZeroExpression]];
+ {calls,FreeQ[c,Power[0,_]|Indeterminate]}],{0,True},
+ TestID->"cached-main-expression-cut-reuses-gram-values-without-new-determinants"];
+VerificationTest[Module[{matrices={},c,shared},
+ shared=BaikovForge`ListData`rGet[cutZeroRecord[[2]],"GramRecords"][[1,1]];
+ shared=BaikovForge`ListData`rGet[shared,"Matrix"];
+ Block[{BaikovForge`LBL`Private`intDet,
+   BaikovForge`LBL`Private`$gramValueCache=BaikovForge`ListData`rMake[]},
+  BaikovForge`LBL`Private`intDet[m_]:=(AppendTo[matrices,m];
+   If[m===shared,Throw["CancelledGramWasEvaluated"]];If[m==={},1,Det[m]]);
+  c=BaikovMaximalCut[cutZeroRecord]];
+ {Length[matrices],FreeQ[c,Power[0,_]|Indeterminate]}],{2,True},
+ TestID->"cold-legacy-cut-skips-the-two-cancelled-gram-determinants-entirely"];
+VerificationTest[Module[{source=cutZeroSource,factors,record,momenta,matrix,c},
+ factors=BaikovForge`ListData`rGet[source,"Factors"];record=factors[[-1,1]];
+ momenta=List@@BaikovForge`ListData`rGet[record,"Gram"];
+ matrix=BaikovForge`ListData`rGet[record,"Matrix"];
+ factors[[-1,1]]=BaikovForge`ListData`rMake[record,
+  "Gram"->Apply[G2,momenta[[{2,1,3}]]],"Matrix"->matrix[[{2,1,3},{2,1,3}]]];
+ source=BaikovForge`ListData`rMake[source,"Factors"->factors];
+ c=BaikovMaximalCut[BaikovForge`LBL`Private`cutEvaluateGramSource[source],7];
+ {Length[BaikovForge`LBL`Private`cutMergedGramRows[source]],
+ FreeQ[c,Power[0,_]|Indeterminate],(c/.{D->7,s->3})===-1/(216Pi^3)}],
+ {2,True,True},TestID->"simultaneous-gram-row-column-permutations-share-the-same-cancellation"];
+VerificationTest[Module[{c},Block[{Together,Cancel,Factor,Simplify,FullSimplify,PowerExpand},
+ Together[___]:=Throw["UnexpectedTogether"];Cancel[___]:=Throw["UnexpectedCancel"];
+ Factor[___]:=Throw["UnexpectedFactor"];Simplify[___]:=Throw["UnexpectedSimplify"];
+ FullSimplify[___]:=Throw["UnexpectedFullSimplify"];PowerExpand[___]:=Throw["UnexpectedPowerExpand"];
+ c=BaikovMaximalCut[cutZeroExpression]];
+ FreeQ[c,Power[0,_]|Indeterminate]],True,
+ TestID->"metadata-cancellation-never-calls-whole-expression-algebra-or-powerexpand"];
+VerificationTest[Module[{large,raw,c,expandedBases=0},
+ large=Total[Flatten[Table[x[1]^i x[2]^j,{i,0,25},{j,0,25}]]];
+ raw=large^((4-dim)/2)large^((dim-4)/2)/(x[1]x[2]);
+ Block[{Expand,Together,Factor,Simplify,FullSimplify},
+  Expand[e_/;!FreeQ[e,_x]]:=(expandedBases++;Throw["UnexpectedPolynomialExpansion"]);
+  Together[___]:=Throw["UnexpectedTogether"];Factor[___]:=Throw["UnexpectedFactor"];
+  Simplify[___]:=Throw["UnexpectedSimplify"];FullSimplify[___]:=Throw["UnexpectedFullSimplify"];
+  c=BaikovMaximalCut[raw,{x[1],x[2]}]];
+ {c,expandedBases}],{1,0},
+ TestID->"raw-cleanup-does-not-expand-or-simplify-a-large-polynomial-base"];
+VerificationTest[BaikovCut[(-1+x[1])^(dim/2)(1-x[1])^(-dim/2)/x[1],{x[1]}],
+ (-1)^(dim/2),TestID->"cut-does-not-split-complex-powers-or-identify-opposite-gram-bases"];
+VerificationTest[Module[{calls=0,c},Block[{BaikovForge`LBL`Private`intDet},
+ BaikovForge`LBL`Private`intDet[___]:=(calls++;Throw["UnexpectedDet"]);
+ c=BaikovCut[cutZeroRecord,{x[1]},"PropagatorPowers"->{x[1]->0}]];
+ {BaikovForge`ListData`rFailureQ[c],calls}],{True,0},{BaikovCut::powers},
+ TestID->"invalid-cut-powers-are-still-rejected-before-gram-work"];
+VerificationTest[Module[{a,b},
+ a=StandardBaikov[{k},{p,-p},{k^2-m^2,(k+p)^2-m^2},{p^2->s},{}];
+ b=BaikovMaximalCut[a];
+ Together[b-s^((2-D)/2)(m^2 s-s^2/4)^((D-3)/2)/
+  (2Sqrt[Pi]Gamma[(D-1)/2])]===0],True,
+ TestID->"noncancelling-standard-bubble-cut-retains-its-known-prefactor-and-gram-powers"];
+VerificationTest[Module[{a,f,n,c},
+ a={{k1,k2},{p1,p2,-p1,-p2},cutZeroArgs[[3]],cutZeroArgs[[4]],{}};
+ f=LbLBaikov@@a;n=LbLBaikov[Sequence@@a,"Numerator"->k1^2];
+ c=BaikovMaximalCut[n];
+ Together[(c/.{D->7,s->3})-2(BaikovMaximalCut[f]/.{D->7,s->3})]===0],True,
+ TestID->"gram-source-reconstruction-preserves-the-general-numerator"];
+VerificationTest[Module[{f,g},f=LbLBaikov@@cutZeroArgs;
+ g=LbLBaikov[Sequence@@cutZeroArgs,"NormalizationConvention"->"ExplicitPhase",
+ "PhaseConventionFactor"->I];
+ Together[(BaikovMaximalCut[g]/.{D->7,s->3})-
+ I(BaikovMaximalCut[f]/.{D->7,s->3})]===0],True,
+ TestID->"gram-source-reconstruction-preserves-an-explicit-normalization-phase"];
+VerificationTest[FreeQ[BaikovForge`LBL`Private`expressionCutMetadata[cutZeroExpression],_Association],True,
+ TestID->"saved-cut-gram-provenance-uses-list-records-only"];
+VerificationTest[Module[{c=BaikovMaximalCut[x[1]^((dim-4)/2)/(x[1]x[2]),
+ {x[1],x[2]}]},!FreeQ[c,Power[0,e_]/;Expand[e-(dim-4)/2]===0]],True,
+ TestID->"noncancelling-zero-gram-powers-are-not-reinterpreted-as-a-regular-cut"];
+VerificationTest[Module[{r,c},
+ r=Block[{BaikovForge`LBL`Private`$legacyListAPI=True},
+  StandardBaikov[{k},{p,-p},{k^2,(k+p)^2},{p^2->0},{}]];
+ c=BaikovMaximalCut[r];BaikovForge`ListData`rFailureQ[c]],True,
+ {BaikovCut::failed},TestID->"uncancelled-identically-degenerate-gram-still-reports-a-failure"];

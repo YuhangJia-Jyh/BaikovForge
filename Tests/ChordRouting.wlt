@@ -1,0 +1,106 @@
+If[!MemberQ[$Packages,"BaikovForge`"],Get[FileNameJoin[{DirectoryName[DirectoryName[$TestFileName]],"BaikovForge.wl"}]]];
+chordGet[args___]:=BaikovForge`ListData`rGet[args];
+chordGet[r_?BaikovForge`ListData`rFailureQ,key_,default_:Automatic]:=BaikovForge`ListData`rGet[Last[r],key,default];
+chordArgs={{k1,k2},{p,-p},{k1^2-mm,(k1-k2)^2-mm},{p^2->s},{}};
+chordSetup=PrepareLBL@@chordArgs;
+VerificationTest[{chordGet[chordSetup,"Propagators"],chordGet[chordSetup,"MomentumShiftRules"],
+ chordGet[chordSetup,"OriginalPropagators"]},
+ {{k1^2-mm,k2^2-mm},{k1->k1,k2->k1+k2},chordArgs[[3]]},
+ TestID->"chord-shift-reproduces-the-reported-two-loop-example"];
+VerificationTest[{chordGet[chordSetup,"Internal"],chordGet[chordSetup,"Coordinates"],
+ chordGet[chordSetup,"ShiftApplied"],chordGet[chordSetup,"GraphChordShiftingApplied"]},
+ {{k1,k2},{x[1],x[2]},True,True},TestID->"chord-shift-keeps-loop-labels-and-original-coordinate-indices"];
+VerificationTest[And@@BaikovForge`ListData`rValues[chordGet[chordSetup,"MomentumShiftValidation"]],True,
+ TestID->"chord-shift-passes-all-exact-round-trip-and-forest-checks"];
+VerificationTest[Module[{r=chordGet[chordSetup,"GraphChordRouting"]},
+ {chordGet[r,"FixedChordIndices"],chordGet[r,"ChordIndices"],chordGet[r,"TreeIndices"],chordGet[r,"Determinant"]}],
+ {{1},{1,2},{},1},TestID->"chord-completion-retains-the-original-pure-square-edge"];
+VerificationTest[Module[{a=ReplacePart[chordArgs,5->{DP[k2,p],(k1-k2+p)^2}],r},r=PrepareLBL@@a;
+ {chordGet[r,"ISPs"],chordGet[r,"OriginalISPs"],chordGet[r,"Coordinates"]}],
+ {{DP[k1+k2,p],(-k2+p)^2},{DP[k2,p],(k1-k2+p)^2},Array[x,4]},
+ TestID->"chord-shift-transforms-dot-and-square-isps-simultaneously"];
+VerificationTest[Module[{r=PrepareLBL[{k1,k2},{p,-p},{k1^2,(k1-k2+p)^2},{p^2->s},{}]},
+ {chordGet[r,"Propagators"],chordGet[r,"MomentumShiftRules"],
+ And@@BaikovForge`ListData`rValues[chordGet[r,"MomentumShiftValidation"]]}],
+ {{k1^2,k2^2},{k1->k1,k2->k1+k2+p},True},
+ TestID->"chord-fallback-includes-external-offsets-in-the-loop-basis-change"];
+VerificationTest[Module[{r=PrepareLBL[{k1,k2},{p,-p},
+ {(k1+k2+p)^2,(k2+p)^2},{p^2->s},{}]},
+ {chordGet[r,"Propagators"],chordGet[chordGet[r,"GraphChordRouting"],"FixedChordIndices"],
+ And@@BaikovForge`ListData`rValues[chordGet[r,"MomentumShiftValidation"]]}],
+ {{k1^2,k2^2},{},True},TestID->"chord-fallback-constructs-a-complete-basis-when-no-pure-square-is-present"];
+VerificationTest[Module[{r=PrepareLBL[{k2,k3,k1},{},{k1^2,(k1+k2)^2,k3^2},{},{}]},
+ {chordGet[r,"Internal"],chordGet[r,"Propagators"],
+ chordGet[chordGet[r,"GraphChordRouting"],"FixedChordIndices"],
+ chordGet[r,"MomentumShiftRules"]}],
+ {{k2,k3,k1},{k1^2,k2^2,k3^2},{3,1},{k2->k2-k1,k3->k3,k1->k1}},
+ TestID->"chord-completion-preserves-several-existing-pure-loops-and-the-supplied-order"];
+VerificationTest[Module[{r=PrepareLBL[{k1,k2},{p,-p},
+ {k1^2-mm,(k1-k2)^2-mm,k1^2-mm},{p^2->s},{}]},
+ {chordGet[r,"Propagators"],Length[chordGet[r,"Coordinates"]],
+ EdgeCount[chordGet[r,"RawFeynmanGraph"]]}],
+ {{k1^2-mm,k2^2-mm,k1^2-mm},3,5},
+ TestID->"chord-normalization-preserves-duplicate-physical-edges-and-mass-offsets"];
+VerificationTest[Module[{r=PrepareLBL[{k1,k2},{p,-p},
+ {k1^2,(k1-k2)^2,p^2},{p^2->s},{}]},
+ {chordGet[chordGet[r,"GraphChordRouting"],"ChordIndices"],
+ chordGet[chordGet[r,"GraphChordRouting"],"TreeIndices"],
+ chordGet[r,"KinematicConstraintIndices"]}],{{1,2},{3},{3}},
+ TestID->"chord-completion-never-selects-a-physical-bridge-as-a-chord"];
+VerificationTest[Module[{r=PrepareLBL[{k1,k2},{},{k1^2,(k1-k2)^2},{},{k2^2}]},
+ {chordGet[chordGet[r,"GraphChordRouting"],"ChordIndices"],Length[chordGet[r,"Propagators"]]}],
+ {{1,2},2},TestID->"chord-sources-come-only-from-physical-propagators"];
+VerificationTest[Module[{r=PrepareLBL[{k1,k2},{},{k1^2,k2^2,(k1+k2)^2},{},{}]},
+ {chordGet[r,"ShiftApplied"],chordGet[r,"GraphChordShiftingApplied",False]}],{False,False},
+ TestID->"already-normalized-routing-does-not-trigger-the-chord-fallback"];
+VerificationTest[Module[{r=PrepareLBL[{k1,k2},{p,-p},
+ {k1^2,(k2+p)^2,(k1-k2)^2},{p^2->s},{}]},
+ {chordGet[r,"MomentumShiftRules"],chordGet[r,"GraphChordShiftingApplied",False]}],
+ {{k2->k2-p},False},TestID->"external-only-translations-remain-the-first-choice"];
+VerificationTest[Module[{calls=0,r,d},Block[{BaikovForge`LBL`Private`intDet},
+ BaikovForge`LBL`Private`intDet[___]:=(calls++;Throw["UnexpectedGramDeterminant"]);
+ r=CheckLBLBaikov@@chordArgs;d=LbLBaikovDetails@@chordArgs];
+ {calls,chordGet[r,"Verified"],Length[d]}],{0,True,7},
+ TestID->"chord-normalization-keeps-gram-checks-and-named-details-determinant-free"];
+VerificationTest[Module[{r=LbLBaikov@@chordArgs,n},
+ n=LbLBaikov[Sequence@@chordArgs,"Numerator"->(k1-k2)^2];
+ Together[n[1,2]-(mm+x[2])r[1,2]]===0],True,
+ TestID->"general-numerators-are-read-in-the-original-routing-before-chord-shifting"];
+VerificationTest[Module[{r=LbLBaikov[Sequence@@chordArgs,"PropagatorPowers"->{2,3}],m},
+ m=chordGet[r[[2]],"CutMetadata"];
+ {chordGet[m,"PropagatorPowers"],chordGet[m,"PropagatorVariables"],
+  chordGet[m,"PropagatorExpressions"],r[6]}],
+ {{2,3},Array[x,2],Array[x,2],{x[1]->k1^2-mm,x[2]->k2^2-mm}},
+ TestID->"chord-normalization-retains-physical-powers-and-cut-coordinate-provenance"];
+VerificationTest[Module[{d=CompleteLBLISPs@@Take[chordArgs,4],t},
+ t=chordGet[d,"LoopMomentumTransformation"];
+ {chordGet[d,"ISPCount"],chordGet[d,"Arguments"][[3]],
+ chordGet[t,"InputToSelectedRules"],chordGet[t,"ValidatedAgainstAllBasisPropagators"],
+ chordGet[chordGet[d,"OriginalInputs"],"Propagators"]}],
+ {0,{k1^2-mm,k2^2-mm},{k1->k1,k2->k1+k2},True,chordArgs[[3]]},
+ TestID->"fixed-isp-completion-exports-the-normalized-input-bundle-and-composed-routing"];
+VerificationTest[Module[{d=BaikovLBLISPs@@Take[chordArgs,4]},
+ {chordGet[d,"ISPCount"],chordGet[chordGet[d,"ConstructionNotices"],"GraphChordShifting"],
+ chordGet[chordGet[d,"LoopMomentumTransformation"],"ValidatedAgainstAllBasisPropagators"]}],
+ {0,True,True},TestID->"minimum-isp-search-reports-its-initial-chord-shifting"];
+chordConnectedArgs={{k1,k2},{p,-p},{k1^2,(k1+k2)^2,(2 k1+k2+p)^2},
+ {p^2->s},{(k1+k2+p)^2}};
+VerificationTest[Module[{r=LbLBaikov@@chordConnectedArgs},
+ {r[4],r[6],chordGet[r[[2]],"Method"]}],
+ {Array[x,4],{x[1]->k1^2,x[2]->k2^2,x[3]->(k1+k2+p)^2,x[4]->(k2+p)^2},"LBL"},
+ TestID->"connected-two-loop-graph-uses-the-same-chord-normalization-and-isp-map"];
+VerificationTest[Module[{d=CompleteLBLISPs@@Take[chordConnectedArgs,4]},
+ {chordGet[d,"ISPCount"],chordGet[d,"Arguments"][[3]],
+ chordGet[chordGet[d,"Search"],"LoopBasisSearchPerformed"],
+ chordGet[chordGet[d,"Search"],"EvaluatedConfigurations"]}],
+ {1,{k1^2,k2^2,(k1+k2+p)^2},False,1},
+ TestID->"fixed-polygon-count-runs-once-after-required-chord-normalization"];
+VerificationTest[Module[{r=PrepareLBL[{k1,k2},{p,-p},
+ {(k1+k2+p)^2,(k1-k2+p)^2},{p^2->s},{}]},
+ {BaikovForge`ListData`rPart[r,1],chordGet[r,"LoopTransformationDeterminant"]}],
+ {"NotSpanningTreeRouting",2},TestID->"chord-fallback-rejects-nonunimodular-rescaling"];
+VerificationTest[Module[{r=PrepareLBL[{k1,k2},{p,-p},{k1^2-mm,(k1-k2)^2-mm},
+ {mm->m^2,p^2->s},{}]},
+ {chordGet[r,"Propagators"],chordGet[r,"c"],FreeQ[r,_Association|_Real]}],
+ {{k1^2-mm,k2^2-mm},{-m^2,-m^2},True},
+ TestID->"chord-routing-respects-parameter-rules-and-uses-only-exact-list-data"];

@@ -39,9 +39,8 @@ also requires `"ISPRepresentation" -> "Propagator"`.
 `"LinearPropagators" -> True` is opt-in on searches, constructors and checkers;
 Standard generates dot-product ISPs, and Massive mode is unavailable.
 
-Use `QuickStart.nb`, `Usage.nb` and `Examples/AdditionalExamples.nb`. Development
-sources use `QuickStartLists.nb` and `UsageLists.nb`; releases use canonical names.
-The private legacy flag exists only for mathematical regression tests.
+See [QuickStart](../QuickStart.nb), [Usage](../Usage.nb) and
+[additional examples](../Examples/AdditionalExamples.nb).
 
 Massive ISP assignment follows the article's cycle rule for Standard and its
 ordered next-loop rule for LbL, including earlier ISPs. Zero masses are retained;

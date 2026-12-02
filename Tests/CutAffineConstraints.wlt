@@ -1,0 +1,142 @@
+(* Dependent physical labels are interpreted through their saved affine map. *)
+affineDuplicateArgs={{k2,k1},{p,-p},
+ {k1^2-ms,k1^2-ms,(k1-p)^2-ms,k2^2,(k1-k2)^2},{p^2->s},{}};
+affineMergedArgs=ReplacePart[affineDuplicateArgs,3->Delete[affineDuplicateArgs[[3]],2]];
+affineDuplicateLBL=LbLBaikov@@affineDuplicateArgs;
+affineMergedLBL=LbLBaikov@@affineMergedArgs;
+affineStdData=BaikovStdISPs@@Take[affineDuplicateArgs,4];
+affineDuplicateStd=StandardBaikov@@Last[affineStdData];
+affineMergedStdArgs=ReplacePart[Last[affineStdData],3->Delete[Last[affineStdData][[3]],2]];
+affineMergedStd=StandardBaikov@@affineMergedStdArgs;
+affineMassArgs={{k},{p,-p},{k^2-m1,k^2-m2,(k+p)^2-m1},{p^2->s},{}};
+affineMass=StandardBaikov@@affineMassArgs;
+affineUnmergeLabels[expr_] := expr /. HoldPattern[x[j_Integer]]:>If[j>=2,x[j+1],x[j]];
+VerificationTest[Module[{a,b},a=BaikovMaximalCut[affineDuplicateLBL];
+ b=BaikovMaximalCut[affineMergedLBL,"PropagatorPowers"->{x[1]->2}];
+ {FreeQ[a,Indeterminate|ComplexInfinity],Together[a-b]===0}],{True,True},
+ TestID->"repeated-edge-lbl-maximal-cut-equals-the-merged-double-pole"];
+VerificationTest[Module[{a,b},a=BaikovMaximalCut[affineDuplicateStd];
+ b=affineUnmergeLabels[BaikovMaximalCut[affineMergedStd,"PropagatorPowers"->{x[1]->2}]];
+ {FreeQ[a,Indeterminate|ComplexInfinity],Together[a-b]===0}],{True,True},
+ TestID->"repeated-edge-standard-maximal-cut-equals-the-merged-double-pole"];
+VerificationTest[Module[{a,b,c},a=BaikovCut[affineDuplicateLBL,{x[1]}];
+ b=BaikovCut[affineDuplicateLBL,{x[2]}];c=BaikovCut[affineDuplicateLBL,{x[1],x[2]}];
+ {a===b,b===c}],{True,True},
+ TestID->"any-alias-of-the-same-physical-pole-includes-all-repeated-denominators"];
+VerificationTest[Module[{a,b},a=BaikovCut[affineDuplicateLBL,{x[1],x[2]},
+ "PropagatorPowers"->{x[2]->2}];
+ b=affineUnmergeLabels[BaikovCut[affineMergedLBL,{x[1]},"PropagatorPowers"->{x[1]->3}]];
+ Together[(a-b)/.{D->7,ms->2,s->3,x[3]->4,x[4]->5,x[5]->7}]===0],True,TestID->"sparse-original-label-overrides-add-to-the-merged-pole-order"];
+VerificationTest[Module[{a,b},a=BaikovCut[affineDuplicateLBL,{x[2],x[1]},
+ "PropagatorPowers"->{x[1]->2,x[2]->3}];
+ b=affineUnmergeLabels[BaikovCut[affineMergedLBL,{x[1]},"PropagatorPowers"->{x[1]->5}]];
+ Together[(a-b)/.{D->7,ms->2,s->3,x[3]->4,x[4]->5,x[5]->7}]===0],True,TestID->"repeated-physical-powers-sum-before-the-factorial-derivative"];
+VerificationTest[Module[{a,b},
+ a=LbLBaikov[Sequence@@affineDuplicateArgs,"PropagatorPowers"->{2,3,1,1,1}];
+ b=BaikovMaximalCut[a];Together[b-BaikovMaximalCut[affineDuplicateLBL]]===0],True,
+ TestID->"construction-powers-are-still-reset-to-the-unit-physical-baseline"];
+VerificationTest[Module[{r},r=Block[{BaikovForge`LBL`Private`$legacyListAPI=True},
+ LbLBaikov@@affineDuplicateArgs];
+ Together[BaikovMaximalCut[r]-BaikovMaximalCut[affineDuplicateLBL]]===0],True,
+ TestID->"legacy-result-and-main-expression-use-the-same-affine-cut-map"];
+VerificationTest[Module[{a,b},a=BaikovCut[affineMass,{x[2]}];
+ b=BaikovCut[affineMass/.x[1]->x[1]+m2-m1,{x[1]}];
+ Together[a-b]===0],True,
+ TestID->"mass-shifted-dependent-label-cuts-the-correct-nonzero-root"];
+VerificationTest[Module[{a,b},a=BaikovCut[affineMass,{x[2],x[3]}];
+ b=BaikovCut[affineMass/.x[1]->x[1]+m2-m1,{x[1],x[3]}];
+ Together[a-b]===0],True,TestID->"mass-shift-and-an-independent-cut-use-one-simultaneous-affine-substitution"];
+VerificationTest[BaikovForge`ListData`rFailureQ[BaikovCut[affineMass,{x[1],x[2]}]],True,
+ {BaikovCut::incompatible},TestID->"different-masses-cannot-be-cut-simultaneously-at-incompatible-roots"];
+VerificationTest[BaikovForge`ListData`rFailureQ[BaikovMaximalCut[affineMass]],True,
+ {BaikovCut::incompatible},TestID->"maximal-cut-reports-incompatible-original-physical-constraints-once"];
+VerificationTest[Module[{f},f=StandardBaikov@@ReplacePart[affineMassArgs,4->{p^2->s,m2->m1}];
+ FreeQ[BaikovMaximalCut[f],Indeterminate|ComplexInfinity|BaikovForge`ListData`failureTag]],True,
+ TestID->"equal-mass-relations-before-construction-turn-shifted-poles-into-one-double-pole"];
+VerificationTest[Module[{calls=0,c},Block[{BaikovForge`LBL`Private`intDet},
+ BaikovForge`LBL`Private`intDet[___]:=(calls++;Throw["UnexpectedGramDet"]);
+ c=BaikovCut[affineMass,{x[1],x[2]}]];
+ {BaikovForge`ListData`rFailureQ[c],calls}],{True,0},{BaikovCut::incompatible},
+ TestID->"incompatible-affine-cuts-are-rejected-before-gram-determinants"];
+VerificationTest[Module[{a,b},a=BaikovCut[affineMass,{x[2]},"PropagatorPowers"->{x[2]->2}];
+ b=BaikovCut[affineMass/.x[1]->x[1]+m2-m1,{x[1]},"PropagatorPowers"->{x[1]->2}];
+ Together[a-b]===0],True,TestID->"higher-order-residue-at-a-shifted-mass-pole-is-correct"];
+VerificationTest[Module[{before=affineDuplicateLBL},
+ BaikovMaximalCut[affineDuplicateLBL];
+ {before===affineDuplicateLBL,BaikovCut[affineDuplicateLBL,{}]===affineDuplicateLBL}],
+ {True,True},TestID->"affine-cut-does-not-mutate-the-representation-and-preserves-empty-cuts"];
+VerificationTest[FreeQ[BaikovForge`LBL`Private`expressionCutMetadata[affineDuplicateLBL],_Association],True,
+ TestID->"affine-cut-provenance-remains-list-based"];
+VerificationTest[Module[{a,d},a=affineDuplicateArgs;d=LbLBaikovDetails@@a;
+ {d[[5]],Length[d[[7]]]}],{{x[1],x[3],x[4],x[5]},5},
+ TestID->"affine-cut-keeps-original-definitions-and-the-independent-variable-selection"];
+VerificationTest[BaikovForge`ListData`rFailureQ[BaikovCut[affineDuplicateLBL,{x[1]},
+ "PropagatorPowers"->{x[2]->2}]],True,{BaikovCut::powers},
+ TestID->"power-overrides-still-require-labels-explicitly-listed-in-the-cut"];
+
+(* A finite, fully general affine hyperplane from a dependent box propagator. *)
+affineBoxArgs={{k},{p1,p2,-p1,-p2},
+ {k^2,(k+p1)^2,(k+p1+p2)^2,(k+p2)^2},
+ {p1^2->1,p2^2->2,p1 p2->3},{}};
+affineBox=LbLBaikov@@affineBoxArgs;
+VerificationTest[Module[{a,b},a=BaikovCut[affineBox,{x[4]}];
+ b=BaikovCut[affineBox/.x[1]->x[1]+x[2]-x[3]+6,{x[1]}];
+ Together[a-b]===0],True,TestID->"a-dependent-linear-combination-is-cut-in-independent-coordinates"];
+VerificationTest[Module[{a,b},a=BaikovCut[affineBox,{x[4],x[2]}];
+ b=BaikovCut[affineBox,{x[2],x[4]}];Together[a-b]===0],True,
+ TestID->"affine-cut-coordinate-orientation-is-stable-under-input-list-order"];
+VerificationTest[BaikovForge`ListData`rFailureQ[BaikovMaximalCut[affineBox]],True,
+ {BaikovCut::incompatible},TestID->"inhomogeneous-dependent-box-constraints-are-checked-for-consistency"];
+
+(* A scaled linear matter denominator: both scale and merged order matter. *)
+affineLinearPropagatorArgs={{k},{u,q,-q},{k^2-m^2,(k+q)^2-m^2,2u k,4u k},
+ {u^2->1,u q->0,q^2->-1},{}};
+VerificationTest[Module[{a,b,f,g},
+ f=LbLBaikov[Sequence@@affineLinearPropagatorArgs,"LinearPropagators"->True];
+ g=LbLBaikov[Sequence@@ReplacePart[affineLinearPropagatorArgs,3->Take[affineLinearPropagatorArgs[[3]],3]],"LinearPropagators"->True];
+ a=BaikovCut[f,{x[4]}];b=BaikovCut[g,{x[3]},"PropagatorPowers"->{x[3]->2}]/2;
+ Together[a-b]===0],True,TestID->"scaled-duplicate-linear-propagators-poles-retain-their-residue-scale"];
+VerificationTest[Module[{a,b,f,g},
+ f=StandardBaikov[Sequence@@affineLinearPropagatorArgs,"LinearPropagators"->True];
+ g=StandardBaikov[Sequence@@ReplacePart[affineLinearPropagatorArgs,3->Take[affineLinearPropagatorArgs[[3]],3]],"LinearPropagators"->True];
+ a=BaikovCut[f,{x[3],x[4]},"PropagatorPowers"->{x[4]->2}];
+ b=BaikovCut[g,{x[3]},"PropagatorPowers"->{x[3]->3}]/4;
+ Together[a-b]===0],True,TestID->"scaled-duplicate-power-overrides-retain-all-scale-powers"];
+VerificationTest[Module[{f,g,a,b},
+ f=LbLBaikov[Sequence@@affineDuplicateArgs,"Numerator"->k1^2];
+ g=LbLBaikov[Sequence@@affineMergedArgs,"Numerator"->k1^2];
+ a=BaikovMaximalCut[f];b=BaikovMaximalCut[g,"PropagatorPowers"->{x[1]->2}];
+ Together[a-b]===0],True,TestID->"affine-residue-preserves-the-general-numerator-and-its-derivatives"];
+VerificationTest[Module[{f,a,b},
+ f=StandardBaikov[{k},{},{k^2-m1^2,k^2-m2^2},{},{}];
+ a=BaikovCut[f,{x[2]}];
+ b=(m2^2)^((D-2)/2)/((m2^2-m1^2)Gamma[D/2]);Together[a-b]===0],True,
+ TestID->"mass-shifted-tadpole-cut-has-the-direct-analytic-residue"];
+VerificationTest[Module[{f},
+ f=LbLBaikov@@ReplacePart[affineBoxArgs,4->{p1^2->1,p2^2->2,p1 p2->0}];
+ BaikovForge`ListData`rFailureQ[BaikovMaximalCut[f]]],True,{BaikovCut::constraints},
+ TestID->"consistent-but-nonnormal-dependent-pole-intersections-are-not-guessed"];
+VerificationTest[Module[{a,f,g},a=affineBoxArgs;
+ a[[3]]=a[[3,{1,2,4,3}]];f=LbLBaikov@@a;
+ g=BaikovCut[f/.x[1]->x[1]+x[2]+x[3]+6,{x[1]}];
+ Together[BaikovCut[f,{x[4]}]-g]===0],True,
+ TestID->"negative-affine-pole-slopes-retain-the-signed-residue"];
+VerificationTest[Module[{meta,f},meta=BaikovForge`LBL`Private`expressionCutMetadata[affineDuplicateLBL];
+ Block[{BaikovForge`LBL`Private`$expressionCutRecords={{affineDuplicateLBL,
+   BaikovForge`ListData`rLookup[meta,{"PropagatorVariables","PropagatorExpressions","PropagatorPowers","ISPVariables"}],
+   BaikovForge`ListData`rKeyDrop[meta,{"CoordinateExpressions","RegularFactor"}]} }},
+  f=LbLBaikov@@affineDuplicateArgs;
+  FreeQ[BaikovMaximalCut[f],Indeterminate|BaikovForge`ListData`failureTag]]],True,
+ TestID->"fresh-construction-updates-older-provenance-with-the-same-physical-signature"];
+VerificationTest[Module[{a,b,f,g},
+ a={{k1,k2},{},{k1^2-m1,k1^2-m1,k2^2-m2},{},{k1 k2}};
+ b=ReplacePart[a,3->Delete[a[[3]],2]];
+ f=StandardBaikov@@a;g=StandardBaikov@@b;
+ Together[BaikovMaximalCut[f]-BaikovMaximalCut[g,"PropagatorPowers"->{x[1]->2}]]===0],True,
+ TestID->"unused-zero-power-angular-isps-do-not-obstruct-dependent-physical-cuts"];
+VerificationTest[Module[{a,f,c},a={{k1,k2},{p1,-p3,p3-p1},
+ {k1^2,(k1-p1)^2,(k1-k2-p3)^2-1,k2^2-2,(k2+p3)^2-3,(k2+p3-p1)^2-4},
+ {p1^2->0,p3^2->5,p1 p3->1},{}};
+ f=LbLBaikov@@a;c=BaikovMaximalCut[f];
+ !FreeQ[c,Power[0,e_]/;Expand[e-(D-4)/2]===0]],True,
+ TestID->"n004-gram-degeneracy-keeps-the-original-naive-cut-behavior"];
