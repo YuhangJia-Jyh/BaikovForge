@@ -4,10 +4,10 @@ BaikovForge`LbLBaikovDetails::usage = "LbLBaikovDetails[internal,external,propag
 BaikovForge`StandardBaikovDetails::usage = "StandardBaikovDetails[internal,external,propagators,replacements,isps,options] returns the same seven-item List as LbLBaikovDetails for the Standard representation. Factorized graphs have one external/full Gram pair per loop factor.";
 LbLBaikov::usage = "LbLBaikov[internal,external,propagators,replacements,isps,options] returns the complete expression in Baikov variables, with Gram determinants evaluated and no extra simplification. Missing pure loop squares first use external translations; if necessary, a graph-based chord routing retains existing pure-square chords and announces the loop redefinition. Use LbLBaikovDetails for the seven-item information List.";
 StandardBaikov::usage = "StandardBaikov[internal,external,propagators,replacements,isps,options] returns the complete Standard expression in Baikov variables, with Gram determinants evaluated and no extra simplification. Factorized graphs use component Grams and their product, retaining physical edge indices. Use StandardBaikovDetails for the seven-item information List.";
-BaikovLBLISPs::usage = "BaikovLBLISPs[internal,external,propagators,replacements] returns an eleven-item List: the original nine numbered entries, additional information, and the five input lists as the final item. Use LbLBaikov @@ Last[ispData]. Additional information is {basis,components,validation,search,treeFactor}; each component is {name,basis,globalISPs,globalDefinitions,edgeIndices,productRules,arguments}.";
-BaikovStdISPs::usage = "BaikovStdISPs[internal,external,propagators,replacements] returns {count,isps,graph,additionalInformation,arguments}. Pass Last[ispData] to StandardBaikov. Factorized graphs return the same directly callable input bundle; StandardBaikov automatically multiplies the component Gram representations. Component data remain in additionalInformation[[2]].";
-FindBaikovISPs::usage = "FindBaikovISPs[internal,external,propagators,replacements,options] returns the LBL or Standard ISP List according to Method. The final item contains the representation inputs. No input variables are modified.";
-CompleteLBLISPs::usage = "CompleteLBLISPs[internal,external,propagators,replacements] returns the same eleven-item List as BaikovLBLISPs, keeping the left-to-right loop order and evaluating one routing after any required initial normalization. Graph-based chord normalization is announced.";
+BaikovLBLISPs::usage = "BaikovLBLISPs[internal,external,propagators,replacements,options] searches for a minimum-ISP LbL parametrization and returns {isps,count,graph,propagators,loopOrder,transformation,additionalInformation,arguments}. Use LbLBaikov@@Last[ispData]. LinearPropagators->True is an opt-in string option.";
+BaikovStdISPs::usage = "BaikovStdISPs[internal,external,propagators,replacements,options] returns the same eight-item ISP List as BaikovLBLISPs. Use StandardBaikov@@Last[ispData]. With LinearPropagators->True, generated ISPs are dot products.";
+FindBaikovISPs::usage = "FindBaikovISPs[internal,external,propagators,replacements,options] returns the LBL or Standard ISP List according to Method. Last[ispData] contains the representation inputs. No input variables are modified.";
+CompleteLBLISPs::usage = "CompleteLBLISPs[internal,external,propagators,replacements,options] constructs ISPs for the specified propagators and left-to-right loop order, without searching alternative bases or orders. Necessary initial shifting may change the routing and is reported when graph-based chord selection is used. Returns the same eight-item ISP List as BaikovLBLISPs. Use LbLBaikov@@Last[ispData].";
 CheckLBLBaikov::usage = "CheckLBLBaikov[internal,external,propagators,replacements,isps] returns validation information as {key,value} rows, without evaluating Gram determinants or constructing the complete expression.";
 CheckStandardBaikov::usage = "CheckStandardBaikov[internal,external,propagators,replacements,isps] returns validation information as {key,value} rows, without evaluating Gram determinants or constructing the complete expression.";
 BaikovForge`LbLBaikovDetails::failed = LbLBaikov::failed;
@@ -86,18 +86,24 @@ CheckLBLBaikov[args___] := With[{r=checkLBLRecord[args]},If[TrueQ[$legacyListAPI
 CheckStandardBaikov[args___] := With[{r=checkStandardRecord[args]},If[TrueQ[$legacyListAPI],r,If[BaikovForge`ListData`rFailureQ[r],$Failed,BaikovForge`ListData`rPlain[r]]]];
 publicBasis[data_] := With[{b=BaikovForge`ListData`rGet[data,"Basis"]},
  BaikovForge`ListData`rLookup[b,{"Internal","ExternalBasis","CommonBasis"}]];
-publicISPList[data_] := Module[{count,components,extra},
+publicISPList[data_] := Module[{components,extra,loops,transformation},
  If[BaikovForge`ListData`rFailureQ[data],Return[BaikovForge`ListData`rPlain[data]]];
- count=If[BaikovForge`ListData`rGet[data,"Method"]==="Standard",3,9];
+ loops=BaikovForge`ListData`rGet[data,"Internal"];
+ transformation=BaikovForge`ListData`rGet[data,"LoopMomentumTransformation",BaikovForge`ListData`rMake[]];
+ transformation=BaikovForge`ListData`rGet[transformation,"InputToSelectedRules",Thread[loops->loops]];
  components=Map[Function[c,{BaikovForge`ListData`rGet[c,"Name"],publicBasis[c],
    BaikovForge`ListData`rGet[c,"GlobalISPs",BaikovForge`ListData`rGet[c,"ISPs"]],
    BaikovForge`ListData`rGet[c,"GlobalCoordinateDefinitions",{}],
    BaikovForge`ListData`rGet[c,"PropagatorIndices"],BaikovForge`ListData`rGet[c,"ProductRules"],
    BaikovForge`ListData`rGet[c,"Arguments"]}],BaikovForge`ListData`rGet[data,"Components",{}]];
  extra={publicBasis[data],components,BaikovForge`ListData`rPlain[BaikovForge`ListData`rGet[data,"Validation"]],
-  BaikovForge`ListData`rPlain[BaikovForge`ListData`rGet[data,"Search"]],BaikovForge`ListData`rGet[data,"TreeFactor",1]};
- Join[Table[BaikovForge`ListData`rPlain[BaikovForge`ListData`rGet[data,i]],{i,count}],
-  {extra,BaikovForge`ListData`rGet[data,"Arguments"]}]
+  BaikovForge`ListData`rPlain[BaikovForge`ListData`rGet[data,"Search"]],BaikovForge`ListData`rGet[data,"TreeFactor",1],
+  {BaikovForge`ListData`rGet[data,"MasslessISPs",{}],BaikovForge`ListData`rGet[data,"MassiveISPs",{}]},
+  BaikovForge`ListData`rPlain[BaikovForge`ListData`rGet[data,"GraphIncidenceData",{}]],
+  BaikovForge`ListData`rGet[data,"MissingGramDotProducts",{}]};
+ BaikovForge`ListData`rPlain[{BaikovForge`ListData`rGet[data,"ISPs"],BaikovForge`ListData`rGet[data,"ISPCount"],
+  BaikovForge`ListData`rGet[data,"FeynmanGraph"],BaikovForge`ListData`rGet[data,"Propagators"],loops,
+  transformation,extra,BaikovForge`ListData`rGet[data,"Arguments"]}]
 ];
 
 (* Preserve the conventional raw-graph accessor for the public view. *)

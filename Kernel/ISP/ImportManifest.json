@@ -7,7 +7,8 @@
     "For fixed Stage A rows, construct polygons directly without topological-basis boundary scans.",
     "Preserve the established search algorithms and relative dependencies.",
     "Retain complete closed graph boundaries and use constrained polygon recovery after a rejected exact-rank completion.",
-    "Replace runtime data records and caches with actual Lists and local key-access functions; retain the mathematical search and shared Gram-validation algorithms."
+    "Replace runtime data records and caches with actual Lists and local key-access functions; retain the mathematical search and shared Gram-validation algorithms.",
+    "Assign auxiliary masses from accepted Standard completion cycles and ordered next-loop LBL flow, including earlier ISPs and zero masses; keep rank/count and physical masses unchanged."
   ],
   "Files": [
     {
@@ -164,13 +165,18 @@
   "LocalReleaseFiles": [
     {
       "File": "BaikovISPConstruction.wl",
-      "ReleaseSHA256": "9e96783790aa7d00d4cdd53bdb964af6adb5e46dfb8934346952d1318e9df3e5",
+      "ReleaseSHA256": "05394d6ce77f62b2e0274746eddc1529fb3a15fb33949b8b2b56bbe72494a732",
       "Origin": "Imported source with local release modifications"
     },
     {
       "File": "OrderedLoopGramRankCounting.wl",
-      "ReleaseSHA256": "970287f5d23aff4c770a914c9eee8f43d960e638fb711eca80c2f0627d487f9e",
+      "ReleaseSHA256": "bdd196e799111f2d1142f3327992c9399a18b6a774dac3bd749c9a4309bbc1b5",
       "Origin": "Imported source with local release modifications"
+    },
+    {
+      "File": "MassAssignment.wl",
+      "ReleaseSHA256": "e70827dd282dffd52ea345f75f557cd91cf47717313c690f65433cb995779d63",
+      "Origin": "Article Section 5.1.2 cycle and next-loop auxiliary mass prescriptions"
     }
   ],
   "LocalAdapters": [

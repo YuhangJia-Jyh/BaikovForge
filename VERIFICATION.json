@@ -1,18 +1,18 @@
 {
   "Package": "BaikovForge",
-  "Version": "0.2.0-test.14",
-  "ArchiveSHA256": "2f3883c490d5a52acf2c83cd5ffe67e79d5670f3b9a1285c00e8a825ad0c3182",
+  "Version": "0.2.0-test.19",
+  "ArchiveSHA256": "bd2a6e123eb5ed854feb4ef2a67f1c9b643045c1d81ce7d5939fcd4ecbd6ceb7",
   "CleanArchive": true,
   "ManifestChecksums": true,
   "RuntimeMatchesSource": true,
   "CoreRegression": {
-    "Succeeded": 445,
+    "Succeeded": 453,
     "Failed": 0,
     "NotRun": 0,
     "KernelVersion": "15.0.0 for Mac OS X ARM (64-bit) (May 19, 2026)"
   },
   "PublicAPI": {
-    "Succeeded": 79,
+    "Succeeded": 110,
     "Failed": 0,
     "NotRun": 0
   },
@@ -23,9 +23,9 @@
   },
   "CutGramPerformance": {
     "Passed": true,
-    "GramMergeSeconds": 0.0001024169921875,
-    "CachedCutSeconds": 0.002751109375,
-    "RawOuterCleanupSeconds": 1.8742431640625e-05,
+    "GramMergeSeconds": 9.9052734375e-05,
+    "CachedCutSeconds": 0.002769,
+    "RawOuterCleanupSeconds": 1.86199951171875e-05,
     "RawPolynomialTerms": 10000
   },
   "LinearPropagatorsISPs": {
@@ -57,9 +57,9 @@
       true,
       true
     ],
-    "Seconds": 45.889197,
-    "LBLIntegralSeconds": 0.704988,
-    "StandardIntegralSeconds": 1.32095,
+    "Seconds": 45.947221,
+    "LBLIntegralSeconds": 0.640361,
+    "StandardIntegralSeconds": 1.265786,
     "ISPCount": 3,
     "StandardISPCount": 11,
     "Configurations": 504,
@@ -70,7 +70,7 @@
     [
       "QuickStart.nb",
       true,
-      19,
+      21,
       [],
       [],
       0
@@ -78,7 +78,7 @@
     [
       "Usage.nb",
       true,
-      37,
+      27,
       [],
       [],
       0
@@ -86,7 +86,7 @@
     [
       "Examples/FactorizedISPs.nb",
       true,
-      8,
+      4,
       [],
       [],
       0
@@ -94,7 +94,7 @@
     [
       "Examples/Cuts.nb",
       true,
-      10,
+      5,
       [],
       [],
       0
@@ -102,13 +102,13 @@
     [
       "Examples/LinearPropagators.nb",
       true,
-      9,
+      4,
       [],
       [],
       1
     ],
     [
-      "Examples/UserExamples.nb",
+      "Examples/AdditionalExamples.nb",
       true,
       24,
       [],
@@ -116,7 +116,7 @@
       22
     ]
   ],
-  "UserNotebookInputs": [
+  "ExampleInputs": [
     [
       "Linearly dependent box",
       true,
@@ -223,7 +223,112 @@
       15
     ]
   ],
+  "Cube5ISPCompletion": {
+    "Passed": true,
+    "WorkflowLimitSeconds": 180,
+    "Seconds": 67.447598,
+    "ISPCount": 14,
+    "Verified": true,
+    "Messages": [],
+    "KernelVersion": "15.0.0 for Mac OS X ARM (64-bit) (May 19, 2026)"
+  },
+  "GalleryConfigurations": [
+    [
+      "Linearly dependent box",
+      true,
+      0.804788,
+      60
+    ],
+    [
+      "Product of two tadpoles",
+      true,
+      0.435323,
+      60
+    ],
+    [
+      "Factorized triangle subgraphs",
+      true,
+      1.55562,
+      60
+    ],
+    [
+      "Three-loop manual ISP coordinates",
+      true,
+      3.663536,
+      60
+    ],
+    [
+      "Nonplanar three-loop four-point graph (K3,3)",
+      true,
+      9.140425,
+      60
+    ],
+    [
+      "Three-loop vacuum chain",
+      true,
+      3.018643,
+      60
+    ],
+    [
+      "Three-loop triple-cross",
+      true,
+      4.776297,
+      60
+    ],
+    [
+      "Tennis court",
+      true,
+      6.648709,
+      60
+    ],
+    [
+      "Four-loop triangular prism",
+      true,
+      18.340556,
+      60
+    ],
+    [
+      "Four-loop two-point graph I",
+      true,
+      2.06173,
+      60
+    ],
+    [
+      "Four-loop vacuum graph",
+      true,
+      1.469489,
+      60
+    ],
+    [
+      "Four-loop two-point graph II",
+      true,
+      2.439364,
+      60
+    ],
+    [
+      "Four-loop four-point graph",
+      true,
+      29.589537,
+      180
+    ],
+    [
+      "Five-loop cube with five external legs",
+      "TimedOut",
+      180.004648,
+      180
+    ],
+    [
+      "Five-loop cube with six external legs",
+      "TimedOut",
+      180.011925,
+      180
+    ]
+  ],
+  "GalleryNotCompleted": [
+    "Five-loop cube with five external legs",
+    "Five-loop cube with six external legs"
+  ],
   "NeedsDiscovery": true,
-  "TotalSucceeded": 635,
+  "TotalSucceeded": 674,
   "Passed": true
 }

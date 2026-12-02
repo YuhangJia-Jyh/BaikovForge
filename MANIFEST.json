@@ -1,7 +1,7 @@
 {
   "Package": "BaikovForge",
-  "Version": "0.2.0-test.14",
-  "ReleaseDate": "2026-11-29",
+  "Version": "0.2.0-test.19",
+  "ReleaseDate": "2026-12-02",
   "Status": "Testing snapshot",
   "EntryPoint": "BaikovForge.wl",
   "StartNotebook": "QuickStart.nb",
@@ -27,6 +27,7 @@
     "Kernel/ISP/Engine/FixedBasisOrderedGraphISPCount_WithOrderedOpening.wl",
     "Kernel/ISP/Engine/GraphQuadraticClosureCounting.wl",
     "Kernel/ISP/Engine/LaplacianBoundaryClosureCounting.wl",
+    "Kernel/ISP/Engine/MassAssignment.wl",
     "Kernel/ISP/Engine/MomentumPolygonCompletion.wl",
     "Kernel/ISP/Engine/OrderedLoopBoundaryCountingV2.wl",
     "Kernel/ISP/Engine/OrderedLoopGramRankCounting.wl",
@@ -72,38 +73,38 @@
   "Files": [
     {
       "Path": "BaikovForge.wl",
-      "SHA256": "94a2d1568167677d82a6922d53719075800c5039b821c041956ce74cfd7233a2",
-      "Bytes": 24063
+      "SHA256": "3d28ec7a64d4bde9fb5c18160da6751e8941f6b795132d17853976e399398d1f",
+      "Bytes": 24396
+    },
+    {
+      "Path": "Examples/AdditionalExamples.nb",
+      "SHA256": "9e3eeadb50a979e275fab9f50d686dfb69f5e1fe43080b524d6046b0efb5c753",
+      "Bytes": 48411
     },
     {
       "Path": "Examples/Cuts.nb",
-      "SHA256": "231d9d2566b893b16a28bd83a27f6f47ef40178e429e560bbdba02968fdede1f",
-      "Bytes": 7489
+      "SHA256": "3f6865d9f4425dae5ad8ce547f9ac9a6e472a0130815a0dbbe21edc34354f05f",
+      "Bytes": 2782
     },
     {
-      "Path": "Examples/FactorizedISPs.nb",
-      "SHA256": "9935f78d433f5a9ba3ac8c57dc7b93353baa903c05f96ad845c6623c21a33090",
-      "Bytes": 4694
-    },
-    {
-      "Path": "Examples/LinearPropagators.nb",
-      "SHA256": "03b7e09943b9df8cfc39037902701e8815b56e41afcc481dd31f85aaa6ed15f4",
-      "Bytes": 16827
-    },
-    {
-      "Path": "Examples/UserExamples.nb",
-      "SHA256": "6b78f68c748c594f9e3d01ff83baac1d3a1b3025d5788687581be568a61a5ccb",
-      "Bytes": 50728
-    },
-    {
-      "Path": "Examples/UserNotebookCases.wl",
+      "Path": "Examples/ExampleCases.wl",
       "SHA256": "85043e3eb951131bd96a0eb60618086721658a6b784de2d8a62073a24a763798",
       "Bytes": 4618
     },
     {
-      "Path": "Examples/UserNotebookGallery.wl",
-      "SHA256": "a427750ce8640f8a2f6733530a98e6659d41a6a029d0e8e1bdaa4a22f73e8f67",
-      "Bytes": 4360
+      "Path": "Examples/ExampleGallery.wl",
+      "SHA256": "3529205e66bf3e7078795d1c46a185f29b31f9d2cc1eaef1f8575bd3dd387aa7",
+      "Bytes": 3790
+    },
+    {
+      "Path": "Examples/FactorizedISPs.nb",
+      "SHA256": "9d7a4e3ad49e557e2f93497a4fc3cea4356033bdd9c84ae284ea3e12b42cb1a9",
+      "Bytes": 3088
+    },
+    {
+      "Path": "Examples/LinearPropagators.nb",
+      "SHA256": "39607efcecdec788cc57da31c796d972fcc69a026d25ca3747b46c91e0ea9c35",
+      "Bytes": 6121
     },
     {
       "Path": "Kernel/CutAffineConstraints.wl",
@@ -167,8 +168,8 @@
     },
     {
       "Path": "Kernel/ISP/Engine/BaikovISPConstruction.wl",
-      "SHA256": "1a1b171a7f3aea8ab08a6da10f43dfac41bbd9d15cf2560824b3a897c6d0aac4",
-      "Bytes": 1752440
+      "SHA256": "05394d6ce77f62b2e0274746eddc1529fb3a15fb33949b8b2b56bbe72494a732",
+      "Bytes": 1752567
     },
     {
       "Path": "Kernel/ISP/Engine/ComponentIntrinsicConditionCounter.wl",
@@ -209,6 +210,11 @@
       "Path": "Kernel/ISP/Engine/LaplacianBoundaryClosureCounting.wl",
       "SHA256": "1da6c8ae48d8cbdd73e6b15fd660cef9cf18d27f73208775f56bb585bada9948",
       "Bytes": 142391
+    },
+    {
+      "Path": "Kernel/ISP/Engine/MassAssignment.wl",
+      "SHA256": "e70827dd282dffd52ea345f75f557cd91cf47717313c690f65433cb995779d63",
+      "Bytes": 10585
     },
     {
       "Path": "Kernel/ISP/Engine/MomentumPolygonCompletion.wl",
@@ -277,13 +283,13 @@
     },
     {
       "Path": "Kernel/ISP/ImportManifest.json",
-      "SHA256": "4f54a1bbabd956fd22be927a72a765e4ca5dcdab3d45a10d853c75c86269e2be",
-      "Bytes": 10190
+      "SHA256": "0d68551834361238e31b9b6a722625fcaa02df38254ba8ae42792b712ad32477",
+      "Bytes": 10609
     },
     {
       "Path": "Kernel/ISP/Interface.wl",
-      "SHA256": "78769d8820bcc935091d21d2d65dd6b451d9c612415f6870c6e15c9eb282190c",
-      "Bytes": 37711
+      "SHA256": "0aedb059cd23b94c5f13cdc8a061f1d9c69fcf3a4ecc45282ef5f303b9dcfdcf",
+      "Bytes": 37900
     },
     {
       "Path": "Kernel/ISP/LinearPropagators.wl",
@@ -292,13 +298,13 @@
     },
     {
       "Path": "Kernel/ISP/LinearPropagatorsAPI.wl",
-      "SHA256": "5dc8c584e075dbd9f32db7230ae1f0ead45c08a48d2d91b13431780aa0657441",
-      "Bytes": 4817
+      "SHA256": "5b27e0805ac042853b88731b82e7e322ff2f5e4d059da1fff051ffbf62e859dc",
+      "Bytes": 4735
     },
     {
       "Path": "Kernel/ISP/PROVENANCE.md",
-      "SHA256": "6189d5b66483d19d187ff603722a0d30ba20570dc90491ce89be2e3a0fa45419",
-      "Bytes": 3810
+      "SHA256": "adb3caed3bfc70a28df8efede6e1662dae7996247984d3df620621bd5608cb73",
+      "Bytes": 4243
     },
     {
       "Path": "Kernel/ISP/PolygonRecovery.wl",
@@ -317,8 +323,8 @@
     },
     {
       "Path": "Kernel/LBL/FeynmanGraph.wl",
-      "SHA256": "f63cad0f59f2c877e90208a6a197a7f33ae77815cf74c1f8aeedad6451f1baba",
-      "Bytes": 31052
+      "SHA256": "d2aa6eb57bd6f04e4bda688d8c9b44d3e1e18a0c47737cd02420977e0f9ca989",
+      "Bytes": 31818
     },
     {
       "Path": "Kernel/LBL/GlobalGram.wl",
@@ -387,13 +393,13 @@
     },
     {
       "Path": "Kernel/ListData.wl",
-      "SHA256": "3f31b5f045bdc5c2d123a77b32fe07d172c2e4a2d7830d692681ccb41371830a",
-      "Bytes": 5649
+      "SHA256": "1e1e68aec6525d5cf3629c605b6bd964d0b2456b908961730fefd23fd0537737",
+      "Bytes": 5873
     },
     {
       "Path": "Kernel/PublicListAPI.wl",
-      "SHA256": "e26d6625022b4f5cfca2af3c6d75a5922dc63e9617946268d0911928af8d38f2",
-      "Bytes": 10742
+      "SHA256": "d8b4b13d5bcd8ab4d2105602c49b576a9eda7b5877fc82a92a071fbe262db310",
+      "Bytes": 11234
     },
     {
       "Path": "Kernel/RepresentationErrors.wl",
@@ -417,37 +423,37 @@
     },
     {
       "Path": "LIST_API.md",
-      "SHA256": "239f8ade92a6dff2c864af0bfcddd4c75f469d135176fe7ef5bfc889df7db4e4",
-      "Bytes": 12720
+      "SHA256": "49db4f0cad1ead89a7ed3c8369c762fd2d444a55fe759e98fe22eb2d1e20e183",
+      "Bytes": 2325
     },
     {
       "Path": "QuickStart.nb",
-      "SHA256": "291994576301d36b91bd6c9d6381e28c2ee14707215e9038a86d6bd5969dd0ea",
-      "Bytes": 12946
+      "SHA256": "3685f8b323d02d522e57820ad860b5ff09d67bd1d3c5564ce2b29e54adc74053",
+      "Bytes": 12511
     },
     {
       "Path": "README.md",
-      "SHA256": "fac22dcce1b84f4f59765fe3cf68e53d502f4d06710096b4e675e5d4060f012e",
-      "Bytes": 11001
+      "SHA256": "a88e9eae53a676cdcf05b2eb90439151abf93395c26e334624c554401bfb03d8",
+      "Bytes": 4142
     },
     {
       "Path": "RELEASE_NOTES.md",
-      "SHA256": "5386bb6b178d35bb1f8f90e4530e139eccd962e2b096fa034780f72efd9983b0",
-      "Bytes": 14368
+      "SHA256": "cabb1e9e60827337d3c6ece66d28dae86950d4a8fe3825612883175a522cf330",
+      "Bytes": 17934
     },
     {
       "Path": "SelfTest.wls",
-      "SHA256": "6e2d375139900fa2b2e1e580b7d72d233e298fd705fc468beba404439d49bd03",
-      "Bytes": 2230
+      "SHA256": "17f4650110c771dbc1302007e8844183ab2065b2caa00b01a3281c22037d7f36",
+      "Bytes": 2226
     },
     {
       "Path": "Usage.nb",
-      "SHA256": "6256e0ded3a468464e3bc21b462e720c29daeaf673acc73ac375e5b4accbdb9e",
-      "Bytes": 34432
+      "SHA256": "3a9e11ebb9cbb1dd77fbfe2fbbbf1fb4691d99c26f596b91fc7c8b78cbb235ec",
+      "Bytes": 16798
     },
     {
       "Path": "VERSION",
-      "SHA256": "634e006dbc6fcb389a817826e0eaffd5aae53719cee13154d7151c0789201807",
+      "SHA256": "51a571794fbd2067fd06750aa9b45b206fe8cfc504b5bb3313b13073e872394b",
       "Bytes": 14
     }
   ]

@@ -63,3 +63,11 @@ are not used by the runtime. Fully qualified dependency names keep the
 original load contexts explicit. Original and imported hashes above remain
 historical provenance; ImportManifest.json adds ListRuntimeSHA256 hashes.
 The 0.1 source snapshot is preserved in the maintainer's Archives directory.
+
+## Article-aligned auxiliary masses
+
+Engine/MassAssignment.wl implements Section 5.1.2's completed-cycle Standard
+prescription and next-loop LbL prescription, including earlier generated ISPs
+and zero masses. BaikovISPConstruction.wl passes its accepted completion history
+to that module after the momenta and rank target have been selected. Counting,
+physical graph acceptance and Gram substitution remain the original algorithms.

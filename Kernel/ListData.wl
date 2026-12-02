@@ -47,7 +47,11 @@ rAppend[e_?rQ,rule_] := rMake[e,rule];rAppend[e_,value_] := Append[e,value];
 SetAttributes[rAppendTo,HoldFirst];rAppendTo[e_,v_] := (e=rAppend[e,v]);
 rCounts[e_List] := Module[{keys=DeleteDuplicates[e]},rThread[keys,Count[e,#]& /@ keys]];
 rCountsBy[e_List,f_] := rCounts[f /@ e];
-rGroupBy[e_List,f_] := Module[{keys=DeleteDuplicates[f /@ e]},rThread[keys,Table[Select[e,f[#]===key&],{key,keys}]]];
+(* Evaluate each key once. GatherBy preserves first-occurrence and row order;
+   its distinct keys allow direct List-record construction without rMake scans. *)
+rGroupBy[e_List,f_] := Module[{labels=f /@ e,blocks},
+ blocks=GatherBy[Range[Length[e]],labels[[#]]&];
+ {recordTag,If[blocks==={},{},labels[[First /@ blocks]]],e[[#]]& /@ blocks}];
 rAssociationMap[f_,e_?rQ] := rMake[f /@ rNormal[e]];
 rAssociationMap[f_,e_List] := rThread[e,f /@ e];
 rPart[e_?rQ,i_,rest___] := Module[{v},

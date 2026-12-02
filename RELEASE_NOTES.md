@@ -1,3 +1,64 @@
+# BaikovForge 0.2.0-test.19 — 2026-12-02
+
+- Restored the representation input bundle as the final item of every public
+  ISP search and alias. The eight positions are now {isps,count,graph,propagators,
+  loopOrder,transformation,additionalInformation,arguments}. Use Last[ispData];
+  additional information is item 7. The seven-item Details layout is unchanged.
+- Updated help, QuickStart, Usage, all current example notebooks, README,
+  self-test and public regression scripts. Retained notebook cells and options.
+- Retained the optimized List grouping and graph matching, mass prescriptions,
+  fixed-routing scope, linear-propagator mode and mathematical algorithms.
+- The article Usage files and PDF are carried forward unchanged.
+
+# BaikovForge 0.2.0-test.18 — 2026-12-02
+
+- Group List records once, preserving exact keys and first-occurrence order.
+  Feynman-graph reconstruction uses a local index for matching canonical
+  momentum keys instead of repeatedly scanning every group.
+- Retained the candidate vertices, incidence constraints, routing, ISP counting,
+  polygon selection and exact Gram checks. No Association containers were added.
+- Added grouping regressions and a mandatory 180-second fixed-routing ISP
+  completion check for the five-loop cube with five external legs. The three
+  previously bounded large gallery cases now have 180-second workflow limits,
+  recorded alongside their individual results.
+- Public interfaces and notebook examples are unchanged. The article and its
+  Usage copies are carried forward unchanged.
+
+# BaikovForge 0.2.0-test.17 — 2026-12-01
+
+- Aligned auxiliary ISP masses with article Section 5.1.2. Standard uses actual
+  completed cycles and inherits only one compatible homogeneous-cycle mass.
+  LbL uses the next loop after removing processed-loop original edges, including
+  masses of previously introduced ISPs. Zero is retained as a mass value.
+- Missing or nonunique mass evidence gives an independent auxiliary mass.
+  Physical edge masses, ISP counts, selected momenta and public List positions
+  are unchanged. Masses remain outside the rank and Gram-completion search.
+- Added regressions for mixed/zero masses, parallel cycles, sequential ISP mass
+  inheritance, introduction order and determinant-free mass-assigned searches.
+- Updated Usage, QuickStart and package documentation. The article and its
+  Usage copies are carried forward unchanged.
+
+# BaikovForge 0.2.0-test.16 — 2026-12-01
+
+- Loading prints the requested styled package description and developer names.
+- All ISP searches now return {isps,count,graph,propagators,loopOrder,
+  transformation,arguments,additionalInformation}. Use item 7 for representation
+  inputs; Last now returns the additional information. Details remains unchanged.
+- Clarified that CompleteLBLISPs completes the specified propagators and loop
+  order, without an optimization scan, after any necessary shifting.
+- QuickStart uses the three-loop triple-cross family. Usage and all examples
+  use the new indices. Renamed the independent gallery to AdditionalExamples;
+  examples no longer refer to a personal notebook.
+- Added end-to-end mass-assignment regressions and exercised the gallery
+  configurations with shared Gram checks. Linear-propagator regressions and the
+  four-loop example retain their existing exact construction checks.
+- The article Usage and PDF are carried forward unchanged.
+
+# BaikovForge 0.2.0-test.15 — 2026-12-01
+
+- Loading BaikovForge prints the package version and points to
+  `?LbLBaikov` and `?FindBaikovISPs` for help.
+
 # BaikovForge 0.2.0-test.14 — 2026-11-29
 
 - Shortened QuickStart to the essential calls and moved the unchanged extended

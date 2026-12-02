@@ -36,8 +36,8 @@ CompoundExpression[Set[MessageName[BaikovForge`StandardResult,"usage"],"Standard
 CompoundExpression[Set[MessageName[BaikovForge`G,"usage"],"G[k1,...,kL,p1,...,pE] is the inert name of the full Gram determinant in a standard Baikov representation."],Null];
 CompoundExpression[Set[MessageName[BaikovForge`GExt,"usage"],"GExt[p1,...,pE] is the inert name of the external Gram determinant in a standard Baikov representation. An empty external Gram is represented by 1."],Null];
 BaikovForge`FindBaikovISPs::usage = "FindBaikovISPs[internal, external, propagators, replacements, options] selects LBL or Standard ISP search using Method. No isps input is accepted; the returned input bundle still has five lists.";
-BaikovForge`BaikovLBLISPs::usage = "BaikovLBLISPs[internal, external, propagators, replacements, options] searches for a minimal LBL parametrization and returns an eleven-item List. Last[ispData] supplies five verified representation input lists. No isps input is accepted.";
-BaikovForge`BaikovStdISPs::usage = "BaikovStdISPs[internal, external, propagators, replacements, options] returns {count, isps, graph, additionalInformation, arguments}. No isps input is accepted. Factorized results retain separate component inputs.";
+BaikovForge`BaikovLBLISPs::usage = "BaikovLBLISPs[internal, external, propagators, replacements, options] searches for a minimal LBL parametrization and returns {isps,count,graph,propagators,loopOrder,transformation,additionalInformation,arguments}. Last[ispData] supplies five verified representation input lists. No isps input is accepted.";
+BaikovForge`BaikovStdISPs::usage = "BaikovStdISPs[internal, external, propagators, replacements, options] returns the same eight-item ISP List as BaikovLBLISPs, with additionalInformation seventh and the five-list arguments bundle last. No isps input is accepted. Factorized results use the same parent input bundle.";
 BaikovForge`BaikovLBLISPData::usage = "BaikovLBLISPData[internal, external, propagators, replacements, options] is the configurable alias of BaikovLBLISPs.";
 BaikovForge`BaikovStdISPData::usage = "BaikovStdISPData[internal, external, propagators, replacements, options] is the configurable alias of BaikovStdISPs.";
 BaikovForge`CompleteLBLISPs::usage = "CompleteLBLISPs[internal, external, propagators, replacements, options] constructs ISPs for the supplied routing and left-to-right loop order, returning the same List format as BaikovLBLISPs. No isps input is accepted.";
@@ -120,5 +120,10 @@ Get[FileNameJoin[{DirectoryName[$InputFileName],"Kernel","ISP","LinearPropagator
 Get[FileNameJoin[{DirectoryName[$InputFileName],"Kernel","LinearPropagatorsRepresentation.wl"}]];
 Get[FileNameJoin[{DirectoryName[$InputFileName],"Kernel","CutGramPowers.wl"}]];
 Get[FileNameJoin[{DirectoryName[$InputFileName],"Kernel","CutAffineConstraints.wl"}]];
+Print[Column[{
+ Style["BaikovForge",20,Bold],
+ "A Mathematica package for Baikov representations and minimal ISP construction.",
+ "Developed by Yuhang Jia and Hjalte Frellesvig"
+ },Spacings->0.5]];
 CompoundExpression[End[],Null];
 CompoundExpression[EndPackage[],Null];
