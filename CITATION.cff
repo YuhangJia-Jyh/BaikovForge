@@ -4,11 +4,11 @@ type: software
 title: BaikovForge
 abstract: "A Mathematica package for Baikov representations and minimal ISP construction."
 authors:
-  - family-names: Jia
-    given-names: Yuhang
   - family-names: Frellesvig
     given-names: Hjalte
-version: 0.2.0-test.20
+  - family-names: Jia
+    given-names: Yuhang
+version: 0.2.0-test.24
 date-released: 2026-12-02
 license: MIT
 repository-code: "https://github.com/YuhangJia-Jyh/BaikovForge"

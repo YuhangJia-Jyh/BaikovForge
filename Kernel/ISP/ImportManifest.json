@@ -8,7 +8,8 @@
     "Preserve the established search algorithms and relative dependencies.",
     "Retain complete closed graph boundaries and use constrained polygon recovery after a rejected exact-rank completion.",
     "Replace runtime data records and caches with actual Lists and local key-access functions; retain the mathematical search and shared Gram-validation algorithms.",
-    "Assign auxiliary masses from accepted Standard completion cycles and ordered next-loop LBL flow, including earlier ISPs and zero masses; keep rank/count and physical masses unchanged."
+    "Assign auxiliary masses from accepted Standard completion cycles and ordered next-loop LBL flow, including earlier ISPs and zero masses; keep rank/count and physical masses unchanged.",
+    "Represent independent auxiliary masses with the public BaikovISPMass head."
   ],
   "Files": [
     {
@@ -165,7 +166,7 @@
   "LocalReleaseFiles": [
     {
       "File": "BaikovISPConstruction.wl",
-      "ReleaseSHA256": "05394d6ce77f62b2e0274746eddc1529fb3a15fb33949b8b2b56bbe72494a732",
+      "ReleaseSHA256": "00564bc223c733a399ba79a4a2118cef36bbc220c52f9c793fd03c929137eda9",
       "Origin": "Imported source with local release modifications"
     },
     {
@@ -175,7 +176,7 @@
     },
     {
       "File": "MassAssignment.wl",
-      "ReleaseSHA256": "e70827dd282dffd52ea345f75f557cd91cf47717313c690f65433cb995779d63",
+      "ReleaseSHA256": "1ed9c1b7d170574906fc376d52ac2ae1d0a3a2d98a525f90a60f58228b5cb5bb",
       "Origin": "Article Section 5.1.2 cycle and next-loop auxiliary mass prescriptions"
     }
   ],

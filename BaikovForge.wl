@@ -121,9 +121,9 @@ Get[FileNameJoin[{DirectoryName[$InputFileName],"Kernel","LinearPropagatorsRepre
 Get[FileNameJoin[{DirectoryName[$InputFileName],"Kernel","CutGramPowers.wl"}]];
 Get[FileNameJoin[{DirectoryName[$InputFileName],"Kernel","CutAffineConstraints.wl"}]];
 Print[Column[{
- Style["BaikovForge",20,Bold],
+ Style["BaikovForge",20,Bold,FontFamily->"Georgia"],
  "A Mathematica package for Baikov representations and minimal ISP construction.",
- "Developed by Yuhang Jia and Hjalte Frellesvig"
+ "Developed by Hjalte Frellesvig and Yuhang Jia"
  },Spacings->0.5]];
 CompoundExpression[End[],Null];
 CompoundExpression[EndPackage[],Null];

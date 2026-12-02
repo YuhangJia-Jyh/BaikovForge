@@ -46,6 +46,7 @@ leg. Replacements specify scalar kinematics; propagators use Q^2-m^2.",
          GridBoxFrame -> {"Columns" -> {{True}}, "Rows" -> {{True}}}, 
          GridBoxItemSize -> {"Columns" -> {{Automatic}}, 
            "Rows" -> {{Automatic}}}], "Grid"]], "Text"], 
+     Cell[TextData[StyleBox["For Loop-by-Loop Baikov, internal lists the loop momenta in processing order from left to right.", FontWeight -> "Bold"]], "Text"],
      Cell[BoxData[RowBox[{RowBox[{"fixedISPData", "=", 
            RowBox[{"CompleteLBLISPs", "@@", "searchArguments"}]}], ";"}]], 
       "Input"], Cell["CompleteLBLISPs constructs ISPs for the specified \
@@ -143,7 +144,11 @@ Polynomials, Rules or Powers.", "Text"],
      Cell["Massless is the default. Massive inherits a unique completed-cycle \
 mass (Standard) or next-loop mass including earlier ISPs (LbL); otherwise it \
 introduces an independent auxiliary mass. Physical masses are unchanged. \
-CompleteLBLISPs accepts the same option.", "Text"], 
+CompleteLBLISPs accepts the same option. Notebook outputs write massive \
+propagator-like ISPs as momentum squared minus mass squared. Quadratic ISP \
+momenta use the overall sign with fewer negative terms. An independent \
+mass displayed as mu with index i is represented by BaikovISPMass[i]. \
+Use BaikovISPForm[ispData] for an explicit display of the selected list.", "Text"], 
      Cell["Zero mass participates in the uniqueness test. Standard considers \
 the actual completed cycles; LbL removes processed-loop original edges and \
 includes previous ISPs carrying the next loop. Dot-product coordinates have \

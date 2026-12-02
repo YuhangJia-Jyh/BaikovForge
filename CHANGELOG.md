@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.2.0-test.24 — 2026-12-02
+
+- Display quadratic ISPs using the overall momentum sign with fewer negative
+  terms, with deterministic tie breaking. Cover massive and massless ISP views.
+- Preserve stored expressions, edge directions, linear propagator signs,
+  coordinate definitions and mass assignment. Add display round-trip regressions.
+
+## 0.2.0-test.23 — 2026-12-02
+
+- Use Georgia for the loading-banner title, retaining its 20-point bold style.
+
+## 0.2.0-test.22 — 2026-12-02
+
+- List Hjalte Frellesvig before Yuhang Jia in the loading banner, author credits,
+  software citation and license. Runtime mathematics and interfaces are unchanged.
+
+## 0.2.0-test.21 — 2026-12-02
+
+- Display massive propagator-like ISPs as momentum squared minus mass
+  squared in Notebook output. Explain the Loop-by-Loop processing order
+  beside CompleteLBLISPs in QuickStart and Usage.
+- Display independent auxiliary masses as indexed mu parameters and expose
+  them as BaikovISPMass[i] for substitutions.
+
 ## 0.2.0-test.20 — 2026-12-02
 
 - Prepare the public repository with an MIT license, software citation metadata,

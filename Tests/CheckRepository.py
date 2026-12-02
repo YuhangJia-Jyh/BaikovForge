@@ -30,7 +30,7 @@ def main():
         errors.append('Citation version/license differs from the package')
     license_text = (root / 'LICENSE').read_text()
     if not license_text.startswith('MIT License\n') or not all(
-            name in license_text for name in ['Yuhang Jia', 'Hjalte Frellesvig']):
+            name in license_text for name in ['Hjalte Frellesvig', 'Yuhang Jia']):
         errors.append('Missing MIT license or author credit')
     paths = [p for p in root.rglob('*') if p.is_file()
              and not any(part.startswith('.') or part == '__pycache__'

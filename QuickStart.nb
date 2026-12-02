@@ -45,6 +45,7 @@ Notebook[{Cell["BaikovForge \[LongDash] Quick start", "Title"],
          GridBoxFrame -> {"Columns" -> {{True}}, "Rows" -> {{True}}}, 
          GridBoxItemSize -> {"Columns" -> {{Automatic}}, 
            "Rows" -> {{Automatic}}}], "Grid"]], "Text"], 
+     Cell[TextData[StyleBox["For Loop-by-Loop Baikov, internal lists the loop momenta in processing order from left to right.", FontWeight -> "Bold"]], "Text"],
      Cell[BoxData[RowBox[{RowBox[{"fixedISPData", "=", 
            RowBox[{"CompleteLBLISPs", "@@", "searchArguments"}]}], ";"}]], 
       "Input"], Cell["CompleteLBLISPs constructs ISPs for the specified \
@@ -120,7 +121,11 @@ Polynomials, Rules or Powers.", "Text"]}, Open]],
      Cell["Massless is the default. Massive inherits a unique completed-cycle \
 mass (Standard) or next-loop mass including earlier ISPs (LbL); otherwise it \
 introduces an independent auxiliary mass. Physical masses are unchanged. \
-CompleteLBLISPs accepts the same option.", "Text"]}, Open]], 
+CompleteLBLISPs accepts the same option. Notebook outputs write massive \
+propagator-like ISPs as momentum squared minus mass squared. Quadratic ISP \
+momenta use the overall sign with fewer negative terms. An independent \
+mass displayed as mu with index i can be set with a replacement for \
+BaikovISPMass[i].", "Text"]}, Open]], 
   Cell[CellGroupData[{Cell["5. Linear propagators", "Section"], 
      Cell[BoxData[RowBox[{RowBox[{"linearArguments", "=", 
            RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"k1", ",", "k2"}], 

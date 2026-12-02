@@ -1,7 +1,7 @@
 # BaikovForge
 
 A Mathematica package for Baikov representations and minimal ISP construction.
-Developed by **Yuhang Jia** and **Hjalte Frellesvig**.
+Developed by **Hjalte Frellesvig** and **Yuhang Jia**.
 
 [Quick start](QuickStart.nb) · [Function reference](Usage.nb) ·
 [Examples](Examples) · [Releases](https://github.com/YuhangJia-Jyh/BaikovForge/releases)
@@ -83,7 +83,9 @@ See [List positions](Documentation/ListAPI.md) and [Usage](Usage.nb) for options
 ## Other features
 
 - Mass-assigned ISPs: `"ISPMassMode" -> "Massive"`; Standard also needs
-  `"ISPRepresentation" -> "Propagator"`. Physical masses are unchanged.
+  `"ISPRepresentation" -> "Propagator"`. Notebook output writes each massive
+  propagator-like ISP as momentum squared minus mass squared.
+  Quadratic ISP momenta are displayed using the overall sign with fewer negative terms.
 - Linear propagators: enable `"LinearPropagators" -> True` on both search and
   representation. See [the linear-propagator example](Examples/LinearPropagators.nb).
 - Naive residues: `BaikovCut[integral,{x[1]}]` and
@@ -102,7 +104,7 @@ See [CONTRIBUTING](CONTRIBUTING.md) for contribution instructions and
 
 ## Citation and license
 
-Please cite **Yuhang Jia and Hjalte Frellesvig, BaikovForge**, including the
+Please cite **Hjalte Frellesvig and Yuhang Jia, BaikovForge**, including the
 version used and [repository URL](https://github.com/YuhangJia-Jyh/BaikovForge).
 [CITATION.cff](CITATION.cff) provides software citation metadata.
 

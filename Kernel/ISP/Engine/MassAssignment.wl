@@ -2,7 +2,7 @@
 Begin["BaikovForge`ISP`Engine`Private`"];
 
 massUnique[values_List] := DeleteDuplicates[values,TrueQ[zeroQ[#1-#2]]&];
-massIndependent[index_Integer] := Symbol["BaikovForge`ISP`Engine`\[Mu]"<>ToString[index]]^2;
+massIndependent[index_Integer] := BaikovForge`BaikovISPMass[index]^2;
 massResult[assignments_List,extra_:{}] := BaikovForge`ListData`rMake["Success"->True,
  "Assignments"->assignments,"Denominators"->((BaikovForge`ListData`rGet[#,"Momentum"]^2-BaikovForge`ListData`rGet[#,"MassSquared"])& /@ assignments),
  "DisplayDenominators"->(propagatorLikeISPDisplay[BaikovForge`ListData`rGet[#,"Momentum"],BaikovForge`ListData`rGet[#,"MassSquared"]]& /@ assignments),
@@ -123,5 +123,5 @@ assignOrderedPolygonISPMasses[momenta_List,result_,validation_] := Module[
   "Rule"->"Remove processed-loop original edges; collect masses on the next loop from remaining original edges and previously introduced ISPs; include zero and inherit only a unique mass."]}]
 ];
 
-BaikovForge`ISP`Engine`$MassAssignmentBackend="ArticleCycleAndNextLoopMassV1";
+BaikovForge`ISP`Engine`$MassAssignmentBackend="ArticleCycleAndNextLoopMassV2";
 End[];
