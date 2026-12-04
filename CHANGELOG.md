@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.2.0-test.26 — 2026-12-04
+
+- Pool rank-increasing Standard propagator-like ISP candidates across removable
+  edges and compare maximum loop support, total loop support and momentum terms.
+- Retain alternative physical witnesses, exact rank bounds, ordered validation
+  caches and the existing graph-test budget. Report coordinate selection costs
+  and whether optimality was established.
+- Replay selected completion sectors through the unchanged mass-assignment code.
+  LbL polygon selection and the shared Gram-substitution checks are retained.
+
+## 0.2.0-test.25 — 2026-12-04
+
+- Ordinary Standard ISP searches automatically use propagator-like coordinates
+  when Massive mode is selected and ISPRepresentation is omitted or Automatic.
+  Explicit DotProduct/Massive conflicts and linear-mode restrictions are retained.
+- Accept already-complete Standard families, including vacuum factors, through
+  the shared graph/Gram checks without invoking the legacy completion backend.
+- Keep nonzero-ISP selection, graph completion and mass rules unchanged.
+
 ## 0.2.0-test.24 — 2026-12-02
 
 - Display quadratic ISPs using the overall momentum sign with fewer negative

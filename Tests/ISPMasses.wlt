@@ -36,3 +36,36 @@ VerificationTest[Module[{functions={BaikovLBLISPs,BaikovStdISPs,CompleteLBLISPs}
  data[[1]]==={} && data[[2]]===0 && Length[Last[data]]===5 &&
  data[[7,1,1]]===data[[5]],{f,functions}]],True,
  TestID->"all-search-functions-share-index-contract-even-with-zero-isps"];
+
+VerificationTest[Module[{automatic,explicit},
+ automatic=BaikovStdISPs[Sequence@@massTestArgs,"ISPMassMode"->"Massive"];
+ explicit=BaikovStdISPs[Sequence@@massTestArgs,"ISPRepresentation"->"Propagator","ISPMassMode"->"Massive"];
+ {automatic[[1]],automatic[[2]],Last[automatic]}==={explicit[[1]],explicit[[2]],Last[explicit]}],True,
+ TestID->"standard-massive-mode-defaults-to-propagator-like-isps"];
+VerificationTest[Module[{viaAlias,viaGeneral,automatic},
+ viaAlias=BaikovStdISPData[Sequence@@massTestArgs,"ISPMassMode"->"Massive"];
+ viaGeneral=FindBaikovISPs[Sequence@@massTestArgs,"Method"->"Standard","ISPMassMode"->"Massive"];
+ automatic=BaikovStdISPs[Sequence@@massTestArgs,"ISPRepresentation"->Automatic,"ISPMassMode"->"Massive"];
+ And@@Table[d[[1]]===massTestSTD[[1]] && Last[d]===Last[massTestSTD],
+  {d,{viaAlias,viaGeneral,automatic}}]],True,
+ TestID->"standard-massive-default-is-shared-by-alias-general-and-explicit-automatic-calls"];
+VerificationTest[Module[{automatic,explicit},
+ automatic=BaikovStdISPs@@massTestArgs;
+ explicit=BaikovStdISPs[Sequence@@massTestArgs,"ISPRepresentation"->"DotProduct"];
+ automatic[[1]]===explicit[[1]] && Last[automatic]===Last[explicit]],True,
+ TestID->"standard-massless-default-remains-dot-product-form"];
+VerificationTest[BaikovStdISPs[Sequence@@massTestArgs,
+ "ISPRepresentation"->"DotProduct","ISPMassMode"->"Massive"],$Failed,{FindBaikovISPs::failed},
+ TestID->"explicit-standard-dot-product-and-massive-options-still-conflict"];
+VerificationTest[Module[{d},
+ d=BaikovStdISPs[{j},{p,-p},{j^2-m^2,(j+p)^2-m^2},{p^2->s},"ISPMassMode"->"Massive"];
+ Length[d]===8 && d[[1]]==={} && d[[2]]===0 && Length[Last[d]]===5],True,
+ TestID->"standard-massive-default-also-accepts-a-complete-zero-isp-family"];
+VerificationTest[Module[{args,automatic,explicit},
+ args={{j1,j2},{},{j1^2-m^2,j2^2-m^2},{}};
+ automatic=BaikovStdISPs[Sequence@@args,"ISPMassMode"->"Massive"];
+ explicit=BaikovStdISPs[Sequence@@args,"ISPRepresentation"->"Propagator","ISPMassMode"->"Massive"];
+ Length[automatic]===8 && Length[automatic[[7,2]]]===2 &&
+  automatic[[1]]===explicit[[1]] && Last[automatic]===Last[explicit] &&
+  MemberQ[CheckStandardBaikov@@Last[automatic],{"Verified",True}]],True,
+ TestID->"factorized-standard-search-inherits-the-massive-propagator-default"];

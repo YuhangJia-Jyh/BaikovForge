@@ -1,6 +1,6 @@
 # Imported ISP construction algorithms
 
-The 25 Wolfram Language source files under `Engine/` originate from the
+The original 25 Wolfram Language source files bundled under `Engine/` originate from the
 project owner's `BaikovPackageIntegrated/ISPConstruction` source tree.
 `ImportManifest.json` records the original and imported SHA-256 hash of every
 file. The directory includes the canonical dispatcher, protected legacy
@@ -71,3 +71,13 @@ prescription and next-loop LbL prescription, including earlier generated ISPs
 and zero masses. BaikovISPConstruction.wl passes its accepted completion history
 to that module after the momenta and rank target have been selected. Counting,
 physical graph acceptance and Gram substitution remain the original algorithms.
+
+## Standard candidate pools
+
+`Engine/StandardCompletionPool.wl` collects rank-increasing candidates across
+removable edges and admissible completion sectors. It orders solutions by
+maximum loop support, total loop support, and momentum term count. Optimistic
+linear-rank bounds, ordered physical-certificate caches and the existing graph
+validation budget bound the search. Selected ISPs are replayed through their
+completion sectors before the unchanged `MassAssignment.wl` assigns masses.
+The momentum-polygon LbL implementation and the shared Gram checker are retained.

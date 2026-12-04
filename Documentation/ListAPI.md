@@ -35,7 +35,15 @@ Validation and search diagnostics are List rows. Runtime records and caches
 are tagged Lists; no System data container is redefined.
 
 `"ISPMassMode" -> "Massive"` enables masses on propagator-like ISPs. Standard
-also requires `"ISPRepresentation" -> "Propagator"`.
+automatically selects `"Propagator"` when `"ISPRepresentation"` is omitted or
+`Automatic`; an explicit `"DotProduct"` conflicts with Massive mode.
+Standard propagator-like completion collects valid removable-edge candidates and
+minimizes `{maximum loop support,total loop support,total momentum terms}`.
+The search rows in item 7 report `CoordinateSelectionCost` and
+`CoordinateSelectionOptimal`. Existing `SearchOptions` limits, including
+`MaxPhysicalCandidateTests`, bound graph validation; a budget-limited valid
+result can retain an unproven coordinate optimum. ISP counts still follow exact
+rank deficiency, and mass assignment uses the saved completion graphs.
 `"LinearPropagators" -> True` is opt-in on searches, constructors and checkers;
 Standard generates dot-product ISPs, and Massive mode is unavailable.
 

@@ -82,10 +82,13 @@ See [List positions](Documentation/ListAPI.md) and [Usage](Usage.nb) for options
 
 ## Other features
 
-- Mass-assigned ISPs: `"ISPMassMode" -> "Massive"`; Standard also needs
-  `"ISPRepresentation" -> "Propagator"`. Notebook output writes each massive
+- Mass-assigned ISPs: `"ISPMassMode" -> "Massive"`. Standard automatically uses
+  propagator-like ISPs when `"ISPRepresentation"` is omitted or `Automatic`.
+  Notebook output writes each massive
   propagator-like ISP as momentum squared minus mass squared.
   Quadratic ISP momenta are displayed using the overall sign with fewer negative terms.
+  Standard propagator-like completion pools rank-increasing candidates and prefers
+  fewer loop momenta before fewer momentum terms; mass assignment is unchanged.
 - Linear propagators: enable `"LinearPropagators" -> True` on both search and
   representation. See [the linear-propagator example](Examples/LinearPropagators.nb).
 - Naive residues: `BaikovCut[integral,{x[1]}]` and

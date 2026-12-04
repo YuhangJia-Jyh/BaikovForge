@@ -1,0 +1,57 @@
+If[!MemberQ[$Packages,"BaikovForge`"],Get[FileNameJoin[{DirectoryName[DirectoryName[$TestFileName]],"BaikovForge.wl"}]]];
+poolGet=BaikovForge`ListData`rGet;
+poolArgs={{a1,a2},{p,-p},{a1^2-m^2,a2^2,(a1+a2+p)^2-m^2},{p^2->s}};
+poolData=BaikovStdISPs[Sequence@@poolArgs,"ISPMassMode"->"Massive"];
+poolEngineArgs=Join[Take[poolArgs,3],{"CompleteMomentumConservation"->False,
+ "ExcludeTadpoles"->False,"RejectFactorized"->False,"ISPMassMode"->"Massive","PrintFinalReport"->False}];
+poolRaw=BaikovForge`ISP`Engine`CompletePropagatorLikeISPs@@poolEngineArgs;
+
+VerificationTest[{poolGet[poolRaw,"Success"],poolGet[poolRaw,"RankHistory"],
+ poolGet[poolRaw,"CoordinateSelectionCost"],poolGet[poolRaw,"CoordinateSelectionOptimal"]},
+ {True,{3,4,5},{1,2,4},True},
+ TestID->"standard-pool-optimizes-the-reported-two-loop-family-with-one-rank-per-isp"];
+VerificationTest[Sort[Expand /@ poolData[[1]]],
+ Sort[Expand /@ {(a1+p)^2-m^2,(a2+p)^2-m^2}],
+ TestID->"standard-pool-selects-single-loop-isps-and-reuses-the-original-mass-rule"];
+VerificationTest[Module[{d=poolGet[poolRaw,"CandidatePoolDiagnostics"]},
+ {poolGet[d,"LargestPool"]>=2,poolGet[d,"ValidationCacheHits"]>0,
+  poolGet[d,"PhysicalCandidateTests"]<=32}],{True,True,True},
+ TestID->"standard-pool-retains-multiple-candidates-and-avoids-extra-graph-tests-in-the-example"];
+VerificationTest[Module[{events,first},
+ events=poolGet[poolRaw,"GeneratedPhysicalSectors"];
+ first=First[poolGet[poolRaw,"AddedMomentumSquares"]];
+ AllTrue[events,TrueQ[poolGet[poolGet[#,"PhysicalValidation"],"Success"]]&] &&
+ AnyTrue[poolGet[events[[2]],"SeedSector"],Expand[#-first]===0&]],True,
+ TestID->"selected-isp-replay-retains-physical-certificates-and-earlier-isp-sectors"];
+VerificationTest[Module[{expected,parsed,md},
+ md=BaikovForge`ISP`Engine`CanonicalMomentumData@@Take[poolArgs,2];
+ parsed=BaikovForge`ISP`Engine`Private`parsePropagatorList[poolArgs[[3]],md];
+ expected=BaikovForge`ISP`Engine`Private`assignStandardCompletionMasses[
+  poolGet[poolRaw,"AddedMomentumFlows"],parsed,poolRaw,"InheritLoopMassOrIndependent"];
+ poolGet[expected,"Denominators"]===poolGet[poolRaw,"AddedPropagatorExpressions"]],True,
+ TestID->"pooled-isp-masses-are-exactly-the-unchanged-completed-cycle-assignment"];
+VerificationTest[{Length[poolData],poolData[[2]],poolData[[4]]===poolArgs[[3]],
+ Last[poolData][[3]]===poolArgs[[3]],
+ MemberQ[CheckStandardBaikov@@Last[poolData],{"Verified",True}],
+ FreeQ[StandardBaikov@@Last[poolData],$Failed|a1|a2|_Association]},
+ {8,2,True,True,True,True},
+ TestID->"standard-pool-preserves-all-physical-inputs-list-layout-and-full-representation"];
+VerificationTest[Module[{r},
+ r=BaikovForge`ISP`Engine`CompletePropagatorLikeISPs[Sequence@@poolEngineArgs,"VertexCondition"->{{4,2}}];
+ {poolGet[r,"CoordinateSelectionCost"],poolGet[r,"FallbackVertexConditionTests"],
+  poolGet[r,"CoordinateSelectionOptimal"]}],{{2,4,6},0,True},
+ TestID->"explicit-vertex-conditions-remain-hard-constraints-in-pool-selection"];
+VerificationTest[Module[{failed,bounded,check},
+ failed=BaikovForge`ISP`Engine`CompletePropagatorLikeISPs[Sequence@@poolEngineArgs,"MaxPhysicalCandidateTests"->1];
+ bounded=BaikovForge`ISP`Engine`CompletePropagatorLikeISPs[Sequence@@poolEngineArgs,"MaxPhysicalCandidateTests"->20];
+ check=CheckStandardBaikov[Sequence@@poolArgs,poolGet[bounded,"AddedPropagatorExpressions"]];
+ {BaikovForge`ListData`rFailureQ[failed],poolGet[bounded,"PhysicalCandidateTests"]<=20,
+  poolGet[poolGet[bounded,"CandidatePoolDiagnostics"],"TestLimitReached"],
+  MemberQ[check,{"Verified",True}]}],{True,True,True,True},
+ TestID->"standard-pool-honors-validation-budgets-without-discarding-a-certified-solution"];
+VerificationTest[Module[{calls=0,data},
+ Block[{BaikovForge`LBL`Private`intDet},
+  BaikovForge`LBL`Private`intDet[___]:=(calls++;Throw["UnexpectedGramDeterminant"]);
+  data=BaikovStdISPs[Sequence@@poolArgs,"ISPMassMode"->"Massive"]];
+ {calls,Length[data],MemberQ[data[[7,4]],{"CoordinateSelectionCost",{1,2,4}}]}],
+ {0,8,True},TestID->"pooled-standard-search-is-determinant-free-and-reports-its-coordinate-cost"];

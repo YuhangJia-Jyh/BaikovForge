@@ -133,8 +133,7 @@ Polynomials, Rules or Powers.", "Text"],
                "]"}]}]}], ";"}]], "Input"], 
      Cell[BoxData[RowBox[{RowBox[{"massStdISPData", "=", 
            RowBox[{"BaikovStdISPs", "[", RowBox[{RowBox[{"Sequence", "@@", 
-                 "massArguments"}], ",", RowBox[{"\"ISPRepresentation\"", 
-                 "\[Rule]", "\"Propagator\""}], ",", RowBox[
+                 "massArguments"}], ",", RowBox[
                 {"\"ISPMassMode\"", "\[Rule]", "\"Massive\""}]}], "]"}]}], 
          ";", RowBox[{"massStdISPData", "\[LeftDoubleBracket]", "1", 
            "\[RightDoubleBracket]"}]}]], "Input"], 
@@ -144,7 +143,10 @@ Polynomials, Rules or Powers.", "Text"],
      Cell["Massless is the default. Massive inherits a unique completed-cycle \
 mass (Standard) or next-loop mass including earlier ISPs (LbL); otherwise it \
 introduces an independent auxiliary mass. Physical masses are unchanged. \
-CompleteLBLISPs accepts the same option. Notebook outputs write massive \
+CompleteLBLISPs accepts the same option. For Standard, Massive automatically \
+selects Propagator when ISPRepresentation is omitted or Automatic. Standard propagator-like \
+completion compares rank-increasing candidates by maximum loop count, then \
+total loop count and momentum term count. Notebook outputs write massive \
 propagator-like ISPs as momentum squared minus mass squared. Quadratic ISP \
 momenta use the overall sign with fewer negative terms. An independent \
 mass displayed as mu with index i is represented by BaikovISPMass[i]. \

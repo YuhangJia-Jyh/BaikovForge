@@ -9,7 +9,8 @@
     "Retain complete closed graph boundaries and use constrained polygon recovery after a rejected exact-rank completion.",
     "Replace runtime data records and caches with actual Lists and local key-access functions; retain the mathematical search and shared Gram-validation algorithms.",
     "Assign auxiliary masses from accepted Standard completion cycles and ordered next-loop LBL flow, including earlier ISPs and zero masses; keep rank/count and physical masses unchanged.",
-    "Represent independent auxiliary masses with the public BaikovISPMass head."
+    "Represent independent auxiliary masses with the public BaikovISPMass head.",
+    "Pool rank-increasing Standard propagator-like candidates across removable edges and optimize loop support and term count with bounded cached physical validation; preserve the auxiliary-mass implementation."
   ],
   "Files": [
     {
@@ -166,7 +167,7 @@
   "LocalReleaseFiles": [
     {
       "File": "BaikovISPConstruction.wl",
-      "ReleaseSHA256": "00564bc223c733a399ba79a4a2118cef36bbc220c52f9c793fd03c929137eda9",
+      "ReleaseSHA256": "74bf460d8daea5dcdf6e1a77ce9bbd48ed6d24b89a4dc49e62a63e9174f1801e",
       "Origin": "Imported source with local release modifications"
     },
     {
@@ -178,6 +179,11 @@
       "File": "MassAssignment.wl",
       "ReleaseSHA256": "1ed9c1b7d170574906fc376d52ac2ae1d0a3a2d98a525f90a60f58228b5cb5bb",
       "Origin": "Article Section 5.1.2 cycle and next-loop auxiliary mass prescriptions"
+    },
+    {
+      "File": "StandardCompletionPool.wl",
+      "ReleaseSHA256": "49a9ebbc52b2a31925ed6842592e330c25612aa8d550f1bd3f917799055b4c26",
+      "Origin": "Rank-increasing Standard candidate pools with bounded coordinate-complexity optimization"
     }
   ],
   "LocalAdapters": [
