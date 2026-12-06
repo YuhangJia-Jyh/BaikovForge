@@ -1,6 +1,6 @@
 (* Translate physical edge labels to saved independent coordinates. The ordinary
    independent-coordinate path remains unchanged. Gram degeneracy on the cut
-   is deliberately left to the existing naive prescription. *)
+   is reported while retaining the existing naive prescription. *)
 cutAffineData[expression_,variables_List] := Module[{row,constant,pivot,scale},
  row=Coefficient[Expand[expression],#]& /@ variables;
  constant=expression/.Thread[variables->0];
@@ -89,6 +89,7 @@ cutAffineResidue[metadata_,plan_] := Module[
  coordinateValues[[free]]=w;substitutions=Thread[variables->coordinateValues];
  source=BaikovForge`ListData`rMake[source,"NonGramExpression"->BaikovForge`ListData`rGet[metadata,"RegularFactor"]];
  regular=cutEvaluateGramSource[source];If[BaikovForge`ListData`rFailureQ[regular],Throw[regular,setupTag]];
+ cutNoteDegenerateGrams[source,Thread[variables->(coordinateValues/.Thread[z->0])]];
  regular=(regular/.substitutions) BaikovForge`ListData`rGet[plan,"Jacobian"];
  powers=BaikovForge`ListData`rGet[plan,"Powers"];assignments=BaikovForge`ListData`rGet[plan,"Assignments"];orders=BaikovForge`ListData`rGet[plan,"Orders"];
  data=BaikovForge`ListData`rGet[plan,"Data"];

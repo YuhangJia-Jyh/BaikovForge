@@ -85,7 +85,7 @@ applied.", "Text"], Cell[BoxData[RowBox[
      Cell[BoxData[RowBox[{"details", "\[LeftDoubleBracket]", "7", 
          "\[RightDoubleBracket]"}]], "Input"], Cell["StandardBaikovDetails \
 has the same seven positions. GramForm changes item 3: Names, Matrices, \
-Polynomials, Rules or Powers.", "Text"]}, Open]], 
+Polynomials, Rules or Powers. Names pairs each Gram with its exponent, grouped by stage: {{{referenceGram, power}, {loopGram, power}}, ...}.", "Text"]}, Open]], 
   Cell[CellGroupData[{Cell["4. Assign ISP masses", "Section"], 
      Cell[BoxData[RowBox[{RowBox[{"massArguments", "=", 
            RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"k1", ",", "k2"}], 
@@ -187,7 +187,7 @@ unavailable.", "Text"]}, Open]],
              RowBox[{"{", RowBox[{RowBox[{"x", "[", "1", "]"}], "\[Rule]", 
                  "2"}], "}"}]}]}], "]"}]], "Input"], 
      Cell[BoxData[RowBox[{"BaikovMaximalCut", "[", "cutIntegral", "]"}]], 
-      "Input"], Cell["Cut powers default to 1. Maximal Cut excludes ISPs. No \
+      "Input"], Cell["Cut powers default to 1. Maximal Cut excludes ISPs. A surviving saved Gram that vanishes on the cut reports BaikovCut::zerogram; the naive result is retained. No \
 factor of 2 Pi I is included.", "Text"]}, Open]], 
   Cell["Reference: Usage.nb. More examples: Examples/AdditionalExamples.nb.", 
    "Text"]}, WindowTitle -> "BaikovForge: Quick start \[LongDash] List API", 

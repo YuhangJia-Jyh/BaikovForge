@@ -55,6 +55,20 @@ cutEvaluateGramSource[source_] := Module[{rows,data,product=1,value=1},
   BaikovForge`ListData`rGet[source,"NonGramExpression"] product]
 ];
 
+(* Inspect only surviving saved Gram factors after the existing cancellation.
+   Reuse cached values; when direct substitution is inconclusive, test the rank
+   of the small saved matrix on the cut. No Gram polynomial is simplified. *)
+cutNoteDegenerateGrams[source_,rules_List] := Module[{data,value,matrix},
+ If[TrueQ[$cutDegenerateGramDetected],Return[Null]];
+ data=BaikovForge`ListData`rGet[source,"EvaluationData"];
+ Do[value=interfaceGramValue[data,row[[1]]];
+  matrix=BaikovForge`ListData`rGet[row[[1]],"Matrix"]/.rules;
+  If[!BaikovForge`ListData`rFailureQ[value] &&
+     ((value/.rules)===0 || MatrixRank[matrix]<Length[matrix]),
+   $cutDegenerateGramDetected=True;Break[]],{row,cutMergedGramRows[source]}];
+ Null
+];
+
 (* Raw expressions have no Gram provenance. Inspect only multiplicative
    factors' exponents, not their polynomial bases or nested polynomial terms. *)
 cutTopPower[Power[base_,exponent_]] := Power[base,cutSmallExponent[exponent]];
@@ -67,7 +81,27 @@ cutPreparedExpression[input_,metadata_,variables_] := Module[{source,value},
    BaikovForge`ListData`rGet[metadata,"GramSource",Missing[]],Missing[]];
  value=If[BaikovForge`ListData`rQ[source],cutEvaluateGramSource[source],
    If[cutResultQ[input],input[1,2],input]];
- If[BaikovForge`ListData`rFailureQ[value],value,cutTopLevelPowers[value]]
+ If[BaikovForge`ListData`rFailureQ[value],Return[value]];
+ If[BaikovForge`ListData`rQ[source],cutNoteDegenerateGrams[source,Thread[variables->0]]];
+ cutTopLevelPowers[value]
 ];
+
+(* Emit one diagnostic outside the internal Quiet, retaining the naive result
+   and the existing single-message error behavior for invalid inputs. *)
+cutCall[function_Symbol,body_] := Block[{$cutDegenerateGramDetected=False},Module[{result,tag},
+ result=Quiet[Catch[body,setupTag]];
+ If[BaikovForge`ListData`rFailureQ[result],
+  tag=Switch[BaikovForge`ListData`rPart[result,1],"InvalidCutVariables","vars","InvalidCutPowers","powers",
+   "InvalidCutOptions","opts","MissingCutMetadata","metadata","InvalidMaximalCutArguments","args",
+   "InvalidCutInput","input","IncompatibleCutConstraints","incompatible",
+   "UnsupportedCutConstraints","constraints",_,"failed"];
+  With[{name=tag},Message[MessageName[function,name]]],
+  If[TrueQ[$cutDegenerateGramDetected],With[{caller=function},Message[caller::zerogram]]]];
+ result
+]];
+BaikovCut::zerogram="Due to the special kinematic configuration, a Gram determinant degenerates to zero on the cut.";
+BaikovMaximalCut::zerogram=BaikovCut::zerogram;
 BaikovCut::usage=BaikovCut::usage<>
- " Nonempty cuts cancel identical saved Gram factors with zero total affine exponent before substitution, without simplifying Gram polynomials or the full expression.";
+ " Nonempty cuts cancel identical saved Gram factors with zero total affine exponent before substitution, without simplifying Gram polynomials or the full expression. A surviving saved Gram that becomes zero on the cut reports ::zerogram; the naive result is retained.";
+BaikovMaximalCut::usage=BaikovMaximalCut::usage<>
+ " Uses BaikovCut and its ::zerogram diagnostic for saved Grams that vanish on the cut, retaining the naive result.";

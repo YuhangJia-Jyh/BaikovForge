@@ -138,5 +138,5 @@ VerificationTest[Module[{a,f,c},a={{k1,k2},{p1,-p3,p3-p1},
  {k1^2,(k1-p1)^2,(k1-k2-p3)^2-1,k2^2-2,(k2+p3)^2-3,(k2+p3-p1)^2-4},
  {p1^2->0,p3^2->5,p1 p3->1},{}};
  f=LbLBaikov@@a;c=BaikovMaximalCut[f];
- !FreeQ[c,Power[0,e_]/;Expand[e-(D-4)/2]===0]],True,
+ !FreeQ[c,Power[0,e_]/;Expand[e-(D-4)/2]===0]],True,{BaikovCut::zerogram},
  TestID->"n004-gram-degeneracy-keeps-the-original-naive-cut-behavior"];

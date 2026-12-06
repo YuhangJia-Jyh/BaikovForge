@@ -1,6 +1,6 @@
 (* Public expression and seven-item Details interfaces. Internal records and
    caches use Lists; the legacy flag is reserved for numerical regression. *)
-BaikovForge`LbLBaikovDetails::usage = "LbLBaikovDetails[internal,external,propagators,replacements,isps,options] returns {graph,namedExpression,grams,prefactor,variables,matrixEquation,definitions}. Use double brackets to select items. GramForm is Names (default), Polynomials, Matrices, Rules or Powers.";
+BaikovForge`LbLBaikovDetails::usage = "LbLBaikovDetails[internal,external,propagators,replacements,isps,options] returns {graph,namedExpression,grams,prefactor,variables,matrixEquation,definitions}. Use double brackets to select items. The default GramForm Names returns per-stage {{referenceGram,power},{loopGram,power}} pairs. Other forms are Polynomials, Matrices, Rules or Powers.";
 BaikovForge`StandardBaikovDetails::usage = "StandardBaikovDetails[internal,external,propagators,replacements,isps,options] returns the same seven-item List as LbLBaikovDetails for the Standard representation. Factorized graphs have one external/full Gram pair per loop factor.";
 BaikovForge`BaikovISPForm::usage = "BaikovISPForm[ispData] displays the selected ISPs as momentum squared minus mass squared, choosing between opposite quadratic momenta to minimize negative terms. Stored expressions and linear ISP signs are unchanged.";
 BaikovForge`BaikovISPMass::usage = "BaikovISPMass[i] denotes the independent auxiliary mass of ISP i and displays as a subscripted mu. Use it in replacement rules to assign the mass.";
@@ -48,10 +48,16 @@ listExpression[result_] := Module[{value},
  rememberCutExpression[value,cutAttachGramSource[result]];
  value
 ];
-listDetails[result_,form_,internal_,physicalCount_] := Module[{grams,stages,definitions},
+(* Match saved powers without evaluating determinants. Empty reference Grams
+   retain the exponent for zero external dimension, even though their value is 1. *)
+listGramNamesAndPowers[result_,dimension_] := Module[{rows=result[2,"Powers"]},
+ Map[Function[gram,If[gram===1,{1,(1-dimension)/2},
+   SelectFirst[rows,First[#]===gram&,Missing["GramPowerUnavailable"]]]],result[2],{2}]
+];
+listDetails[result_,form_,internal_,physicalCount_,dimension_] := Module[{grams,stages,definitions},
  If[BaikovForge`ListData`rFailureQ[result],Return[$Failed]];
  stages=Length[result[2]];
- grams=Switch[form,"Names",result[2],
+ grams=Switch[form,"Names",listGramNamesAndPowers[result,dimension],
   "Polynomials",Table[result[2,i,j],{i,stages},{j,2}],
   "Matrices",Table[result[2,i,j,"Matrix"],{i,stages},{j,2}],
   "Rules",Table[result[2,i],{i,stages}],"Powers",result[2,"Powers"],_,
@@ -75,10 +81,10 @@ Options[BaikovForge`LbLBaikovDetails]=Join[Options[LbLBaikov],{"GramForm"->"Name
 Options[BaikovForge`StandardBaikovDetails]=Join[Options[StandardBaikov],{"GramForm"->"Names"}];
 BaikovForge`LbLBaikovDetails[internal_List,external_List,props_List,replacements_List,isps_List,opts:OptionsPattern[]] :=
  listDetails[buildLBLRecord[BaikovForge`LbLBaikovDetails,internal,external,props,replacements,isps,
-  Sequence@@FilterRules[{opts},Options[LbLBaikov]]],OptionValue["GramForm"],internal,Length[props]];
+  Sequence@@FilterRules[{opts},Options[LbLBaikov]]],OptionValue["GramForm"],internal,Length[props],OptionValue["Dimension"]];
 BaikovForge`StandardBaikovDetails[internal_List,external_List,props_List,replacements_List,isps_List,opts:OptionsPattern[]] :=
  listDetails[buildStandardRecord[BaikovForge`StandardBaikovDetails,internal,external,props,replacements,isps,
-  Sequence@@FilterRules[{opts},Options[StandardBaikov]]],OptionValue["GramForm"],internal,Length[props]];
+  Sequence@@FilterRules[{opts},Options[StandardBaikov]]],OptionValue["GramForm"],internal,Length[props],OptionValue["Dimension"]];
 BaikovForge`LbLBaikovDetails[___] := (Message[BaikovForge`LbLBaikovDetails::failed];$Failed);
 BaikovForge`StandardBaikovDetails[___] := (Message[BaikovForge`StandardBaikovDetails::failed];$Failed);
 checkLBLRecord[a_List,b_List,c_List,d_List,e_List] :=

@@ -76,6 +76,7 @@ details = LbLBaikovDetails @@ Last[ispData];
 
 Details returns `{graph,namedExpression,grams,prefactor,variables,
 matrixEquation,definitions}`. Standard uses `StandardBaikovDetails`.
+The default Gram view groups `{Gram,power}` entries by stage.
 `"GramForm"` selects `"Names"`, `"Matrices"`, `"Polynomials"`, `"Rules"`, or
 `"Powers"` for the third item. Named and matrix views avoid determinants.
 See [List positions](Documentation/ListAPI.md) and [Usage](Usage.nb) for options.
@@ -92,7 +93,8 @@ See [List positions](Documentation/ListAPI.md) and [Usage](Usage.nb) for options
 - Linear propagators: enable `"LinearPropagators" -> True` on both search and
   representation. See [the linear-propagator example](Examples/LinearPropagators.nb).
 - Naive residues: `BaikovCut[integral,{x[1]}]` and
-  `BaikovMaximalCut[integral]`. See [Cuts](Examples/Cuts.nb). No `2 Pi I` is added.
+  `BaikovMaximalCut[integral]`. See [Cuts](Examples/Cuts.nb). No `2 Pi I` is added. A saved Gram
+  that vanishes on a cut reports `BaikovCut::zerogram`; the naive result is retained.
 
 ## Tests and feedback
 

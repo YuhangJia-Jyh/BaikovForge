@@ -1,6 +1,6 @@
 root=DirectoryName[DirectoryName[$InputFileName]];
 Get[FileNameJoin[{root,"BaikovForge.wl"}]];
-suites={"PublicListAPI.wlt","ISPMasses.wlt","ArticleMassRules.wlt","StandardCompletionPool.wlt"};
+suites={"PublicListAPI.wlt","ISPMasses.wlt","ArticleMassRules.wlt","StandardCompletionPool.wlt","GramDetailsAndCutWarnings.wlt"};
 report=Block[{Print=(Null&)},TestReport[FileNameJoin[{root,"Tests",#}]& /@ suites]];
 results=Values[report["TestResults"]];
 summary={report["TestsSucceededCount"],report["TestsFailedCount"],

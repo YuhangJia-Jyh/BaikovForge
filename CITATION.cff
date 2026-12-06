@@ -8,8 +8,8 @@ authors:
     given-names: Hjalte
   - family-names: Jia
     given-names: Yuhang
-version: 0.2.0-test.26
-date-released: 2026-12-04
+version: 0.2.0-test.27
+date-released: 2026-12-06
 license: MIT
 repository-code: "https://github.com/YuhangJia-Jyh/BaikovForge"
 url: "https://github.com/YuhangJia-Jyh/BaikovForge"

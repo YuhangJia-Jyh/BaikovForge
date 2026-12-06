@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0-test.27 — 2026-12-06
+
+- Pair each default Details Gram name with its exact saved exponent, preserving
+  stage grouping, zero powers and all other GramForm layouts.
+- Report one English `::zerogram` diagnostic when an uncancelled saved Gram
+  vanishes on a nonempty cut. Retain the naive result and reuse cached values
+  for ordinary and affine-coordinate cuts, without extra simplification.
+- Synchronize Usage, QuickStart and regression examples.
+
 ## 0.2.0-test.26 — 2026-12-04
 
 - Pool rank-increasing Standard propagator-like ISP candidates across removable

@@ -8,13 +8,18 @@ simplification. Their Details functions return seven List items:
 | --- | --- |
 | 1 | Feynman graph |
 | 2 | Named-Gram expression |
-| 3 | Gram pairs |
+| 3 | Per-stage `{Gram, power}` pairs |
 | 4 | Prefactor |
 | 5 | Independent Baikov variables |
 | 6 | Affine scalar-product matrix equation |
 | 7 | Current propagator and ISP definitions |
 
 `"GramForm"` selects Names, Matrices, Polynomials, Rules or Powers for item 3.
+The default Names form is `{{{referenceGram,power},{loopGram,power}},...}`.
+Powers are read from the saved representation, including zero exponents; no
+determinants are evaluated. The other forms retain their existing layouts.
+A surviving saved Gram that becomes zero on a nonempty Cut reports
+`BaikovCut::zerogram` and retains the naive result.
 
 ## ISP searches
 

@@ -5,7 +5,7 @@ listDetails = LbLBaikovDetails @@ listArgs; listStdDetails = StandardBaikovDetai
 VerificationTest[{FreeQ[{listLBL, listSTD}, _Association | _LBLResult | _StandardResult | k], listLBL === listSTD}, {True, True}, TestID -> "main-functions-return-explicit-baikov-expressions"]; ;
 VerificationTest[Block[{BaikovForge`LBL`Private`$legacyListAPI = True}, {listLBL === (LbLBaikov @@ listArgs)[1, 2], listSTD === (StandardBaikov @@ listArgs)[1, 2]}], {True, True}, TestID -> "main-expressions-match-previous-explicit-gram-query-exactly"]; ;
 VerificationTest[{Head[listDetails], Length[listDetails], Head[First[listDetails]], listDetails[[5]], listDetails[[7]], Head[listDetails[[6]]], FreeQ[listDetails, _Association]}, {List, 7, FeynmanGraphView, {x[1], x[2]}, {x[1] -> k^2 - m^2, x[2] -> (k + p)^2 - m^2}, LBLMatrixEquation, True}, TestID -> "details-seven-positions-use-standard-list-part-access"]; ;
-VerificationTest[{Length[listStdDetails], listStdDetails[[3]], listStdDetails[[4]] === listDetails[[4]]}, {7, {{GExt[p], G[k, p]}}, True}, TestID -> "standard-details-follow-the-same-seven-position-layout"]; ;
+VerificationTest[{Length[listStdDetails], listStdDetails[[3]], listStdDetails[[4]] === listDetails[[4]]}, {7, {{{GExt[p], (2-D)/2}, {G[k, p], (D-3)/2}}}, True}, TestID -> "standard-details-follow-the-same-seven-position-layout"]; ;
 VerificationTest[Module[{calls = 0, d}, Block[{BaikovForge`LBL`Private`intDet}, BaikovForge`LBL`Private`intDet[___] := (calls++; Throw["UnexpectedDet"]); d = LbLBaikovDetails @@ listArgs]; {calls, Length[d]}], {0, 7}, TestID -> "named-details-do-not-evaluate-gram-determinants"]; ;
 VerificationTest[Module[{calls = 0, d}, Block[{BaikovForge`LBL`Private`intDet}, BaikovForge`LBL`Private`intDet[___] := (calls++; Throw["UnexpectedDet"]); d = StandardBaikovDetails[Sequence @@ listArgs, "GramForm" -> "Matrices"]]; {calls, Dimensions[d[[3,1,2]]]}], {0, {2, 2}}, TestID -> "matrix-details-reuse-stored-arrays-without-determinants"]; ;
 VerificationTest[Module[{d = LbLBaikovDetails[Sequence @@ listArgs, "GramForm" -> "Polynomials"], r}, r = LbLBaikovDetails[Sequence @@ listArgs, "GramForm" -> "Rules"]; {Dimensions[d[[3]]], (listDetails[[2]] /. Flatten[r[[3]], 1]) === listLBL}], {{1, 2}, True}, TestID -> "polynomial-and-rule-details-reconstruct-the-explicit-expression"]; ;
@@ -113,7 +113,7 @@ productExpression=StandardBaikov@@productArgs;
 VerificationTest[{productDetails[[3]],productDetails[[5]],productDetails[[7]],
  Together[productExpression-((mm1+x[1])^((D-2)/2)(mm2+x[2])^((D-2)/2)/
  (Gamma[D/2]^2 x[1]^BaikovPower[1] x[2]^BaikovPower[2]))]===0},
- {{{1,G1[k1]},{1,G2[k2]}},{x[1],x[2]},
+ {{{{1,(1-D)/2},{G1[k1],(D-2)/2}},{{1,(1-D)/2},{G2[k2],(D-2)/2}}},{x[1],x[2]},
  {x[1]->k1^2-mm1,x[2]->k2^2-mm2},True},
  TestID->"standard-two-tadpoles-use-two-local-grams-and-no-cross-isp"];
 VerificationTest[Module[{d=BaikovStdISPs@@Take[productArgs,4]},
@@ -155,7 +155,7 @@ VerificationTest[Module[{d=StandardBaikovDetails@@productManualArgs,c},
  c=CheckStandardBaikov@@productManualArgs;
  {d[[3]],d[[5]],d[[7]]===Thread[Array[x,6]->Join[productManualArgs[[3]],productManualArgs[[5]]]],
  MemberQ[c,{"Verified",True}]}],
- {{{G1Ext[p],G1[k1,k2,p]},{1,G2[k3]}},Array[x,6],True,True},
+ {{{{G1Ext[p],(2-D)/2},{G1[k1,k2,p],(D-4)/2}},{{1,(1-D)/2},{G2[k3],(D-2)/2}}},Array[x,6],True,True},
  TestID->"standard-manual-factor-isps-cover-local-grams-and-retain-global-coordinate-ids"];
 VerificationTest[StandardBaikov@@ReplacePart[productManualArgs,5->{k1 p}],$Failed,
  {StandardBaikov::failed},TestID->"standard-factor-missing-local-isp-emits-only-the-generic-error"];
@@ -229,7 +229,7 @@ VerificationTest[Module[{f=LbLBaikov@@publicChordArgs},
  TestID->"public-chord-fallback-constructs-the-reported-two-tadpole-density"];
 VerificationTest[Module[{d=LbLBaikovDetails@@publicChordArgs},
  {Length[d],d[[3]],d[[5]],d[[7]]}],
- {7,{{1,G1[k1]},{1,G2[k2]}},{x[1],x[2]},
+ {7,{{{1,(1-D)/2},{G1[k1],(D-2)/2}},{{1,(1-D)/2},{G2[k2],(D-2)/2}}},{x[1],x[2]},
  {x[1]->k1^2-mm,x[2]->k2^2-mm}},
  TestID->"public-chord-details-retain-the-seven-list-positions-and-original-labels"];
 VerificationTest[Module[{log={},d},Block[{Print=(AppendTo[log,{##}]&)},
