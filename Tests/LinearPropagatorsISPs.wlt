@@ -43,6 +43,28 @@ VerificationTest[Module[{c=CheckStandardBaikov[Sequence@@Last[linearPropagatorSt
 VerificationTest[Module[{s=linearPropagatorAuto[[7,4]]},
  linearPropagatorValue[s,#]& /@ {"BasisCount","OrderingCountPerBasis","EvaluatedConfigurations","GlobalMinimumConfirmed"}],
  {3,2,6,True},TestID->"linear-propagators-global-search-keeps-labelled-bases-and-loop-orders"];
+VerificationTest[Module[{a=linearPropagatorSmall,d,check},
+ a[[1]]=Reverse[a[[1]]];
+ d=BaikovLBLISPs[Sequence@@a,"LinearPropagators"->True];
+ check=CheckLBLBaikov[Sequence@@Last[d],"LinearPropagators"->True];
+ {Last[d]===Last[linearPropagatorAuto],d[[6]]===linearPropagatorAuto[[6]],
+  Expand[(a[[3]]/.d[[6]])-d[[4]]]===ConstantArray[0,5],
+  MemberQ[check,{"Verified",True}],d[[2]],linearPropagatorValue[d[[7,4]],"SelectedChordIndices"]}],
+ {True,True,True,True,2,{1,2}},TestID->"linear-propagators-quickstart-search-is-independent-of-input-loop-list-order"];
+VerificationTest[Module[{a=linearPropagatorSmall/.{k1->k2,k2->k10},d,rev},
+ a[[3]]=a[[3,{2,1,3,4,5}]];
+ d=BaikovLBLISPs[Sequence@@a,"LinearPropagators"->True];
+ rev=BaikovLBLISPs[Sequence@@ReplacePart[a,1->Reverse[a[[1]]]],"LinearPropagators"->True];
+ {Last[d]===Last[rev],d[[5]],d[[4]]===a[[3]],
+  linearPropagatorValue[d[[7,4]],"SelectedChordIndices"]}],
+ {True,{k2,k10},True,{2,1}},TestID->"linear-propagators-use-numeric-name-priority-before-edge-position"];
+VerificationTest[Module[{a=ReplacePart[linearPropagatorSmall,1->{k2,k1}],fixed,restricted},
+ fixed=CompleteLBLISPs[Sequence@@a,"LinearPropagators"->True];
+ restricted=BaikovLBLISPs[Sequence@@a,"LinearPropagators"->True,
+  "SearchOptions"->{"LoopOrders"->{k2,k1}}];
+ {fixed[[5]],fixed[[4]]===a[[3]],restricted[[5]],
+  linearPropagatorValue[restricted[[7,4]],"EvaluatedConfigurations"]}],
+ {{k2,k1},True,{k2,k1},3},TestID->"linear-propagators-preserve-fixed-and-explicitly-allowed-loop-orders"];
 VerificationTest[Module[{d=CompleteLBLISPs[Sequence@@ReplacePart[linearPropagatorSmall,2->{u1,u2,q}],
  "LinearPropagators"->True]},Last[d][[2]]],{u1,u2,q,-q},
  TestID->"linear-propagators-completes-a-missing-opposite-transfer-leg"];

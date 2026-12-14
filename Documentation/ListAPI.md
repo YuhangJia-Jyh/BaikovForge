@@ -51,6 +51,14 @@ result can retain an unproven coordinate optimum. ISP counts still follow exact
 rank deficiency, and mass assignment uses the saved completion graphs.
 `"LinearPropagators" -> True` is opt-in on searches, constructors and checkers;
 Standard generates dot-product ISPs, and Massive mode is unavailable.
+Automatic LbL search assigns loop names to chords in natural name order
+(`k2` before `k10`). It minimizes the ISP count, then compares chord supports
+by loop and external momenta in name order and compares integration orders.
+Physical edge indices break ties between equal chord supports and remain
+attached to the original propagators. The search rows include
+`SelectedChordIndices`. Rearranging the input loop list gives the same
+selected routing and ISPs. `CompleteLBLISPs` follows the supplied loop order,
+and an explicit `"LoopOrders"` option restricts the automatic search.
 
 See [QuickStart](../QuickStart.nb), [Usage](../Usage.nb) and
 [additional examples](../Examples/AdditionalExamples.nb).

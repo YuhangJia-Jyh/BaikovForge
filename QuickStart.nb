@@ -165,7 +165,9 @@ BaikovISPMass[i].", "Text"]}, Open]],
                    "linearStdISPData", "]"}]}], ",", RowBox[
                 {"\"LinearPropagators\"", "\[Rule]", "True"}]}], "]"}]}], 
          ";"}]], "Input"], Cell["Use the same option on the search and \
-representation. The graph shows the quadratic part. This mode supports up to \
+representation. Automatic LbL search uses a fixed priority based on momentum \
+names (k2 before k10), so permuting the input loop list gives the same selected \
+routing and ISPs. The graph shows the quadratic part. This mode supports up to \
 two velocity directions and one transfer; Massive ISP assignment is \
 unavailable.", "Text"]}, Open]], 
   Cell[CellGroupData[{Cell["6. Cuts", "Section"], 

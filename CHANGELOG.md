@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0-test.28 — 2026-12-14
+
+- Make automatic LbL ISP searches with linear propagators independent of the
+  input loop list order. Resolve equal ISP counts using chord supports and
+  integration orders based on natural momentum name order.
+- Preserve the user's order for fixed LbL completion and respect explicitly
+  allowed orders in automatic searches.
+
 ## 0.2.0-test.27 — 2026-12-06
 
 - Pair each default Details Gram name with its exact saved exponent, preserving

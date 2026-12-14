@@ -50,6 +50,25 @@ linearPropagatorChordSets[prepared_] := Module[{g=BaikovForge`ListData`rGet[prep
  Select[Subsets[Range[n],{l}],MatrixRank[b[[All,Complement[Range[n],#]]]]===rank&]
 ];
 
+(* Use the numeric suffix in momentum names, so k2 precedes k10.
+   The full name and context break ties, including leading zeros. *)
+linearPropagatorNameKey[s_Symbol] := Module[{name=SymbolName[s],suffix},
+ suffix=StringCases[name,DigitCharacter..~~EndOfString];
+ {StringDrop[name,-StringLength[StringJoin[suffix]]],
+  If[suffix==={},-1,FromDigits[First[suffix]]],name,Context[s]}
+];
+
+(* Prefer simpler loop support, then loop and external names in that support.
+   Use the physical edge index for equal supports and preserve propagator labels. *)
+linearPropagatorChordRanks[prepared_,loops_List,external_List] := Module[{momenta,support,keys},
+ momenta=BaikovForge`ListData`rGet[BaikovForge`ListData`rGet[prepared,"GraphData"],"PropagatorMomenta"];
+ support[q_,symbols_] := Select[Range[Length[symbols]],Coefficient[q,symbols[[#]]]=!=0&];
+ keys=MapIndexed[Function[{momentum,index},With[
+   {l=support[Expand[momentum],loops],e=support[Expand[momentum],external]},
+   {Length[l],l,Length[e],e,First[index]}]],momenta];
+ Ordering[Ordering[keys]]
+];
+
 linearPropagatorRoute[prepared_,ids_List] := Module[
  {loops=BaikovForge`ListData`rGet[prepared,"Internal"],momenta=BaikovForge`ListData`rGet[BaikovForge`ListData`rGet[prepared,"GraphData"],"PropagatorMomenta"],
   qids=BaikovForge`ListData`rGet[prepared,"QuadraticIndices"],matrix,offset,rules,inverse,props,setup,graph,entries},
@@ -278,7 +297,7 @@ linearPropagatorResult[original_,selected_,plan_,completion_,validation_,method_
     "RepresentationStatus"->"CompleteRepresentationSupported"],
   "CountReport"->BaikovForge`ListData`rGet[plan,"QuadraticCountReport"],"GraphIncidenceData"->incidence,
   "FeynmanGraph"->FeynmanGraphView[rawGraph],"RawFeynmanGraph"->rawGraph,
-  "OriginalInputs"->BaikovForge`ListData`rMake["Internal"->BaikovForge`ListData`rGet[original,"Internal"],"External"->BaikovForge`ListData`rGet[original,"OriginalExternal"],
+  "OriginalInputs"->BaikovForge`ListData`rMake["Internal"->BaikovForge`ListData`rGet[original,"OriginalInternal",BaikovForge`ListData`rGet[original,"Internal"]],"External"->BaikovForge`ListData`rGet[original,"OriginalExternal"],
     "Propagators"->BaikovForge`ListData`rGet[original,"Propagators"],"Replacements"->BaikovForge`ListData`rGet[original,"Replacements"],"ISPs"->{}],
   "InputsModified"->False,"Factorized"->False,"ConstructionNotices"->notices];
  views=If[method==="Standard",BaikovForge`ListData`rMake[1->Length[isps],2->isps,3->BaikovForge`ListData`rGet[result,"FeynmanGraph"]],
@@ -288,9 +307,10 @@ linearPropagatorResult[original_,selected_,plan_,completion_,validation_,method_
 ];
 
 linearPropagatorBuild[internal_List,external_List,props_List,replacements_List,method_,representation_,massMode_,searchOptions_,fixed_] := Module[
- {original,sets,orders,cases={},selected,quadratic,plan,count,minimum,completion,validation,
+ {original,loopNames,externalNames,chordRanks,sets,orders,cases={},selected,quadratic,plan,minimum,completion,validation,
   result,answer=Missing["NotConstructed"],attempts=0,failures={},search,setup,normal,rules,ids,order,orderOption,allOrders=True},
- original=linearPropagatorPrepare[internal,external,props,replacements];
+ loopNames=If[method==="LBL" && !TrueQ[fixed],SortBy[internal,linearPropagatorNameKey],internal];
+ original=linearPropagatorPrepare[loopNames,external,props,replacements];
  If[method==="LBL",ispLoadEngine[]];
  If[!MemberQ[{"LBL","Standard"},method] || !MemberQ[If[method==="Standard",{Automatic,"DotProduct"},{Automatic,"Propagator"}],representation] || massMode=!="Massless",
   fail["InvalidLinearPropagatorSearchOptions","Standard mode with linear propagators accepts dot-product ISPs only; LBL uses quadratic polygon and velocity-dot-product representatives."]];
@@ -322,10 +342,14 @@ linearPropagatorBuild[internal_List,external_List,props_List,replacements_List,m
   If[TrueQ[BaikovForge`ListData`rGet[normal,"GraphChordShiftingApplied",False]],
    result=BaikovForge`ListData`rMake[result,"ConstructionNotices"->BaikovForge`ListData`rMake[BaikovForge`ListData`rGet[result,"ConstructionNotices"],"GraphChordShifting"->True]]];
   Return[result]];
- sets=linearPropagatorChordSets[original];
+ externalNames=SortBy[externalSymbolsIn[external],linearPropagatorNameKey];
+ original=BaikovForge`ListData`rMake[original,"OriginalInternal"->internal,
+  "Velocities"->SortBy[BaikovForge`ListData`rGet[original,"Velocities"],linearPropagatorNameKey]];
+ chordRanks=linearPropagatorChordRanks[original,loopNames,externalNames];
+ sets=Map[Function[chords,SortBy[chords,chordRanks[[#]]&]],linearPropagatorChordSets[original]];
  search=ispSearchOptions[searchOptions,BaikovForge`ISP`Engine`MomentumPolygonBaikov,{}];
  orderOption=Replace["LoopOrders",Append[search,_->Automatic]];
- orders=Which[orderOption===Automatic,Permutations[internal],
+ orders=Which[orderOption===Automatic,Permutations[loopNames],
   ListQ[orderOption] && Sort[orderOption]===Sort[internal],{orderOption},
   ListQ[orderOption] && AllTrue[orderOption,ListQ[#] && Sort[#]===Sort[internal]&],DeleteDuplicates[orderOption],
   True,fail["InvalidLinearPropagatorLoopOrders","LoopOrders must contain complete loop permutations."]];
@@ -335,7 +359,9 @@ linearPropagatorBuild[internal_List,external_List,props_List,replacements_List,m
  Do[selected=linearPropagatorRoute[original,ids];
   Do[quadratic=linearPropagatorQuadraticPlan[selected,order];plan=linearPropagatorAugment[selected,order,quadratic];
    AppendTo[cases,{BaikovForge`ListData`rGet[plan,"ISPCount"],ids,order}],{order,orders}],{ids,sets}];
- cases=SortBy[cases,First];minimum=First[First[cases]];
+ cases=SortBy[cases,Function[entry,{First[entry],chordRanks[[entry[[2]]]],
+   (First@FirstPosition[loopNames,#]& /@ entry[[3]])}]];
+ minimum=First[First[cases]];
  Do[selected=linearPropagatorRoute[original,candidate[[2]]];quadratic=linearPropagatorQuadraticPlan[selected,candidate[[3]]];
   plan=linearPropagatorAugment[selected,candidate[[3]],quadratic];attempts++;
   result=Catch[completion=linearPropagatorComplete[selected,plan,method,searchOptions];
@@ -343,7 +369,9 @@ linearPropagatorBuild[internal_List,external_List,props_List,replacements_List,m
    linearPropagatorResult[original,selected,plan,completion,validation,method,
     BaikovForge`ListData`rMake["GlobalMinimumConfirmed"->(candidate[[1]]===minimum && (allOrders || minimum===0)),
       "SearchScopeMinimumConfirmed"->(candidate[[1]]===minimum),"TheoreticalMinimumISPCount"->minimum,
-      "BestRealizableISPCount"->candidate[[1]],"BasisCount"->Length[sets],"OrderingCountPerBasis"->Length[orders],
+      "BestRealizableISPCount"->candidate[[1]],
+      "SelectedChordIndices"->BaikovForge`ListData`rGet[selected,"QuadraticIndices"][[candidate[[2]]]],
+      "BasisCount"->Length[sets],"OrderingCountPerBasis"->Length[orders],
       "EvaluatedConfigurations"->Length[cases],"CompletionAttempts"->attempts,"LoopBasisSearchPerformed"->True,"LoopOrderSearchPerformed"->(Length[orders]>1),
       "Scope"->If[allOrders,"AllLabelledQuadraticChordBasesAndLoopOrders","AllLabelledChordBasesWithRestrictedOrders"]]],setupTag];
   If[BaikovForge`ListData`rQ[result] && TrueQ[BaikovForge`ListData`rGet[result,"Success",False]],answer=result;Break[]];
